@@ -1,0 +1,6 @@
+# Direct dependencies; exact resolved versions are recorded after smoke checks.
+setuptools==78.1.0
+pytorchvideo @ git+https://github.com/facebookresearch/pytorchvideo.git@2ac6ed361309cb25144636ad82dd8bd6a4970e0c
+opencv-python-headless
+av
+einops

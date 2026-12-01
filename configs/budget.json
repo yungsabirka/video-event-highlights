@@ -1,0 +1,46 @@
+{
+  "cache_cap_gib": 20,
+  "estimated_cache_gib_with_30percent_overhead": 3.4499817849136893,
+  "estimated_head_training_with_reads_hours": 0.5698183108535078,
+  "extraction_batch_size": 1,
+  "hard_cap_machine_hours": 48,
+  "head_batch_size": 16,
+  "linear_extraction_hours": 13.053555849820553,
+  "max_epochs": 100,
+  "patience": 15,
+  "planning_range_machine_hours": [
+    27.24674832134812,
+    40.87012248202218
+  ],
+  "seed": [
+    42
+  ],
+  "status": "approved",
+  "stop_rules": [
+    "stop at time/disk cap and report, no silent subsampling",
+    "stop on OOM or nonfinite loss; no model substitution",
+    "validation only for tuning; test once after recipe freeze",
+    "do not start finetuning under this frozen budget"
+  ],
+  "test_matches": [
+    "germany_bundesliga/2016-2017/2016-11-19 - 20-30 Dortmund 1 - 0 Bayern Munich",
+    "italy_serie-a/2016-2017/2016-09-25 - 21-45 Fiorentina 0 - 0 AC Milan"
+  ],
+  "test_windows": 11252,
+  "total_windows_per_extractor": 26285,
+  "train_windows": 4096,
+  "valid_matches": [
+    "spain_laliga/2014-2015/2015-04-11 - 21-00 Sevilla 2 - 2 Barcelona",
+    "england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough"
+  ],
+  "valid_windows": 10937,
+  "schema_version": 1,
+  "approved_date": "2026-11-04",
+  "variant": "quick",
+  "scope": "first_extended_frozen_comparison_three_extractors_four_heads",
+  "fine_tuning_included": false,
+  "source_proposals_sha256": "1299e6a5b64d4f65e31680ef9001563abd2431d45bf3480586f762fac3ee440a",
+  "runtime_cap_seconds": 172800,
+  "cache_cap_bytes": 21474836480,
+  "requires_budget_enforcement_before_main_runs": true
+}

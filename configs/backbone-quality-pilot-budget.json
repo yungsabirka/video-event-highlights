@@ -1,0 +1,11 @@
+{
+  "runtime_cap_seconds": 14400,
+  "cache_cap_bytes": 1048576,
+  "artifact_cap_bytes": 2147483648,
+  "seed": 42,
+  "max_epochs": 3,
+  "accumulation_steps": 16,
+  "evaluation_checkpoint_windows": 16,
+  "head_lr": 0.0001,
+  "suffix_lr": 0.00001
+}

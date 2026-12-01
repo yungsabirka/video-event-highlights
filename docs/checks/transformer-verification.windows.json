@@ -1,0 +1,18 @@
+{
+  "transformer_repeat_history_predictions_metrics_identical": true,
+  "pooling_regression_history_predictions_metrics_identical": true,
+  "same_cache_key": true,
+  "cache_index_sha256": "2c7e00c197aef82c94472deadc38784f7d13c433c2795aa3f17bc384435898fa",
+  "transformer_run_ids": [
+    "518600726ffe43cf87e10bb7e74e29f8",
+    "10912a3d3c8240d1a70556e965eec024"
+  ],
+  "cpu_observation_max_c": 69.50001,
+  "cpu_samples": 57,
+  "cpu_interval_seconds": 2,
+  "temperature_scope": "combined observation around both transformer runs, pooling regression and checks; includes background processes",
+  "gpu_temperature_snapshot_c": 41,
+  "gpu_temperature_note": "single read after first run; not a peak measurement",
+  "test_used": false,
+  "tests_passed": 42
+}

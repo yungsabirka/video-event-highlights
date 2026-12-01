@@ -1,0 +1,13 @@
+{
+  "runtime_cap_seconds": 18000,
+  "cache_cap_bytes": 2147483648,
+  "head_batch_size": 16,
+  "max_epochs": 100,
+  "patience": 15,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "hard_negatives": 256,
+  "goal_exclusion_ms": 20000,
+  "minimum_random_background": 512,
+  "maximum_mined_overlap_iou": 0.5
+}

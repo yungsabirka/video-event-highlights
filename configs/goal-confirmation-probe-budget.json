@@ -1,0 +1,8 @@
+{
+  "runtime_cap_seconds": 300,
+  "cache_cap_bytes": 67108864,
+  "seed": 42,
+  "probe_windows": 60,
+  "probe_start_ms": 60000,
+  "bank_chunk_size": 64
+}

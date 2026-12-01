@@ -1,0 +1,1482 @@
+{
+  "checked_at_utc": "2026-11-04T11:34:13.171887+00:00",
+  "scope": "Local metadata, TAR headers, bounded media samples; not full payload integrity validation",
+  "free_disk_bytes_before": 677867581440,
+  "soccer": {
+    "files": 1000,
+    "bytes": 182317486378,
+    "labels": [
+      "Penalty",
+      "Kick-off",
+      "Goal",
+      "Substitution",
+      "Offside",
+      "Shots on target",
+      "Shots off target",
+      "Clearance",
+      "Ball out of play",
+      "Throw-in",
+      "Foul",
+      "Indirect free-kick",
+      "Direct free-kick",
+      "Corner",
+      "Yellow card",
+      "Red card",
+      "Yellow->red card"
+    ],
+    "manifest_sha256": {
+      "train": "ad45a774307533db76b63b518bba40f252447db196a0835f95b3b1113f031a34",
+      "valid": "ae77f9599b01318821b10f6047b293bf18b846016835d22a88da2beee90b0360",
+      "test": "069854d5fff8e60a499cc0f1ab1ff782a0ee0483ae689174212026458e60daa2"
+    },
+    "splits": {
+      "train": {
+        "videos": 600,
+        "matches": 300,
+        "events": 66460,
+        "class_counts": {
+          "Kick-off": 1516,
+          "Ball out of play": 19097,
+          "Throw-in": 11391,
+          "Corner": 2884,
+          "Shots on target": 3463,
+          "Offside": 1265,
+          "Shots off target": 3214,
+          "Clearance": 4749,
+          "Goal": 995,
+          "Foul": 7084,
+          "Yellow card": 1238,
+          "Indirect free-kick": 6331,
+          "Direct free-kick": 1379,
+          "Substitution": 1700,
+          "Red card": 34,
+          "Penalty": 96,
+          "Yellow->red card": 24
+        },
+        "duplicate_paths": [],
+        "invalid_events": [],
+        "manifest_hf_commit": "726caca0365413342ea1a70cff32abb97cd27753",
+        "hours_from_headers": 458.5063166666667
+      },
+      "valid": {
+        "videos": 200,
+        "matches": 100,
+        "events": 21447,
+        "class_counts": {
+          "Kick-off": 536,
+          "Foul": 2176,
+          "Direct free-kick": 439,
+          "Ball out of play": 6253,
+          "Throw-in": 3718,
+          "Clearance": 1516,
+          "Shots off target": 984,
+          "Offside": 417,
+          "Shots on target": 1182,
+          "Goal": 371,
+          "Corner": 953,
+          "Yellow card": 378,
+          "Indirect free-kick": 1907,
+          "Substitution": 560,
+          "Penalty": 36,
+          "Red card": 13,
+          "Yellow->red card": 8
+        },
+        "duplicate_paths": [],
+        "invalid_events": [],
+        "manifest_hf_commit": "726caca0365413342ea1a70cff32abb97cd27753",
+        "hours_from_headers": 152.50348666666667
+      },
+      "test": {
+        "videos": 200,
+        "matches": 100,
+        "events": 22551,
+        "class_counts": {
+          "Kick-off": 514,
+          "Ball out of play": 6460,
+          "Throw-in": 3809,
+          "Shots off target": 1058,
+          "Clearance": 1631,
+          "Corner": 999,
+          "Shots on target": 1175,
+          "Offside": 416,
+          "Foul": 2414,
+          "Direct free-kick": 382,
+          "Goal": 337,
+          "Indirect free-kick": 2283,
+          "Substitution": 579,
+          "Yellow card": 431,
+          "Penalty": 41,
+          "Red card": 8,
+          "Yellow->red card": 14
+        },
+        "duplicate_paths": [],
+        "invalid_events": [],
+        "manifest_hf_commit": "726caca0365413342ea1a70cff32abb97cd27753",
+        "hours_from_headers": 153.07321861111112
+      }
+    },
+    "missing_files": [],
+    "unreferenced_files": [],
+    "match_overlap": {
+      "train/valid": [],
+      "train/test": [],
+      "valid/test": []
+    },
+    "file_overlap": {
+      "train/valid": [],
+      "train/test": [],
+      "valid/test": []
+    },
+    "probe_failures": {},
+    "durations_s": {
+      "min": 2409.004,
+      "median": 2700.003,
+      "max": 3247.003
+    },
+    "total_hours_from_headers": 764.0830219444445,
+    "fps_counts": {
+      "25.0": 1000
+    },
+    "resolution_counts": {
+      "398x224": 1000
+    },
+    "events_after_duration": [],
+    "samples": [
+      {
+        "path": "england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley/1_224p.mkv",
+        "split": "train",
+        "probe": {
+          "ok": true,
+          "duration_s": 2700.003,
+          "fps": 25.0,
+          "width": 398,
+          "height": 224,
+          "codec": "h264",
+          "nb_frames": null,
+          "time_base": "1/1000"
+        },
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.043,
+                0.083
+              ]
+            },
+            {
+              "requested_s": 1350.0015,
+              "decoded_s": [
+                1350.003,
+                1350.043,
+                1350.083
+              ]
+            },
+            {
+              "requested_s": 2699.003,
+              "decoded_s": [
+                2699.003,
+                2699.043,
+                2699.083
+              ]
+            }
+          ]
+        },
+        "sha256": "54bea44b23840147b5cf5f8379686934b9901eb1d6227589786dcea8184d22a4",
+        "download_revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+        "cached_etag": "54bea44b23840147b5cf5f8379686934b9901eb1d6227589786dcea8184d22a4",
+        "matches_cached_lfs_sha256": true
+      },
+      {
+        "path": "germany_bundesliga/2014-2015/2015-05-09 - 16-30 Dortmund 2 - 0 Hertha Berlin/2_224p.mkv",
+        "split": "train",
+        "probe": {
+          "ok": true,
+          "duration_s": 2700.003,
+          "fps": 25.0,
+          "width": 398,
+          "height": 224,
+          "codec": "h264",
+          "nb_frames": null,
+          "time_base": "1/1000"
+        },
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.043000000000000003,
+                0.08299999999999999
+              ]
+            },
+            {
+              "requested_s": 1350.0015,
+              "decoded_s": [
+                1350.003,
+                1350.0430000000001,
+                1350.083
+              ]
+            },
+            {
+              "requested_s": 2699.003,
+              "decoded_s": [
+                2699.003,
+                2699.043,
+                2699.083
+              ]
+            }
+          ]
+        },
+        "sha256": "cd58eba14a3e9716f9f47b7d3242d07ee829d4d92a56c8437eb5ded609bb6cc2",
+        "download_revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+        "cached_etag": "cd58eba14a3e9716f9f47b7d3242d07ee829d4d92a56c8437eb5ded609bb6cc2",
+        "matches_cached_lfs_sha256": true
+      },
+      {
+        "path": "england_epl/2014-2015/2015-04-11 - 19-30 Burnley 0 - 1 Arsenal/1_224p.mkv",
+        "split": "valid",
+        "probe": {
+          "ok": true,
+          "duration_s": 2700.003,
+          "fps": 25.0,
+          "width": 398,
+          "height": 224,
+          "codec": "h264",
+          "nb_frames": null,
+          "time_base": "1/1000"
+        },
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.043000000000000003,
+                0.08299999999999999
+              ]
+            },
+            {
+              "requested_s": 1350.0015,
+              "decoded_s": [
+                1350.003,
+                1350.0430000000001,
+                1350.083
+              ]
+            },
+            {
+              "requested_s": 2699.003,
+              "decoded_s": [
+                2699.003,
+                2699.043,
+                2699.083
+              ]
+            }
+          ]
+        },
+        "sha256": "3800545e059473520c12aca993245224b05a390312e632c10869de6956a6a902",
+        "download_revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+        "cached_etag": "3800545e059473520c12aca993245224b05a390312e632c10869de6956a6a902",
+        "matches_cached_lfs_sha256": true
+      },
+      {
+        "path": "germany_bundesliga/2015-2016/2015-09-20 - 18-30 Dortmund 3 - 0 Bayer Leverkusen/2_224p.mkv",
+        "split": "valid",
+        "probe": {
+          "ok": true,
+          "duration_s": 2700.003,
+          "fps": 25.0,
+          "width": 398,
+          "height": 224,
+          "codec": "h264",
+          "nb_frames": null,
+          "time_base": "1/1000"
+        },
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.083
+              ]
+            },
+            {
+              "requested_s": 1350.0015,
+              "decoded_s": [
+                1350.003,
+                1350.043,
+                1350.083
+              ]
+            },
+            {
+              "requested_s": 2699.003,
+              "decoded_s": [
+                2699.003,
+                2699.043,
+                2699.083
+              ]
+            }
+          ]
+        },
+        "sha256": "ab7d494cce73ccab5d913ab106b37d9c5d6665a2b2857f4bd88a38e4b102e584",
+        "download_revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+        "cached_etag": "ab7d494cce73ccab5d913ab106b37d9c5d6665a2b2857f4bd88a38e4b102e584",
+        "matches_cached_lfs_sha256": true
+      },
+      {
+        "path": "england_epl/2014-2015/2015-05-17 - 18-00 Manchester United 1 - 1 Arsenal/1_224p.mkv",
+        "split": "test",
+        "probe": {
+          "ok": true,
+          "duration_s": 2700.003,
+          "fps": 25.0,
+          "width": 398,
+          "height": 224,
+          "codec": "h264",
+          "nb_frames": null,
+          "time_base": "1/1000"
+        },
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.043,
+                0.083
+              ]
+            },
+            {
+              "requested_s": 1350.0015,
+              "decoded_s": [
+                1350.003,
+                1350.043,
+                1350.083
+              ]
+            },
+            {
+              "requested_s": 2699.003,
+              "decoded_s": [
+                2699.003,
+                2699.043,
+                2699.083
+              ]
+            }
+          ]
+        },
+        "sha256": "8a935acba5914ff44dc8c1159068ebde4c090ac48ce296f7e5329123649a0bba",
+        "download_revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+        "cached_etag": "8a935acba5914ff44dc8c1159068ebde4c090ac48ce296f7e5329123649a0bba",
+        "matches_cached_lfs_sha256": true
+      },
+      {
+        "path": "germany_bundesliga/2016-2017/2017-01-29 - 19-30 1. FSV Mainz 05 1 - 1 Dortmund/2_224p.mkv",
+        "split": "test",
+        "probe": {
+          "ok": true,
+          "duration_s": 2700.003,
+          "fps": 25.0,
+          "width": 398,
+          "height": 224,
+          "codec": "h264",
+          "nb_frames": null,
+          "time_base": "1/1000"
+        },
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.043000000000000003,
+                0.08299999999999999
+              ]
+            },
+            {
+              "requested_s": 1350.0015,
+              "decoded_s": [
+                1350.003,
+                1350.0430000000001,
+                1350.083
+              ]
+            },
+            {
+              "requested_s": 2699.003,
+              "decoded_s": [
+                2699.003,
+                2699.043,
+                2699.083
+              ]
+            }
+          ]
+        },
+        "sha256": "52c35eafcb2f56d1ded999141a7cd533e5e96d71a0a22cce39c1e076e633ab1f",
+        "download_revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+        "cached_etag": "52c35eafcb2f56d1ded999141a7cd533e5e96d71a0a22cce39c1e076e633ab1f",
+        "matches_cached_lfs_sha256": true
+      }
+    ],
+    "matches_without_two_halves": {},
+    "official_split_comparison": {
+      "status": "compared",
+      "provenance": {
+        "commit": "dbf27e0633a11ea10cec048cbe0ebb8bdf80827b",
+        "urls": {
+          "SoccerNetGamesTrain.json": "https://raw.githubusercontent.com/SoccerNet/SoccerNet/dbf27e0633a11ea10cec048cbe0ebb8bdf80827b/SoccerNet/data/SoccerNetGamesTrain.json",
+          "SoccerNetGamesValid.json": "https://raw.githubusercontent.com/SoccerNet/SoccerNet/dbf27e0633a11ea10cec048cbe0ebb8bdf80827b/SoccerNet/data/SoccerNetGamesValid.json",
+          "SoccerNetGamesTest.json": "https://raw.githubusercontent.com/SoccerNet/SoccerNet/dbf27e0633a11ea10cec048cbe0ebb8bdf80827b/SoccerNet/data/SoccerNetGamesTest.json"
+        }
+      },
+      "splits": {
+        "train": {
+          "official_matches": 300,
+          "missing": [],
+          "extra": [],
+          "reference_sha256": "24d540d04ef4242f9e625205069cb215b224317f1ce90191512e1294524db9ca"
+        },
+        "valid": {
+          "official_matches": 100,
+          "missing": [],
+          "extra": [],
+          "reference_sha256": "da32eff81408b78ec5a37f498bb8309ece33c16a983d5ca8948cfcd091a78a4d"
+        },
+        "test": {
+          "official_matches": 100,
+          "missing": [],
+          "extra": [],
+          "reference_sha256": "b881a3cc0b1732a86e4d5623e133cdffe931ca5cee70ec2795bc22dd4b15bff6"
+        }
+      }
+    }
+  },
+  "multisports": {
+    "labels": [
+      "aerobic push up",
+      "aerobic explosive push up",
+      "aerobic explosive support",
+      "aerobic leg circle",
+      "aerobic helicopter",
+      "aerobic support",
+      "aerobic v support",
+      "aerobic horizontal support",
+      "aerobic straight jump",
+      "aerobic illusion",
+      "aerobic bent leg(s) jump",
+      "aerobic pike jump",
+      "aerobic straddle jump",
+      "aerobic split jump",
+      "aerobic scissors leap",
+      "aerobic kick jump",
+      "aerobic off axis jump",
+      "aerobic butterfly jump",
+      "aerobic split",
+      "aerobic turn",
+      "aerobic balance turn",
+      "volleyball serve",
+      "volleyball block",
+      "volleyball first pass",
+      "volleyball defend",
+      "volleyball protect",
+      "volleyball second pass",
+      "volleyball adjust",
+      "volleyball save",
+      "volleyball second attack",
+      "volleyball spike",
+      "volleyball dink",
+      "volleyball no offensive attack",
+      "football shoot",
+      "football long pass",
+      "football short pass",
+      "football through pass",
+      "football cross",
+      "football dribble",
+      "football trap",
+      "football throw",
+      "football diving",
+      "football tackle",
+      "football steal",
+      "football clearance",
+      "football block",
+      "football press",
+      "football aerial duels",
+      "basketball pass",
+      "basketball drive",
+      "basketball dribble",
+      "basketball 3-point shot",
+      "basketball 2-point shot",
+      "basketball free throw",
+      "basketball block",
+      "basketball offensive rebound",
+      "basketball defensive rebound",
+      "basketball pass steal",
+      "basketball dribble steal",
+      "basketball interfere shot",
+      "basketball pick-and-roll defensive",
+      "basketball sag",
+      "basketball screen",
+      "basketball pass-inbound",
+      "basketball save",
+      "basketball jump ball"
+    ],
+    "annotation_sha256": {
+      "multisports_half_test.pkl": "1c9f625f13475e9081b1edf9a9859bd29a3a507ea12003ecd4fdcf423d2e8043",
+      "multisports_test.pkl": "41c415be846bbc0abff0ee5721f4ff3800f5c72351de8da7e49b64a44d53867b",
+      "multisports_GT.pkl": "e6579fb0986713c0a681dd0abef2475eedb416915706b69c3e8580f501a46942"
+    },
+    "test_annotation_keys": [
+      "nframes",
+      "test_videos",
+      "resolution"
+    ],
+    "half_test_videos": 523,
+    "half_test_not_in_test": [],
+    "split_overlap": {
+      "train/valid": [],
+      "train/test": [],
+      "valid/test": []
+    },
+    "inferred_source_overlap": {
+      "train/valid": [],
+      "train/test": [],
+      "valid/test": []
+    },
+    "splits": {
+      "train": {
+        "videos": 1574,
+        "sources_inferred": 125,
+        "sports": {
+          "aerobic_gymnastics": 391,
+          "basketball": 379,
+          "football": 402,
+          "volleyball": 402
+        },
+        "tubes": 18422,
+        "tube_rows": 446188,
+        "class_tube_counts": {
+          "aerobic push up": 74,
+          "aerobic explosive push up": 329,
+          "aerobic explosive support": 160,
+          "aerobic leg circle": 83,
+          "aerobic helicopter": 279,
+          "aerobic support": 438,
+          "aerobic v support": 36,
+          "aerobic horizontal support": 21,
+          "aerobic straight jump": 252,
+          "aerobic illusion": 409,
+          "aerobic bent leg(s) jump": 493,
+          "aerobic pike jump": 294,
+          "aerobic straddle jump": 404,
+          "aerobic split jump": 196,
+          "aerobic scissors leap": 366,
+          "aerobic kick jump": 3,
+          "aerobic off axis jump": 6,
+          "aerobic butterfly jump": 3,
+          "aerobic split": 68,
+          "aerobic turn": 272,
+          "aerobic balance turn": 11,
+          "volleyball serve": 395,
+          "volleyball block": 1066,
+          "volleyball first pass": 370,
+          "volleyball defend": 391,
+          "volleyball protect": 51,
+          "volleyball second pass": 486,
+          "volleyball adjust": 115,
+          "volleyball save": 35,
+          "volleyball second attack": 13,
+          "volleyball spike": 493,
+          "volleyball dink": 85,
+          "volleyball no offensive attack": 49,
+          "football shoot": 174,
+          "football long pass": 184,
+          "football short pass": 1774,
+          "football through pass": 118,
+          "football cross": 156,
+          "football dribble": 447,
+          "football trap": 1539,
+          "football throw": 70,
+          "football diving": 124,
+          "football tackle": 329,
+          "football steal": 243,
+          "football clearance": 209,
+          "football block": 125,
+          "football press": 496,
+          "football aerial duels": 156,
+          "basketball pass": 1369,
+          "basketball drive": 236,
+          "basketball dribble": 1010,
+          "basketball 3-point shot": 169,
+          "basketball 2-point shot": 327,
+          "basketball free throw": 34,
+          "basketball block": 16,
+          "basketball offensive rebound": 46,
+          "basketball defensive rebound": 163,
+          "basketball pass steal": 29,
+          "basketball dribble steal": 16,
+          "basketball interfere shot": 362,
+          "basketball pick-and-roll defensive": 221,
+          "basketball sag": 168,
+          "basketball screen": 239,
+          "basketball pass-inbound": 114,
+          "basketball save": 3,
+          "basketball jump ball": 10
+        },
+        "tube_length_frames": {
+          "min": 2.0,
+          "median": 18.0,
+          "max": 438.0
+        },
+        "videos_with_overlapping_classes": 1093,
+        "max_concurrent_classes": 4,
+        "max_concurrent_tubes": 6,
+        "metadata_frame_count": 821032,
+        "metadata_nframes": {
+          "min": 50.0,
+          "median": 450.0,
+          "max": 3676.0
+        },
+        "annotations_available": true,
+        "resolution_counts_from_annotations": {
+          "1280x720": 1574
+        }
+      },
+      "valid": {
+        "videos": 555,
+        "sources_inferred": 45,
+        "sports": {
+          "basketball": 147,
+          "football": 132,
+          "volleyball": 130,
+          "aerobic_gymnastics": 146
+        },
+        "tubes": 6577,
+        "tube_rows": 151236,
+        "class_tube_counts": {
+          "aerobic push up": 32,
+          "aerobic explosive push up": 92,
+          "aerobic explosive support": 49,
+          "aerobic leg circle": 19,
+          "aerobic helicopter": 105,
+          "aerobic support": 141,
+          "aerobic v support": 20,
+          "aerobic horizontal support": 10,
+          "aerobic straight jump": 66,
+          "aerobic illusion": 142,
+          "aerobic bent leg(s) jump": 150,
+          "aerobic pike jump": 81,
+          "aerobic straddle jump": 153,
+          "aerobic split jump": 97,
+          "aerobic scissors leap": 118,
+          "aerobic kick jump": 0,
+          "aerobic off axis jump": 3,
+          "aerobic butterfly jump": 3,
+          "aerobic split": 28,
+          "aerobic turn": 103,
+          "aerobic balance turn": 3,
+          "volleyball serve": 128,
+          "volleyball block": 397,
+          "volleyball first pass": 119,
+          "volleyball defend": 155,
+          "volleyball protect": 21,
+          "volleyball second pass": 175,
+          "volleyball adjust": 42,
+          "volleyball save": 17,
+          "volleyball second attack": 13,
+          "volleyball spike": 181,
+          "volleyball dink": 29,
+          "volleyball no offensive attack": 17,
+          "football shoot": 51,
+          "football long pass": 59,
+          "football short pass": 643,
+          "football through pass": 41,
+          "football cross": 66,
+          "football dribble": 140,
+          "football trap": 531,
+          "football throw": 20,
+          "football diving": 39,
+          "football tackle": 138,
+          "football steal": 106,
+          "football clearance": 72,
+          "football block": 31,
+          "football press": 151,
+          "football aerial duels": 65,
+          "basketball pass": 541,
+          "basketball drive": 88,
+          "basketball dribble": 379,
+          "basketball 3-point shot": 41,
+          "basketball 2-point shot": 150,
+          "basketball free throw": 16,
+          "basketball block": 14,
+          "basketball offensive rebound": 16,
+          "basketball defensive rebound": 63,
+          "basketball pass steal": 17,
+          "basketball dribble steal": 13,
+          "basketball interfere shot": 126,
+          "basketball pick-and-roll defensive": 64,
+          "basketball sag": 57,
+          "basketball screen": 74,
+          "basketball pass-inbound": 46,
+          "basketball save": 2,
+          "basketball jump ball": 8
+        },
+        "tube_length_frames": {
+          "min": 3.0,
+          "median": 17.0,
+          "max": 278.0
+        },
+        "videos_with_overlapping_classes": 384,
+        "max_concurrent_classes": 4,
+        "max_concurrent_tubes": 5,
+        "metadata_frame_count": 298439,
+        "metadata_nframes": {
+          "min": 75.0,
+          "median": 476.0,
+          "max": 3576.0
+        },
+        "annotations_available": true,
+        "resolution_counts_from_annotations": {
+          "1280x720": 555
+        }
+      },
+      "test": {
+        "videos": 1071,
+        "sources_inferred": 77,
+        "sports": {
+          "volleyball": 268,
+          "football": 266,
+          "aerobic_gymnastics": 263,
+          "basketball": 274
+        },
+        "tubes": null,
+        "tube_rows": null,
+        "class_tube_counts": null,
+        "tube_length_frames": null,
+        "videos_with_overlapping_classes": null,
+        "max_concurrent_classes": null,
+        "max_concurrent_tubes": null,
+        "metadata_frame_count": 552094,
+        "metadata_nframes": {
+          "min": 75.0,
+          "median": 451.0,
+          "max": 2050.0
+        },
+        "annotations_available": false,
+        "resolution_counts_from_annotations": {
+          "1280x720": 1071
+        }
+      }
+    },
+    "archives": [
+      {
+        "path": "data/SportsAction/data/test/aerobic_gymnastics.tar",
+        "bytes": 4462100480,
+        "headers_ok": true,
+        "members": 264,
+        "videos": 263,
+        "payload_bytes": 4461891679,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/test/basketball.tar",
+        "bytes": 6842480640,
+        "headers_ok": true,
+        "members": 275,
+        "videos": 274,
+        "payload_bytes": 6842259949,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/test/football.tar",
+        "bytes": 5641830400,
+        "headers_ok": true,
+        "members": 267,
+        "videos": 266,
+        "payload_bytes": 5641620519,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/test/volleyball.tar",
+        "bytes": 4301987840,
+        "headers_ok": true,
+        "members": 269,
+        "videos": 268,
+        "payload_bytes": 4301777507,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/trainval/aerobic_gymnastics.tar",
+        "bytes": 9668136960,
+        "headers_ok": true,
+        "members": 538,
+        "videos": 537,
+        "payload_bytes": 9667718585,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/trainval/basketball.tar",
+        "bytes": 15545866240,
+        "headers_ok": true,
+        "members": 527,
+        "videos": 526,
+        "payload_bytes": 15545457325,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/trainval/football.tar",
+        "bytes": 12261324800,
+        "headers_ok": true,
+        "members": 535,
+        "videos": 534,
+        "payload_bytes": 12260909562,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      },
+      {
+        "path": "data/SportsAction/data/trainval/volleyball.tar",
+        "bytes": 6345482240,
+        "headers_ok": true,
+        "members": 533,
+        "videos": 532,
+        "payload_bytes": 6345063684,
+        "unsafe_paths": [],
+        "duplicate_names": [],
+        "members_beyond_file": [],
+        "zero_tar_footer": true
+      }
+    ],
+    "tube_problems": [],
+    "samples": [
+      {
+        "archive": "data/SportsAction/data/test/aerobic_gymnastics.tar",
+        "video": "aerobic_gymnastics/v_2KroSzspz-c_c001",
+        "split": "test",
+        "bytes": 15200517,
+        "probe": {
+          "ok": true,
+          "duration_s": 28.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 700,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 700,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 14.0,
+              "decoded_s": [
+                14.0,
+                14.04,
+                14.08
+              ]
+            },
+            {
+              "requested_s": 27.0,
+              "decoded_s": [
+                27.0,
+                27.04,
+                27.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/test/basketball.tar",
+        "video": "basketball/v_08ef3Zy0kjU_c600",
+        "split": "test",
+        "bytes": 42739120,
+        "probe": {
+          "ok": true,
+          "duration_s": 25.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 625,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 625,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 12.5,
+              "decoded_s": [
+                12.52,
+                12.56,
+                12.6
+              ]
+            },
+            {
+              "requested_s": 24.0,
+              "decoded_s": [
+                24.0,
+                24.04,
+                24.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/test/football.tar",
+        "video": "football/v_1UDUODIBSsc_c001",
+        "split": "test",
+        "bytes": 40719288,
+        "probe": {
+          "ok": true,
+          "duration_s": 37.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 925,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 925,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 18.5,
+              "decoded_s": [
+                18.52,
+                18.56,
+                18.6
+              ]
+            },
+            {
+              "requested_s": 36.0,
+              "decoded_s": [
+                36.0,
+                36.04,
+                36.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/test/volleyball.tar",
+        "video": "volleyball/v_-9DztB6pi0s_c001",
+        "split": "test",
+        "bytes": 13538733,
+        "probe": {
+          "ok": true,
+          "duration_s": 7.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 175,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 175,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 3.5,
+              "decoded_s": [
+                3.52,
+                3.56,
+                3.6
+              ]
+            },
+            {
+              "requested_s": 6.0,
+              "decoded_s": [
+                6.0,
+                6.04,
+                6.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/aerobic_gymnastics.tar",
+        "video": "aerobic_gymnastics/v_-hyYa8ijq-8_c001",
+        "split": "train",
+        "bytes": 23160294,
+        "probe": {
+          "ok": true,
+          "duration_s": 28.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 700,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 700,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 14.0,
+              "decoded_s": [
+                14.0,
+                14.04,
+                14.08
+              ]
+            },
+            {
+              "requested_s": 27.0,
+              "decoded_s": [
+                27.0,
+                27.04,
+                27.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/aerobic_gymnastics.tar",
+        "video": "aerobic_gymnastics/v_4RKB-3ER_GA_c001",
+        "split": "valid",
+        "bytes": 7486329,
+        "probe": {
+          "ok": true,
+          "duration_s": 24.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 600,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 600,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 12.0,
+              "decoded_s": [
+                12.0,
+                12.04,
+                12.08
+              ]
+            },
+            {
+              "requested_s": 23.0,
+              "decoded_s": [
+                23.0,
+                23.04,
+                23.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/basketball.tar",
+        "video": "basketball/v_-9kabh1K8UA_c002",
+        "split": "train",
+        "bytes": 14454175,
+        "probe": {
+          "ok": true,
+          "duration_s": 14.04,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 351,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 351,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 7.02,
+              "decoded_s": [
+                7.04,
+                7.08,
+                7.12
+              ]
+            },
+            {
+              "requested_s": 13.04,
+              "decoded_s": [
+                13.04,
+                13.08,
+                13.12
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/basketball.tar",
+        "video": "basketball/v_-6Os86HzwCs_c001",
+        "split": "valid",
+        "bytes": 42009126,
+        "probe": {
+          "ok": true,
+          "duration_s": 33.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 825,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 825,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 16.5,
+              "decoded_s": [
+                16.52,
+                16.56,
+                16.6
+              ]
+            },
+            {
+              "requested_s": 32.0,
+              "decoded_s": [
+                32.0,
+                32.04,
+                32.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/football.tar",
+        "video": "football/v_04WltVKrWJI_c001",
+        "split": "train",
+        "bytes": 22382416,
+        "probe": {
+          "ok": true,
+          "duration_s": 32.04,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 801,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 801,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 16.02,
+              "decoded_s": [
+                16.04,
+                16.08,
+                16.12
+              ]
+            },
+            {
+              "requested_s": 31.04,
+              "decoded_s": [
+                31.04,
+                31.08,
+                31.12
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/football.tar",
+        "video": "football/v_-hhDbvY5aAM_c001",
+        "split": "valid",
+        "bytes": 37154607,
+        "probe": {
+          "ok": true,
+          "duration_s": 38.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 950,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 950,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 19.0,
+              "decoded_s": [
+                19.0,
+                19.04,
+                19.08
+              ]
+            },
+            {
+              "requested_s": 37.0,
+              "decoded_s": [
+                37.0,
+                37.04,
+                37.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/volleyball.tar",
+        "video": "volleyball/v_0kUtTtmLaJA_c001",
+        "split": "train",
+        "bytes": 10660510,
+        "probe": {
+          "ok": true,
+          "duration_s": 8.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 200,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 200,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 4.0,
+              "decoded_s": [
+                4.0,
+                4.04,
+                4.08
+              ]
+            },
+            {
+              "requested_s": 7.0,
+              "decoded_s": [
+                7.0,
+                7.04,
+                7.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      },
+      {
+        "archive": "data/SportsAction/data/trainval/volleyball.tar",
+        "video": "volleyball/v_2Dnx8BpgUEs_c001",
+        "split": "valid",
+        "bytes": 10019854,
+        "probe": {
+          "ok": true,
+          "duration_s": 7.0,
+          "fps": 25.0,
+          "width": 1280,
+          "height": 720,
+          "codec": "mpeg4",
+          "nb_frames": 175,
+          "time_base": "1/12800"
+        },
+        "annotation_nframes": 175,
+        "decode": {
+          "ok": true,
+          "windows": [
+            {
+              "requested_s": 0,
+              "decoded_s": [
+                0.0,
+                0.04,
+                0.08
+              ]
+            },
+            {
+              "requested_s": 3.5,
+              "decoded_s": [
+                3.52,
+                3.56,
+                3.6
+              ]
+            },
+            {
+              "requested_s": 6.0,
+              "decoded_s": [
+                6.0,
+                6.04,
+                6.08
+              ]
+            }
+          ]
+        },
+        "header_frame_count_matches_annotation": true,
+        "annotation_resolution_matches": true
+      }
+    ],
+    "missing_media": {
+      "trainval": [],
+      "test": []
+    },
+    "unreferenced_media": {
+      "trainval": [],
+      "test": []
+    },
+    "archives_bytes": 65069209600,
+    "payload_bytes": 65066698810,
+    "annotation_download_cache": {
+      "multisports_half_test.pkl": {
+        "revision": "01600ce7eabbf42a5ee7c82b82f49a11597b3a5f",
+        "etag": "1c9f625f13475e9081b1edf9a9859bd29a3a507ea12003ecd4fdcf423d2e8043",
+        "matches_cached_lfs_sha256": true
+      },
+      "multisports_test.pkl": {
+        "revision": "01600ce7eabbf42a5ee7c82b82f49a11597b3a5f",
+        "etag": "41c415be846bbc0abff0ee5721f4ff3800f5c72351de8da7e49b64a44d53867b",
+        "matches_cached_lfs_sha256": true
+      },
+      "multisports_GT.pkl": {
+        "revision": "01600ce7eabbf42a5ee7c82b82f49a11597b3a5f",
+        "etag": "e6579fb0986713c0a681dd0abef2475eedb416915706b69c3e8580f501a46942",
+        "matches_cached_lfs_sha256": true
+      }
+    }
+  }
+}

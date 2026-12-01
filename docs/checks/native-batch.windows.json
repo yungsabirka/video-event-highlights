@@ -1,0 +1,203 @@
+{
+  "config": {
+    "artifact_limit_bytes": 268435456,
+    "baseline_batch_size": 1,
+    "batch_size": 1,
+    "candidate_batch_size": 2,
+    "cpu_threads": 2,
+    "decoder_threads": 1,
+    "duration_seconds": 60,
+    "embedding_atol": 1e-06,
+    "embedding_rtol": 1e-05,
+    "experiment_id": "o02-native-batch2-v1",
+    "factor": "native_batch",
+    "families": [
+      "x3d_s",
+      "slowfast_r50"
+    ],
+    "hypothesis": "batch two unchanged native subclips in FP32 with accepted spatial reuse",
+    "label_prefix": "o02",
+    "maximum_cuda_allocation_bytes": 4294967296,
+    "maximum_first_scores_extra_seconds": 0.1,
+    "maximum_first_scores_ratio": 1.2,
+    "minimum_faster_pairs": 2,
+    "minimum_median_speedup": 1.05,
+    "orders": [
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ]
+    ],
+    "precision": "float32",
+    "quality_gate": "reference_input_bitwise_tests_and_all_embeddings_scores_parity_not_event_quality_claim",
+    "repeats": 3,
+    "report_name": "native-batch.windows.json",
+    "schema_version": 1,
+    "score_atol": 1e-05,
+    "seed": 42,
+    "start_seconds": 2308.631,
+    "wall_limit_seconds": 540
+  },
+  "decisions": {
+    "slowfast_r50": {
+      "accepted_for_fp32_path": false,
+      "baseline_median_seconds": 35.44189020001795,
+      "baseline_seconds": [
+        35.54770140000619,
+        35.44189020001795,
+        35.01537710003322
+      ],
+      "candidate_median_seconds": 35.56588939996436,
+      "candidate_seconds": [
+        36.63975630002096,
+        35.324209100042935,
+        35.56588939996436
+      ],
+      "faster_pairs": 1,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 3.1364182000397705,
+        "candidate": 3.327205000037793
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "speed/latency/memory/parity gate not passed; keep reference",
+      "speedup": 0.9965135358052782
+    },
+    "x3d_s": {
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 15.912111399986316,
+      "baseline_seconds": [
+        15.912111399986316,
+        15.783434899989516,
+        16.13017060002312
+      ],
+      "candidate_median_seconds": 14.45416490000207,
+      "candidate_seconds": [
+        14.45416490000207,
+        14.255215000011958,
+        14.513903500046581
+      ],
+      "faster_pairs": 3,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 1.1385734000359662,
+        "candidate": 1.1120057000080124
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speedup": 1.1008668788595346
+    }
+  },
+  "mlflow_run_id": "0c17ee52beb2494392ce5a7f0f7a5c10",
+  "quality_scope": "all reference embeddings and diagnostic scores; no trained3D event-quality claim",
+  "runs": [
+    {
+      "family": "x3d_s",
+      "label": "o02-x3d_s-r0-baseline",
+      "repeat": 0,
+      "report": "docs/checks/o02-x3d_s-r0-baseline.json",
+      "seconds": 15.912111399986316,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o02-x3d_s-r0-candidate",
+      "repeat": 0,
+      "report": "docs/checks/o02-x3d_s-r0-candidate.json",
+      "seconds": 14.45416490000207,
+      "variant": "candidate"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o02-x3d_s-r1-candidate",
+      "repeat": 1,
+      "report": "docs/checks/o02-x3d_s-r1-candidate.json",
+      "seconds": 14.255215000011958,
+      "variant": "candidate"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o02-x3d_s-r1-baseline",
+      "repeat": 1,
+      "report": "docs/checks/o02-x3d_s-r1-baseline.json",
+      "seconds": 15.783434899989516,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o02-x3d_s-r2-baseline",
+      "repeat": 2,
+      "report": "docs/checks/o02-x3d_s-r2-baseline.json",
+      "seconds": 16.13017060002312,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o02-x3d_s-r2-candidate",
+      "repeat": 2,
+      "report": "docs/checks/o02-x3d_s-r2-candidate.json",
+      "seconds": 14.513903500046581,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o02-slowfast_r50-r0-baseline",
+      "repeat": 0,
+      "report": "docs/checks/o02-slowfast_r50-r0-baseline.json",
+      "seconds": 35.54770140000619,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o02-slowfast_r50-r0-candidate",
+      "repeat": 0,
+      "report": "docs/checks/o02-slowfast_r50-r0-candidate.json",
+      "seconds": 36.63975630002096,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o02-slowfast_r50-r1-candidate",
+      "repeat": 1,
+      "report": "docs/checks/o02-slowfast_r50-r1-candidate.json",
+      "seconds": 35.324209100042935,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o02-slowfast_r50-r1-baseline",
+      "repeat": 1,
+      "report": "docs/checks/o02-slowfast_r50-r1-baseline.json",
+      "seconds": 35.44189020001795,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o02-slowfast_r50-r2-baseline",
+      "repeat": 2,
+      "report": "docs/checks/o02-slowfast_r50-r2-baseline.json",
+      "seconds": 35.01537710003322,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o02-slowfast_r50-r2-candidate",
+      "repeat": 2,
+      "report": "docs/checks/o02-slowfast_r50-r2-candidate.json",
+      "seconds": 35.56588939996436,
+      "variant": "candidate"
+    }
+  ],
+  "test_used": false,
+  "wall_seconds": 310.60899999999674
+}

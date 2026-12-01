@@ -1,0 +1,14 @@
+{
+  "x3d_s": {
+    "url": "https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/X3D_S.pyth",
+    "path": ".cache/weights/X3D_S.pyth",
+    "sha256": "26b95f1605d49650b54049db40ba3a56e023b86b58c3b3e0e10e0992a9c8682f",
+    "bytes": 30779313
+  },
+  "slowfast_r50": {
+    "url": "https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOWFAST_8x8_R50.pyth",
+    "path": ".cache/weights/SLOWFAST_8x8_R50.pyth",
+    "sha256": "454f39e1c1f985df2bee2aa27887ed53ff56e74ed8b8cca11203a1a1264d7cc2",
+    "bytes": 277138115
+  }
+}

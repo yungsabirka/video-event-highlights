@@ -1,0 +1,12 @@
+{
+  "runtime_cap_seconds": 3600,
+  "cache_cap_bytes": 134217728,
+  "expected_active_minutes": [10, 30],
+  "seed": 42,
+  "head_batch_size": 16,
+  "max_epochs": 100,
+  "patience": 15,
+  "learning_rate": 0.001,
+  "positive_radius_ms": 2500,
+  "outer_radius_ms": 8000
+}

@@ -1,0 +1,74 @@
+{
+  "models": {
+    "slowfast_r50": {
+      "profiles": {
+        "baseline": {
+          "wall_s": 144.61701330001233,
+          "rtf": 0.8034278516667351,
+          "first_scores_s_excluding_imports": 4.256053699995391,
+          "cuda_bytes": 292931072,
+          "rss_bytes": 1339179008,
+          "cpu_c": 83.375,
+          "gpu_c": 57.0,
+          "export_verification_s": 6.254312100005336
+        },
+        "candidate": {
+          "wall_s": 78.02363730000798,
+          "rtf": 0.433464651666711,
+          "first_scores_s_excluding_imports": 2.89960369997425,
+          "cuda_bytes": 293220864,
+          "rss_bytes": 1203286016,
+          "cpu_c": 84.25,
+          "gpu_c": 61.0,
+          "export_verification_s": 5.755102600029204
+        }
+      },
+      "speedup": 1.8535025833767116,
+      "parity": {
+        "embedding_bitwise_equal": true,
+        "embedding_max_absolute_difference": 0.0,
+        "parity_passed": true,
+        "score_max_absolute_difference": 0.0
+      },
+      "diagnostic_candidates_equal": true
+    },
+    "x3d_s": {
+      "profiles": {
+        "baseline": {
+          "wall_s": 56.19784090004396,
+          "rtf": 0.31221022722246644,
+          "first_scores_s_excluding_imports": 1.621303399966564,
+          "cuda_bytes": 110402048,
+          "rss_bytes": 1108975616,
+          "cpu_c": 76.37501,
+          "gpu_c": 44.0,
+          "export_verification_s": 5.652379099978134
+        },
+        "candidate": {
+          "wall_s": 29.149923000019044,
+          "rtf": 0.16194401666677247,
+          "first_scores_s_excluding_imports": 1.1125315999961458,
+          "cuda_bytes": 175352832,
+          "rss_bytes": 1094303744,
+          "cpu_c": 83.5,
+          "gpu_c": 51.0,
+          "export_verification_s": 5.799888500012457
+        }
+      },
+      "speedup": 1.9278898575480712,
+      "parity": {
+        "embedding_bitwise_equal": false,
+        "embedding_max_absolute_difference": 1.5497207641601562e-06,
+        "parity_passed": true,
+        "score_max_absolute_difference": 1.1920928955078125e-07
+      },
+      "diagnostic_candidates_equal": true
+    }
+  },
+  "pairs_per_model": 1,
+  "video_seconds": 180,
+  "cpu_observation_peak_c": 84.25,
+  "test_used": false,
+  "raw_report": "docs/checks/sai35-fp32.windows.json",
+  "mlflow_run_id": "ee918186440d48f8a93568df9072b39c"
+}

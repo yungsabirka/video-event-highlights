@@ -1,0 +1,9 @@
+{
+  "runtime_cap_seconds": 10800,
+  "cache_cap_bytes": 1073741824,
+  "seed": 42,
+  "bank_chunk_size": 128,
+  "frame_batch_size": 8,
+  "head_batch_size": 64,
+  "expected_active_minutes": [45, 90]
+}

@@ -1,0 +1,42 @@
+schema_version = 1
+name = "tracking-smoke"
+purpose = "infrastructure_smoke_not_model_comparison"
+seed = 42
+device = "cpu"
+cpu_threads = 2
+deterministic = true
+
+[data]
+manifest_dir = "experiments/manifests/soccernet-v1"
+task_config = "configs/task.toml"
+protocol_config = "configs/protocol.toml"
+input_config = "configs/resnet18-input.toml"
+train_samples = 2
+validation_samples = 1
+
+[model]
+# RGB channel means -> tiny head. This is NOT any of the four research models.
+kind = "diagnostic_rgb_mean_linear"
+weights = "random_seeded"
+input_features = 3
+num_outputs = 4
+dropout = 0.2
+
+[training]
+steps = 3
+optimizer = "SGD"
+learning_rate = 0.01
+momentum = 0.9
+loss = "BCEWithLogitsLoss"
+checkpoint = "model_optimizer_rng"
+
+[metrics]
+training = "diagnostic_bce"
+validation = "diagnostic_validation_bce"
+quality_claims = false
+
+[tracking]
+experiment = "infrastructure-smoke"
+directory = "runs/mlflow"
+work_directory = "runs/work"
+backend = "local_sqlite"

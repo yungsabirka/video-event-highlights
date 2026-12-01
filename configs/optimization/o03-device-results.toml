@@ -1,0 +1,33 @@
+schema_version = 1
+experiment_id = "o03-device-results-v1"
+seed = 42
+families = ["x3d_s", "slowfast_r50"]
+duration_seconds = 60
+start_seconds = 2308.631
+repeats = 3
+orders = [["baseline", "candidate"], ["candidate", "baseline"], ["baseline", "candidate"]]
+minimum_median_speedup = 1.05
+minimum_faster_pairs = 2
+embedding_atol = 0.000001
+embedding_rtol = 0.00001
+score_atol = 0.00001
+wall_limit_seconds = 540
+artifact_limit_bytes = 268435456
+precision = "float32"
+cpu_threads = 2
+decoder_threads = 1
+batch_size = 1
+quality_gate = "reference_input_bitwise_tests_and_all_embeddings_scores_parity_not_event_quality_claim"
+
+factor = "device_results"
+label_prefix = "o03"
+report_name = "device-results.windows.json"
+hypothesis = "keep unchanged embeddings on GPU through head; bounded validated block transfers"
+transfer_block_size = 32
+maximum_first_scores_ratio = 1.2
+maximum_first_scores_extra_seconds = 0.1
+maximum_cuda_allocation_bytes = 4294967296
+
+[native_batch_by_family]
+x3d_s = 2
+slowfast_r50 = 1

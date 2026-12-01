@@ -1,0 +1,43 @@
+{
+  "analysis_duration_ms": 60000,
+  "clips": [
+    {
+      "actual_duration_ms": 61000,
+      "end_ms": 2374631.0,
+      "event_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "file": "clip-001.mp4",
+      "start_ms": 2313631.0
+    }
+  ],
+  "elapsed_seconds": 16.402238800015766,
+  "events_json_coordinates_verified": true,
+  "exported_clips": 1,
+  "exports_fully_decoded": true,
+  "ok": true,
+  "output_directory": "outputs/sai-15-validation-demo",
+  "predicted_events": 13,
+  "quality_evaluated": false,
+  "test_used": false,
+  "tests_passed": 34,
+  "thresholds": {
+    "Corner": 0.45,
+    "Goal": 0.15,
+    "Shots on target": 0.15,
+    "Substitution": 0.2
+  },
+  "windows": 53
+}

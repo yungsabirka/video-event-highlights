@@ -1,0 +1,145 @@
+[
+  {
+    "match": "europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea",
+    "url": "https://huggingface.co/datasets/SoccerNet/SN-Labels/resolve/main/europe_uefa-champions-league/2014-2015/2015-02-17%20-%2022-45%20Paris%20SG%201%20-%201%20Chelsea/Labels-v2.json",
+    "path": "research/source-data/h06-label-check/official-1.json",
+    "sha256": "bfea2295e05c22a359491b68d886a2af581e64329c29cc14ad0bd95617a899b7",
+    "goal_annotations": [
+      {
+        "gameTime": "1 - 35:24",
+        "label": "Goal",
+        "position": "2124032",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 08:52",
+        "label": "Goal",
+        "position": "532000",
+        "team": "home",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 08:52",
+        "label": "Goal",
+        "position": "532069",
+        "team": "home",
+        "visibility": "visible"
+      }
+    ]
+  },
+  {
+    "match": "europe_uefa-champions-league/2014-2015/2014-11-04 - 22-45 Arsenal 3 - 3 Anderlecht",
+    "url": "https://huggingface.co/datasets/SoccerNet/SN-Labels/resolve/main/europe_uefa-champions-league/2014-2015/2014-11-04%20-%2022-45%20Arsenal%203%20-%203%20Anderlecht/Labels-v2.json",
+    "path": "research/source-data/h06-label-check/official-2.json",
+    "sha256": "0fad4203d0a25a6ac36684f02b2f71ecc11a9c2a93a55cdff1da4eeeaf6e5e1f",
+    "goal_annotations": [
+      {
+        "gameTime": "1 - 24:23",
+        "label": "Goal",
+        "position": "1463125",
+        "team": "home",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "1 - 28:02",
+        "label": "Goal",
+        "position": "1682178",
+        "team": "home",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 12:35",
+        "label": "Goal",
+        "position": "755531",
+        "team": "home",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 15:12",
+        "label": "Goal",
+        "position": "912836",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 27:03",
+        "label": "Goal",
+        "position": "1623762",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 44:26",
+        "label": "Goal",
+        "position": "2666000",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 44:26",
+        "label": "Goal",
+        "position": "2666690",
+        "team": "away",
+        "visibility": "visible"
+      }
+    ]
+  },
+  {
+    "match": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Arsenal 1 - 3 Monaco",
+    "url": "https://huggingface.co/datasets/SoccerNet/SN-Labels/resolve/main/europe_uefa-champions-league/2014-2015/2015-02-25%20-%2022-45%20Arsenal%201%20-%203%20Monaco/Labels-v2.json",
+    "path": "research/source-data/h06-label-check/official-3.json",
+    "sha256": "cc6913bd9d6d6719cdba10562627e99962f4de0f61501fc9759dc24e42e2e65f",
+    "goal_annotations": [
+      {
+        "gameTime": "1 - 37:39",
+        "label": "Goal",
+        "position": "2259000",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "1 - 37:39",
+        "label": "Goal",
+        "position": "2259810",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 07:40",
+        "label": "Goal",
+        "position": "460000",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 07:40",
+        "label": "Goal",
+        "position": "460577",
+        "team": "away",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 45:06",
+        "label": "Goal",
+        "position": "2706000",
+        "team": "home",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 45:06",
+        "label": "Goal",
+        "position": "2706214",
+        "team": "home",
+        "visibility": "visible"
+      },
+      {
+        "gameTime": "2 - 48:23",
+        "label": "Goal",
+        "position": "2903051",
+        "team": "away",
+        "visibility": "visible"
+      }
+    ]
+  }
+]

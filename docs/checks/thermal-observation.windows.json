@@ -1,0 +1,168 @@
+{
+  "actual_load_seconds": 600.25,
+  "automatic_temperature_stop": false,
+  "completed": true,
+  "cpu_temperature_available": false,
+  "cpu_temperature_note": "No Windows/WMI CPU temperature provider found; load is not temperature",
+  "last_minute_gpu_temperature_mean_c": 57.333333333333336,
+  "phases": {
+    "baseline": {
+      "cpu_system_load_percent": {
+        "first": 7.232401157184187,
+        "last": 6.56117329216519,
+        "max": 9.895833333333337,
+        "mean": 7.0721788382022455,
+        "min": 5.714285714285716
+      },
+      "gpu_load_percent": {
+        "first": 2.0,
+        "last": 27.0,
+        "max": 27.0,
+        "mean": 10.0,
+        "min": 2.0
+      },
+      "gpu_memory_mib": {
+        "first": 949.0,
+        "last": 888.0,
+        "max": 1092.0,
+        "mean": 942.0,
+        "min": 858.0
+      },
+      "gpu_power_w": {
+        "first": 6.46,
+        "last": 21.67,
+        "max": 22.41,
+        "mean": 11.828333333333333,
+        "min": 6.45
+      },
+      "gpu_temperature_c": {
+        "first": 50.0,
+        "last": 50.0,
+        "max": 50.0,
+        "mean": 50.0,
+        "min": 50.0
+      },
+      "samples": 6
+    },
+    "initialisation": {
+      "cpu_system_load_percent": {
+        "first": 4.839020628494318,
+        "last": 4.839020628494318,
+        "max": 4.839020628494318,
+        "mean": 4.839020628494318,
+        "min": 4.839020628494318
+      },
+      "gpu_load_percent": {
+        "first": 6.0,
+        "last": 6.0,
+        "max": 6.0,
+        "mean": 6.0,
+        "min": 6.0
+      },
+      "gpu_memory_mib": {
+        "first": 895.0,
+        "last": 895.0,
+        "max": 895.0,
+        "mean": 895.0,
+        "min": 895.0
+      },
+      "gpu_power_w": {
+        "first": 14.03,
+        "last": 14.03,
+        "max": 14.03,
+        "mean": 14.03,
+        "min": 14.03
+      },
+      "gpu_temperature_c": {
+        "first": 50.0,
+        "last": 50.0,
+        "max": 50.0,
+        "mean": 50.0,
+        "min": 50.0
+      },
+      "samples": 1
+    },
+    "load": {
+      "cpu_system_load_percent": {
+        "first": 17.611882716049386,
+        "last": 16.63461538461538,
+        "max": 40.34615384615384,
+        "mean": 18.093496936641568,
+        "min": 13.91673091750193
+      },
+      "gpu_load_percent": {
+        "first": 30.0,
+        "last": 27.0,
+        "max": 44.0,
+        "mean": 31.23728813559322,
+        "min": 24.0
+      },
+      "gpu_memory_mib": {
+        "first": 1421.0,
+        "last": 1277.0,
+        "max": 1494.0,
+        "mean": 1313.9830508474577,
+        "min": 1253.0
+      },
+      "gpu_power_w": {
+        "first": 59.88,
+        "last": 26.84,
+        "max": 84.88,
+        "mean": 42.32237288135593,
+        "min": 24.01
+      },
+      "gpu_temperature_c": {
+        "first": 52.0,
+        "last": 54.0,
+        "max": 60.0,
+        "mean": 54.63559322033898,
+        "min": 50.0
+      },
+      "samples": 118
+    },
+    "recovery": {
+      "cpu_system_load_percent": {
+        "first": 11.615384615384617,
+        "last": 4.203625144620126,
+        "max": 11.615384615384617,
+        "mean": 5.527492809551424,
+        "min": 3.6353144835545304
+      },
+      "gpu_load_percent": {
+        "first": 2.0,
+        "last": 11.0,
+        "max": 16.0,
+        "mean": 11.416666666666666,
+        "min": 2.0
+      },
+      "gpu_memory_mib": {
+        "first": 899.0,
+        "last": 877.0,
+        "max": 899.0,
+        "mean": 878.8333333333334,
+        "min": 877.0
+      },
+      "gpu_power_w": {
+        "first": 21.15,
+        "last": 6.42,
+        "max": 21.15,
+        "mean": 7.975833333333333,
+        "min": 6.3
+      },
+      "gpu_temperature_c": {
+        "first": 53.0,
+        "last": 46.0,
+        "max": 53.0,
+        "mean": 48.333333333333336,
+        "min": 46.0
+      },
+      "samples": 12
+    }
+  },
+  "power_settings_changed": false,
+  "requested_load_seconds": 600,
+  "samples_file": ".cache/thermal-observation/samples.jsonl",
+  "telemetry_errors": [],
+  "windows": 572,
+  "workload": "slowfast_r50_real_decode_transform_frozen_extract_four_native_subclips"
+}

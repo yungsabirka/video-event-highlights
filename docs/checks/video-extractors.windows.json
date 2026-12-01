@@ -1,0 +1,58 @@
+{
+  "models": {
+    "slowfast_r50": {
+      "cache_key": "433de1b5101eed189fa431e3438769bec42f11dd58d754501bc3967346c9715f",
+      "cache_path": ".cache/features/slowfast_r50/433de1b5101eed189fa431e3438769bec42f11dd58d754501bc3967346c9715f",
+      "cuda_peak_allocated_bytes": 259675136,
+      "frozen_eval_bn_unchanged": true,
+      "input_shapes": [
+        [
+          3,
+          8,
+          256,
+          256
+        ],
+        [
+          3,
+          32,
+          256,
+          256
+        ]
+      ],
+      "recomputed_identical": true,
+      "reused": false,
+      "seconds": 2.496796899999026,
+      "shape": [
+        4,
+        2304
+      ],
+      "windows": 2
+    },
+    "x3d_s": {
+      "cache_key": "4e7776dd8e713fb0ba890884a41e9d718246fa2fc5a97798911c2a38137250ee",
+      "cache_path": ".cache/features/x3d_s/4e7776dd8e713fb0ba890884a41e9d718246fa2fc5a97798911c2a38137250ee",
+      "cuda_peak_allocated_bytes": 77018624,
+      "frozen_eval_bn_unchanged": true,
+      "input_shapes": [
+        3,
+        13,
+        182,
+        182
+      ],
+      "recomputed_identical": true,
+      "reused": false,
+      "seconds": 1.4960055999690667,
+      "shape": [
+        4,
+        2048
+      ],
+      "windows": 2
+    }
+  },
+  "ok": true,
+  "reuse_verified": true,
+  "scope": "small_gpu_acceptance_not_full_resource_pilot",
+  "shards_unchanged": true,
+  "test_used": false,
+  "tests_passed": 38
+}

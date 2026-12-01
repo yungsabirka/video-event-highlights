@@ -1,0 +1,92 @@
+{
+  "all_splits_dense_stride1": {
+    "cache_gib_with_30percent_overhead": 360.2414934829809,
+    "linear_extraction_machine_hours": 1363.0310963280933,
+    "windows_per_extractor": 2744637
+  },
+  "budgets": {
+    "balanced": {
+      "cache_cap_gib": 30,
+      "estimated_cache_gib_with_30percent_overhead": 8.552962261065842,
+      "estimated_head_training_with_reads_hours": 1.3911579854821967,
+      "extraction_batch_size": 1,
+      "hard_cap_machine_hours": 96,
+      "head_batch_size": 16,
+      "linear_extraction_hours": 32.36149565903391,
+      "max_epochs": 100,
+      "patience": 15,
+      "planning_range_machine_hours": [
+        67.50530728903222,
+        101.25796093354833
+      ],
+      "seed": [
+        42
+      ],
+      "status": "proposal_not_authorised",
+      "stop_rules": [
+        "stop at time/disk cap and report, no silent subsampling",
+        "stop on OOM or nonfinite loss; no model substitution",
+        "validation only for tuning; test once after recipe freeze",
+        "do not start finetuning under this frozen budget"
+      ],
+      "test_matches": [
+        "germany_bundesliga/2016-2017/2016-11-19 - 20-30 Dortmund 1 - 0 Bayern Munich",
+        "italy_serie-a/2016-2017/2016-09-25 - 21-45 Fiorentina 0 - 0 AC Milan",
+        "spain_laliga/2016-2017/2016-09-24 - 21-45 Las Palmas 2 - 2 Real Madrid",
+        "england_epl/2015-2016/2016-03-01 - 22-45 Norwich 1 - 2 Chelsea",
+        "europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Arsenal 2 - 2 Paris SG"
+      ],
+      "test_windows": 27702,
+      "total_windows_per_extractor": 65164,
+      "train_windows": 10000,
+      "valid_matches": [
+        "spain_laliga/2014-2015/2015-04-11 - 21-00 Sevilla 2 - 2 Barcelona",
+        "england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough",
+        "england_epl/2015-2016/2015-10-03 - 17-00 Manchester City 6 - 1 Newcastle Utd",
+        "france_ligue-1/2016-2017/2016-08-21 - 21-45 Paris SG 3 - 0 Metz",
+        "germany_bundesliga/2016-2017/2016-12-03 - 17-30 Dortmund 4 - 1 B. Monchengladbach"
+      ],
+      "valid_windows": 27462
+    },
+    "quick": {
+      "cache_cap_gib": 20,
+      "estimated_cache_gib_with_30percent_overhead": 3.4499817849136893,
+      "estimated_head_training_with_reads_hours": 0.5698183108535078,
+      "extraction_batch_size": 1,
+      "hard_cap_machine_hours": 48,
+      "head_batch_size": 16,
+      "linear_extraction_hours": 13.053555849820553,
+      "max_epochs": 100,
+      "patience": 15,
+      "planning_range_machine_hours": [
+        27.24674832134812,
+        40.87012248202218
+      ],
+      "seed": [
+        42
+      ],
+      "status": "proposal_not_authorised",
+      "stop_rules": [
+        "stop at time/disk cap and report, no silent subsampling",
+        "stop on OOM or nonfinite loss; no model substitution",
+        "validation only for tuning; test once after recipe freeze",
+        "do not start finetuning under this frozen budget"
+      ],
+      "test_matches": [
+        "germany_bundesliga/2016-2017/2016-11-19 - 20-30 Dortmund 1 - 0 Bayern Munich",
+        "italy_serie-a/2016-2017/2016-09-25 - 21-45 Fiorentina 0 - 0 AC Milan"
+      ],
+      "test_windows": 11252,
+      "total_windows_per_extractor": 26285,
+      "train_windows": 4096,
+      "valid_matches": [
+        "spain_laliga/2014-2015/2015-04-11 - 21-00 Sevilla 2 - 2 Barcelona",
+        "england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough"
+      ],
+      "valid_windows": 10937
+    }
+  },
+  "caveat": "8 windows, warmed OS cache, naive repeated decoding; linear projections, not guarantees; no finetuning/export included",
+  "cost_seconds_per_window_all_three_extractors": 1.7878181875348673,
+  "status": "awaiting_user_choice"
+}

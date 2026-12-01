@@ -1,0 +1,30 @@
+[
+  {
+    "number": 1,
+    "latex": "Z_i=E_{\\theta}(U_i),\\qquad p_i^{v}=\\sigma\\!\\left(g_{\\phi}(Z_i,M_i)\\right).",
+    "file": "equation-01.png",
+    "width_inches": 2.4556500000000003,
+    "height_inches": 0.19615781249999997
+  },
+  {
+    "number": 2,
+    "latex": "\\operatorname{Attention}(Q,K,V)=\\operatorname{softmax}\\!\\left(\\frac{QK^{\\mathsf{T}}}{\\sqrt{d_k}}\\right)V.",
+    "file": "equation-02.png",
+    "width_inches": 2.6264999999999996,
+    "height_inches": 0.33210000000000006
+  },
+  {
+    "number": 3,
+    "latex": "p_i=(1-\\alpha)p_i^v+\\alpha p_i^a,\\qquad \\alpha\\in\\{0;0{,}25;0{,}5;0{,}75\\}.",
+    "file": "equation-03.png",
+    "width_inches": 3.4578,
+    "height_inches": 0.19615781249999997
+  },
+  {
+    "number": 4,
+    "latex": "C_i=\\left[\\max(0,\\tau_i-b),\\ \\min(T,\\tau_i+a)\\right].",
+    "file": "equation-04.png",
+    "width_inches": 2.5398,
+    "height_inches": 0.17999999999999994
+  }
+]

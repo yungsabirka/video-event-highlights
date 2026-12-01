@@ -1,0 +1,24 @@
+schema_version = 1
+subclips = 4
+window_policy = "evenly_spaced_native_subclips_within_8s"
+dtype = "float32"
+device = "cuda"
+batch_size = 1
+windows_per_split = 1
+mean = [0.45, 0.45, 0.45]
+std = [0.225, 0.225, 0.225]
+
+[x3d_s]
+frames = 13
+sampling_rate = 6
+reference_fps = 30
+crop = 182
+feature_dim = 2048
+
+[slowfast_r50]
+frames = 32
+sampling_rate = 2
+reference_fps = 30
+crop = 256
+alpha = 4
+feature_dim = 2304

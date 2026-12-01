@@ -1,0 +1,109 @@
+{
+  "checked_at_utc": "2026-11-03T12:50:25.437937+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "checks": {
+    "cuda": {
+      "ok": true,
+      "details": {
+        "gpu": "NVIDIA GeForce RTX 2060",
+        "cuda_runtime": "12.6",
+        "capability": [
+          7,
+          5
+        ],
+        "compiled_architectures": [
+          "sm_50",
+          "sm_60",
+          "sm_61",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90"
+        ],
+        "total_vram_bytes": 6442123264,
+        "forward_backward": "passed"
+      }
+    },
+    "pytorchvideo_transforms": {
+      "ok": true,
+      "details": {
+        "shape": [
+          3,
+          4,
+          16,
+          16
+        ]
+      }
+    },
+    "video": {
+      "ok": true,
+      "details": {
+        "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+        "executables": {
+          "ffmpeg": "D:\\ML\\Pycharm\\video-event-highlights\\.tools\\ffmpeg\\bin\\ffmpeg.exe",
+          "ffprobe": "D:\\ML\\Pycharm\\video-event-highlights\\.tools\\ffmpeg\\bin\\ffprobe.exe"
+        },
+        "codec": "h264",
+        "frames_pyav": 8,
+        "opencv_first_frame": [
+          64,
+          64,
+          3
+        ],
+        "timestamps_s": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875
+        ],
+        "synthetic_only": true
+      }
+    },
+    "resnet18": {
+      "ok": true,
+      "details": {
+        "output_shape": [
+          1,
+          1000
+        ],
+        "weights": "random; no download"
+      }
+    },
+    "x3d_s": {
+      "ok": true,
+      "details": {
+        "output_shape": [
+          1,
+          400
+        ],
+        "weights": "random; no download"
+      }
+    },
+    "slowfast_r50": {
+      "ok": true,
+      "details": {
+        "output_shape": [
+          1,
+          400
+        ],
+        "weights": "random; no download"
+      }
+    }
+  },
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "pytorchvideo": "0.1.5",
+    "numpy": "2.5.4",
+    "opencv-python-headless": "5.0.0.93",
+    "av": "19.0.2"
+  },
+  "purpose": "Environment smoke test, not an experiment or resource benchmark",
+  "ok": true
+}

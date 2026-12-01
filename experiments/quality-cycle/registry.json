@@ -1,0 +1,3831 @@
+{
+  "approved_on": "2026-11-13",
+  "common_protocol": {
+    "audio_control": "One frozen audio CNN and aligned cached development probabilities",
+    "auxiliary_metrics": [
+      "TP",
+      "FP",
+      "FN",
+      "precision",
+      "recall",
+      "local tight AP",
+      "FP per match",
+      "runtime",
+      "memory"
+    ],
+    "calibration_matches": 2,
+    "centered_positive_train_windows": 411,
+    "configurations": [
+      "resnet-pooling",
+      "resnet-transformer",
+      "x3d",
+      "slowfast"
+    ],
+    "contexts_seconds": [
+      8,
+      16
+    ],
+    "development_matches": 6,
+    "effective_head_batch_size": 16,
+    "families": [
+      "resnet18",
+      "x3d_s",
+      "slowfast_r50"
+    ],
+    "goal_radius_ms": 2500,
+    "learning_rate": 0.001,
+    "max_epochs": 100,
+    "native_sampling": "Keep each backbone's verified recipe and report differences explicitly",
+    "nms_ms": 4000,
+    "optimizer": "Adam",
+    "patience": 15,
+    "primary_metric": "event F1 with thresholds selected by the common development protocol",
+    "repeat_seeds": [
+      43,
+      44
+    ],
+    "seed": 42,
+    "smoothing_windows": 3,
+    "stride_ms": 1000,
+    "train_windows": 4096,
+    "window_ms": 8000
+  },
+  "confirmation_manifest": "experiments/manifests/quality-cycle/confirmation-valid.json",
+  "confirmation_panel_summary": {
+    "annotation_row_counts": {
+      "Corner": 49,
+      "Goal": 26,
+      "Shots on target": 68,
+      "Substitution": 35
+    },
+    "halves": 12,
+    "matches": 6,
+    "source_seconds": 32837.03,
+    "unique_normalised_event_counts": {
+      "Corner": 49,
+      "Goal": 26,
+      "Shots on target": 68,
+      "Substitution": 35
+    }
+  },
+  "cycle_issue": {
+    "identifier": "SAI-36",
+    "url": "https://linear.app/saiberia/issue/SAI-36/vypolnit-soglasovannyj-cikl-uluchshenij-i-sravneniya-modelej"
+  },
+  "decision_rules": [
+    "Change one factor in a controlled pair",
+    "Select parameters using development data",
+    "Save accepted and rejected experiments and their applicable configurations",
+    "Report per-match variation, parameter counts and computational costs",
+    "Confirm shortlisted candidates on the preselected additional validation panel",
+    "Freeze both four-architecture Goal candidate lanes and selected configurations before common final test; other event results retained as research under agreed Goal-only fallback",
+    "After inspecting final test, a new research cycle requires a separate control panel",
+    "Stop at an allocated budget and record incompleteness"
+  ],
+  "estimated_active_machine_hours": [
+    35,
+    80
+  ],
+  "hypotheses": [
+    {
+      "code": "H01",
+      "conclusion": "Sparse 32s raises video+audio F1 for all four configurations on six development matches. ResNet pooling reaches 14 TP/1 FP (F1 0.9032). SlowFast video F1/AP decline; ResNet Transformer fusion tight AP declines. Retain alternatives and confirm on later seeds/panels.",
+      "design": "Sparse 32s extent with the same tokens as 16s; paired head continuation from the same 16s weights; epoch 0 is eligible",
+      "estimated_active_time": "1–3 ч",
+      "implementation": "scripts/run_sai_goal_context32.py",
+      "linear_issue": "SAI-42",
+      "metrics": {
+        "charged_seconds": 5559.65699999989,
+        "summary": "runs/sai-goal-context32/summary.json",
+        "summary_sha256": "f83322bf8cecf1edca203d13232985be2a9b9406c1fc6402d49f8c9a7399c117",
+        "verification": "runs/sai-goal-context32/verification.json"
+      },
+      "previous_progress": {
+        "charged_seconds": 3453.5159999998286,
+        "checked_on": "2026-11-14",
+        "completed_stages": 7,
+        "pending_stage": "slowfast-32s",
+        "session_active": false,
+        "slowfast_train_cache_blocks": 374,
+        "total_stages": 8
+      },
+      "protocol": "runs/sai-goal-context32/plan.json",
+      "protocol_sha256": "6400ac91faea1082bd6862eece99102830dfd3d6874a7dee4186fa8185eccdd3",
+      "runtime_cap_hours": 4,
+      "source": "T-DEED и анализ временного контекста",
+      "status": "complete",
+      "title": "Проверить контекст 16 против 32 секунд",
+      "url": "https://linear.app/saiberia/issue/SAI-42/h01-proverit-kontekst-16-protiv-32-sekund"
+    },
+    {
+      "code": "H02",
+      "conclusion": "No gain for the tested residual VLAD adaptation and warm continuation recipe. All six arms trained 15 epochs but selected epoch 0 by calibration BCE; selected probabilities exactly match H01. Do not add H02 to the current recipe. This does not rule out other aggregation designs or training recipes.",
+      "cpu_tests": 7,
+      "decision": "not_added_to_current_recipe",
+      "design": "Three paired pooling continuations versus zero-initialized compact past/future VLAD adapters on existing H01 sparse 32s features; epoch 0 eligible",
+      "estimated_active_time": "1–3 ч",
+      "implementation": "scripts/run_sai_goal_vlad.py",
+      "linear_issue": "SAI-43",
+      "metrics": {
+        "all_best_epochs": 0,
+        "charged_seconds": 776.9379999998491,
+        "epochs_per_stage": 15,
+        "fusion_f1": {
+          "resnet-pooling": 0.9032258064516129,
+          "slowfast": 0.7857142857142857,
+          "x3d": 0.75
+        },
+        "summary": "runs/sai-goal-vlad/summary.json",
+        "summary_sha256": "c77a3d119db8c044908d19144c7c83f0e5795353be450e2c944b06f6a04b55f6",
+        "verification": "runs/sai-goal-vlad/verification.json",
+        "verification_sha256": "7f42a687ab47217f835d1f9dc593db5d7545a2327d6eaffd58a0fc88775ab9ff"
+      },
+      "preparation": "runs/sai-goal-vlad/preparation-verification.json",
+      "protocol": "runs/sai-goal-vlad/plan.json",
+      "protocol_sha256": "643b4d25c120357e4094b98b1239b5ce2d6ff3fc52ea95b92a5aa30a854831ba",
+      "runtime_cap_hours": 4,
+      "source": "NetVLAD++",
+      "status": "complete",
+      "title": "Проверить обучаемую агрегацию по мотивам NetVLAD++",
+      "url": "https://linear.app/saiberia/issue/SAI-43/h02-proverit-obuchaemuyu-agregaciyu-po-motivam-netvlad"
+    },
+    {
+      "code": "H03",
+      "conclusion": "All four paired reports reproduced. Fusion event F1 unchanged. Timing MAE and tight AP improve for ResNet pooling and SlowFast fusion, worsen for Transformer and X3D fusion. Retain candidates by mode, without automatically replacing baseline recipes. X3D video gains a TP with worse AP; SlowFast video adds four FP.",
+      "cpu_tests": 10,
+      "decision_by_mode": {
+        "resnet-pooling": {
+          "video_only": "candidate_for_confirmation",
+          "video_plus_audio": "candidate_for_confirmation"
+        },
+        "resnet-transformer": {
+          "video_only": "not_added",
+          "video_plus_audio": "not_added"
+        },
+        "slowfast": {
+          "video_only": "not_added",
+          "video_plus_audio": "candidate_for_confirmation"
+        },
+        "x3d": {
+          "video_only": "mixed_result_for_confirmation",
+          "video_plus_audio": "not_added"
+        }
+      },
+      "design": "Three independent bounded offset regressors on H01 sparse 32s features, sharing ResNet predictions across pooling/Transformer; four paired evaluations with unchanged class probabilities. Train positive windows only, calibration MAE selects epoch including zero.",
+      "estimated_active_time": "1–3 ч",
+      "implementation": "scripts/run_sai_goal_offset.py",
+      "linear_issue": "SAI-44",
+      "metrics": {
+        "best_epochs": {
+          "resnet18": 23,
+          "slowfast_r50": 13,
+          "x3d_s": 3
+        },
+        "charged_seconds": 219.42199999978766,
+        "fusion": {
+          "resnet-pooling": {
+            "center": {
+              "f1": 0.9032258064516129,
+              "fn": 2,
+              "fp": 1,
+              "local_tight_ap": 0.6561426693141569,
+              "matched_tp_mae_ms": 690.0,
+              "tp": 14
+            },
+            "offset": {
+              "f1": 0.9032258064516129,
+              "fn": 2,
+              "fp": 1,
+              "local_tight_ap": 0.7000002406190647,
+              "matched_tp_mae_ms": 652.4740104675293,
+              "tp": 14
+            }
+          },
+          "resnet-transformer": {
+            "center": {
+              "f1": 0.8387096774193549,
+              "fn": 3,
+              "fp": 2,
+              "local_tight_ap": 0.6210091991341992,
+              "matched_tp_mae_ms": 579.8461538461538,
+              "tp": 13
+            },
+            "offset": {
+              "f1": 0.8387096774193549,
+              "fn": 3,
+              "fp": 2,
+              "local_tight_ap": 0.6173573765753047,
+              "matched_tp_mae_ms": 624.0164530827449,
+              "tp": 13
+            }
+          },
+          "slowfast": {
+            "center": {
+              "f1": 0.7857142857142857,
+              "fn": 5,
+              "fp": 1,
+              "local_tight_ap": 0.649697032880936,
+              "matched_tp_mae_ms": 608.6363636363636,
+              "tp": 11
+            },
+            "offset": {
+              "f1": 0.7857142857142857,
+              "fn": 5,
+              "fp": 1,
+              "local_tight_ap": 0.7090023778341634,
+              "matched_tp_mae_ms": 480.35601286454636,
+              "tp": 11
+            }
+          },
+          "x3d": {
+            "center": {
+              "f1": 0.75,
+              "fn": 4,
+              "fp": 4,
+              "local_tight_ap": 0.6886126626584876,
+              "matched_tp_mae_ms": 365.25,
+              "tp": 12
+            },
+            "offset": {
+              "f1": 0.75,
+              "fn": 4,
+              "fp": 4,
+              "local_tight_ap": 0.6333420686990264,
+              "matched_tp_mae_ms": 589.5819981892904,
+              "tp": 12
+            }
+          }
+        },
+        "summary": "runs/sai-goal-offset/summary.json",
+        "summary_sha256": "57c7a349f6dc280873bd203c12392682484664e6bec13a43acf81ecaf261a026",
+        "verification": "runs/sai-goal-offset/verification.json",
+        "verification_sha256": "8c38b4776e3ea2c28222d2645b72bb51382bb3874af03e1df2118381339a7bf3"
+      },
+      "preparation": "runs/sai-goal-offset/preparation-verification.json",
+      "protocol": "runs/sai-goal-offset/plan.json",
+      "protocol_sha256": "9e53f6e024eebe4eb1bba7af536210a24b4e0cd73ce923145f1dbbe41594f26b",
+      "regression_support": [
+        {
+          "center_mae_ms": 1177.296875,
+          "positive_windows": 411,
+          "targets_identity": "8395efdbb03ee8c022009bb5e640669c963c7a8f73881962e1974ecd78baf012",
+          "unique_labeled_goals": 349
+        },
+        {
+          "center_mae_ms": 1236.800048828125,
+          "positive_windows": 20,
+          "targets_identity": "61390a321d580d83bde349425db27517a9d967af1ba28567bca880b8cd88aef2",
+          "unique_labeled_goals": 4
+        },
+        {
+          "center_mae_ms": 1233.175048828125,
+          "positive_windows": 80,
+          "targets_identity": "ffcbf62b79055fc133dfdf7d22a6f9fec0dec02c0ba3aa981fce5bd9763c1384",
+          "unique_labeled_goals": 16
+        }
+      ],
+      "runtime_cap_hours": 4,
+      "source": "Dense Anchors, T-DEED и ASTRA",
+      "status": "complete",
+      "title": "Проверить обучаемый временной сдвиг события",
+      "updated_estimate_minutes": [
+        15,
+        45
+      ],
+      "url": "https://linear.app/saiberia/issue/SAI-44/h03-proverit-obuchaemyj-vremennoj-sdvig-sobytiya"
+    },
+    {
+      "code": "H04",
+      "conclusion": "Context weighting improves fusion F1 versus fresh paired BCE and historical H01 for X3D (0.8000) and SlowFast (0.8276). Fusion AP is lower than fresh BCE, higher than H01. ResNet pooling degrades; Transformer fusion improves its fresh control but does not exceed H01. Retain candidates by mode, pending independent confirmation.",
+      "cpu_tests": 10,
+      "decision_by_mode": {
+        "resnet-pooling": {
+          "binary-control-video": "mixed_alternative",
+          "context-weighted": "not_added"
+        },
+        "resnet-transformer": {
+          "context-weighted": "does_not_replace_h01"
+        },
+        "slowfast": {
+          "context-weighted-fusion": "candidate_for_confirmation",
+          "context-weighted-video": "does_not_replace_h01"
+        },
+        "x3d": {
+          "binary-control-video": "mixed_alternative",
+          "context-weighted-fusion": "candidate_for_confirmation"
+        }
+      },
+      "design": "Eight fresh-head runs, matched initial states per configuration; ordinary versus distance-weighted BCE, all labels/features/architecture fixed. Shared unweighted calibration-BCE checkpoint selection. No H03 offsets.",
+      "estimated_active_time": "1–3 ч",
+      "implementation": "scripts/run_sai_goal_context_loss.py",
+      "linear_issue": "SAI-45",
+      "metrics": {
+        "charged_seconds": 1090.75,
+        "epochs_trained_total": 179,
+        "fusion": {
+          "resnet-pooling-binary-control": {
+            "f1": 0.9032258064516129,
+            "fn": 2,
+            "fp": 1,
+            "local_tight_ap": 0.6574501200120012,
+            "precision": 0.9333333333333333,
+            "recall": 0.875,
+            "tp": 14
+          },
+          "resnet-pooling-context-weighted": {
+            "f1": 0.75,
+            "fn": 4,
+            "fp": 4,
+            "local_tight_ap": 0.6524969979515434,
+            "precision": 0.75,
+            "recall": 0.75,
+            "tp": 12
+          },
+          "resnet-transformer-binary-control": {
+            "f1": 0.8,
+            "fn": 4,
+            "fp": 2,
+            "local_tight_ap": 0.5535938547954393,
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "tp": 12
+          },
+          "resnet-transformer-context-weighted": {
+            "f1": 0.8387096774193549,
+            "fn": 3,
+            "fp": 2,
+            "local_tight_ap": 0.6095547319115403,
+            "precision": 0.8666666666666667,
+            "recall": 0.8125,
+            "tp": 13
+          },
+          "slowfast-binary-control": {
+            "f1": 0.7586206896551724,
+            "fn": 5,
+            "fp": 2,
+            "local_tight_ap": 0.7122486386840453,
+            "precision": 0.8461538461538461,
+            "recall": 0.6875,
+            "tp": 11
+          },
+          "slowfast-context-weighted": {
+            "f1": 0.8275862068965517,
+            "fn": 4,
+            "fp": 1,
+            "local_tight_ap": 0.7033193599649296,
+            "precision": 0.9230769230769231,
+            "recall": 0.75,
+            "tp": 12
+          },
+          "x3d-binary-control": {
+            "f1": 0.7407407407407407,
+            "fn": 6,
+            "fp": 1,
+            "local_tight_ap": 0.7284384357408072,
+            "precision": 0.9090909090909091,
+            "recall": 0.625,
+            "tp": 10
+          },
+          "x3d-context-weighted": {
+            "f1": 0.8,
+            "fn": 4,
+            "fp": 2,
+            "local_tight_ap": 0.714818228830862,
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "tp": 12
+          }
+        },
+        "summary": "runs/sai-goal-context-loss/summary.json",
+        "summary_sha256": "8a9a01e84e7a1ba0565460bbcc1e366c13962edf480917a4a762046fcc24d1f8",
+        "verification": "runs/sai-goal-context-loss/verification.json",
+        "verification_sha256": "caa0a7b05b2c902f4032f264f0234e13e5af7ab6c4d347a22ebea7bb65bdde08"
+      },
+      "preparation": "runs/sai-goal-context-loss/preparation-verification.json",
+      "protocol": "runs/sai-goal-context-loss/plan.json",
+      "protocol_sha256": "6c1c563ac19fe3175a4a3d1b9824767388daa09198b15e48b9e808da933ad961",
+      "runtime_cap_hours": 4,
+      "source": "CALF",
+      "status": "complete",
+      "title": "Проверить контекстные цели и потери по мотивам CALF",
+      "url": "https://linear.app/saiberia/issue/SAI-45/h04-proverit-kontekstnye-celi-i-poteri-po-motivam-calf",
+      "weight_summary": {
+        "downweighted_negative_windows": 252,
+        "full_weight_negative_windows": 3433,
+        "minimum_weight": 0.0001818181772250682,
+        "negative_weight_sum": 3476.682861328125,
+        "positive_windows": 411,
+        "train_windows": 4096,
+        "weight_sum": 3887.68310546875,
+        "weights_identity": "0f0c92d42163498c4fc411a55dbf608657ad655a4e7c195d2f117f9c58c74b16"
+      }
+    },
+    {
+      "cache_cap_mib": 16,
+      "code": "H05",
+      "conclusion": "No gain in primary event F1 over working references for the tested train/calibration late-fusion setup. Six arms select initial 50/50. X3D gate improves AP (0.7457) and its learned-scalar control, but F1 0.7097 remains below old grid and fixed-half. Keep existing audio fusion and H03/H04 candidates.",
+      "cpu_tests": 11,
+      "decision": "not_added_to_current_recipe",
+      "design": "Eight CPU fusion fits on fixed H01 experts: learned constant versus 49-parameter confidence gate. Same train/calibration BCE selection, exact missing-audio fallback. Old development-fitted grid is a separate reference. Frozen CUDA experts create train/calibration probability caches only.",
+      "estimated_active_time": "0,5–2 ч",
+      "implementation": "scripts/run_sai_goal_fusion.py",
+      "linear_issue": "SAI-46",
+      "metrics": {
+        "best_epochs": {
+          "resnet-pooling-conditional-gate": 0,
+          "resnet-pooling-learned-constant": 0,
+          "resnet-transformer-conditional-gate": 0,
+          "resnet-transformer-learned-constant": 0,
+          "slowfast-conditional-gate": 0,
+          "slowfast-learned-constant": 0,
+          "x3d-conditional-gate": 4,
+          "x3d-learned-constant": 42
+        },
+        "cache_bytes": 332946,
+        "charged_seconds": 161.60899999993853,
+        "epochs_trained_total": 166,
+        "learned_fusion": {
+          "resnet-pooling-conditional-gate": {
+            "f1": 0.9032258064516129,
+            "fn": 2,
+            "fp": 1,
+            "local_tight_ap": 0.6561426693141569,
+            "tp": 14
+          },
+          "resnet-pooling-learned-constant": {
+            "f1": 0.9032258064516129,
+            "fn": 2,
+            "fp": 1,
+            "local_tight_ap": 0.6561426693141569,
+            "tp": 14
+          },
+          "resnet-transformer-conditional-gate": {
+            "f1": 0.8387096774193549,
+            "fn": 3,
+            "fp": 2,
+            "local_tight_ap": 0.6210091991341992,
+            "tp": 13
+          },
+          "resnet-transformer-learned-constant": {
+            "f1": 0.8387096774193549,
+            "fn": 3,
+            "fp": 2,
+            "local_tight_ap": 0.6210091991341992,
+            "tp": 13
+          },
+          "slowfast-conditional-gate": {
+            "f1": 0.6896551724137931,
+            "fn": 6,
+            "fp": 3,
+            "local_tight_ap": 0.6887590607067352,
+            "tp": 10
+          },
+          "slowfast-learned-constant": {
+            "f1": 0.6896551724137931,
+            "fn": 6,
+            "fp": 3,
+            "local_tight_ap": 0.6887590607067352,
+            "tp": 10
+          },
+          "x3d-conditional-gate": {
+            "f1": 0.7096774193548387,
+            "fn": 5,
+            "fp": 4,
+            "local_tight_ap": 0.7456576283416669,
+            "tp": 11
+          },
+          "x3d-learned-constant": {
+            "f1": 0.5625,
+            "fn": 7,
+            "fp": 7,
+            "local_tight_ap": 0.6834271080660523,
+            "tp": 9
+          }
+        },
+        "summary": "runs/sai-goal-fusion/summary.json",
+        "summary_sha256": "00e7a146617696ab739b1e26425847e6ee33d70c8944c70b90f3c4937ccb3f3c",
+        "verification": "runs/sai-goal-fusion/verification.json",
+        "verification_sha256": "a25e3e98b13d896a15cf06a45d9d5aca842be4f9f65289a1691c89fd467331f6"
+      },
+      "parameters": {
+        "conditional-gate": 49,
+        "learned-constant": 1
+      },
+      "preparation": "runs/sai-goal-fusion/preparation-verification.json",
+      "protocol": "runs/sai-goal-fusion/plan.json",
+      "protocol_sha256": "93b145176f7db2a3bb8855cbc39bbfcb76dd72f05d7e871300e486eb38078e53",
+      "runtime_cap_hours": 2,
+      "source": "ASTRA и аудиопилот проекта",
+      "status": "complete",
+      "title": "Проверить обучаемое объединение аудио и видео",
+      "updated_estimate_minutes": [
+        10,
+        30
+      ],
+      "url": "https://linear.app/saiberia/issue/SAI-46/h05-proverit-obuchaemoe-obuedinenie-audio-i-video"
+    },
+    {
+      "actual_results_available": true,
+      "analysis": "runs/sai-goal-data/analysis.json",
+      "analysis_sha256": "31f1f98d82a034bcb0cbc58b5d2d6729ef19374592ceb71f329f8147f5437b0d",
+      "cache_bytes": 721422144,
+      "cache_script": "scripts/cache_sai_goal_data.py",
+      "charged_seconds": 11504.610000000102,
+      "code": "H06",
+      "conclusion": {
+        "resnet-pooling": "Keep existing fusion recipe; hard4096 ties F1 with small AP gain, expanded8192 worsens F1; no general replacement",
+        "resnet-transformer": "Keep hard4096+audio as candidate: F1 0.8667 versus BCE 0.8000 and H01 0.8387; video-only worsens and fusion AP is below H01",
+        "slowfast": "Keep expanded8192 video and precision-oriented fusion as candidates; fusion 11TP/0FP has lower F1 than contextual H04 12TP/1FP; reject hard4096 fusion",
+        "x3d": "Keep hard4096 video-only as candidate (F1 0.6667 vs BCE 0.6207); fusion 0.7586 is below contextual H04 0.8000, although AP is higher"
+      },
+      "document": "docs/H06_Склад_та_обсяг.md",
+      "epochs_new_total": 205,
+      "estimated_active_time": "2–5 ч",
+      "linear_issue": "SAI-47",
+      "metrics": {
+        "resnet-pooling-base4096": {
+          "video_only": {
+            "f1": 0.6842105263157895,
+            "fn": 3,
+            "fp": 9,
+            "local_tight_ap": 0.4508945870838454,
+            "precision": 0.5909090909090909,
+            "recall": 0.8125,
+            "tp": 13
+          },
+          "video_plus_audio": {
+            "f1": 0.9032258064516129,
+            "fn": 2,
+            "fp": 1,
+            "local_tight_ap": 0.6574501200120012,
+            "precision": 0.9333333333333333,
+            "recall": 0.875,
+            "tp": 14
+          }
+        },
+        "resnet-pooling-expanded8192": {
+          "video_only": {
+            "f1": 0.5384615384615384,
+            "fn": 9,
+            "fp": 3,
+            "local_tight_ap": 0.4009066951161662,
+            "precision": 0.7,
+            "recall": 0.4375,
+            "tp": 7
+          },
+          "video_plus_audio": {
+            "f1": 0.8125,
+            "fn": 3,
+            "fp": 3,
+            "local_tight_ap": 0.6280067165806329,
+            "precision": 0.8125,
+            "recall": 0.8125,
+            "tp": 13
+          }
+        },
+        "resnet-pooling-hard4096": {
+          "video_only": {
+            "f1": 0.6285714285714286,
+            "fn": 5,
+            "fp": 8,
+            "local_tight_ap": 0.45883849774367513,
+            "precision": 0.5789473684210527,
+            "recall": 0.6875,
+            "tp": 11
+          },
+          "video_plus_audio": {
+            "f1": 0.9032258064516129,
+            "fn": 2,
+            "fp": 1,
+            "local_tight_ap": 0.6644986044657097,
+            "precision": 0.9333333333333333,
+            "recall": 0.875,
+            "tp": 14
+          }
+        },
+        "resnet-transformer-base4096": {
+          "video_only": {
+            "f1": 0.4444444444444444,
+            "fn": 10,
+            "fp": 5,
+            "local_tight_ap": 0.19799659913810436,
+            "precision": 0.5454545454545454,
+            "recall": 0.375,
+            "tp": 6
+          },
+          "video_plus_audio": {
+            "f1": 0.8,
+            "fn": 4,
+            "fp": 2,
+            "local_tight_ap": 0.5535938547954393,
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "tp": 12
+          }
+        },
+        "resnet-transformer-expanded8192": {
+          "video_only": {
+            "f1": 0.45454545454545453,
+            "fn": 11,
+            "fp": 1,
+            "local_tight_ap": 0.20217834316581101,
+            "precision": 0.8333333333333334,
+            "recall": 0.3125,
+            "tp": 5
+          },
+          "video_plus_audio": {
+            "f1": 0.8125,
+            "fn": 3,
+            "fp": 3,
+            "local_tight_ap": 0.5391150224524455,
+            "precision": 0.8125,
+            "recall": 0.8125,
+            "tp": 13
+          }
+        },
+        "resnet-transformer-hard4096": {
+          "video_only": {
+            "f1": 0.2926829268292683,
+            "fn": 10,
+            "fp": 19,
+            "local_tight_ap": 0.23834191802551397,
+            "precision": 0.24,
+            "recall": 0.375,
+            "tp": 6
+          },
+          "video_plus_audio": {
+            "f1": 0.8666666666666667,
+            "fn": 3,
+            "fp": 1,
+            "local_tight_ap": 0.6084178213655749,
+            "precision": 0.9285714285714286,
+            "recall": 0.8125,
+            "tp": 13
+          }
+        },
+        "slowfast-base4096": {
+          "video_only": {
+            "f1": 0.5517241379310345,
+            "fn": 8,
+            "fp": 5,
+            "local_tight_ap": 0.6039800407317152,
+            "precision": 0.6153846153846154,
+            "recall": 0.5,
+            "tp": 8
+          },
+          "video_plus_audio": {
+            "f1": 0.7586206896551724,
+            "fn": 5,
+            "fp": 2,
+            "local_tight_ap": 0.7122486386840453,
+            "precision": 0.8461538461538461,
+            "recall": 0.6875,
+            "tp": 11
+          }
+        },
+        "slowfast-expanded8192": {
+          "video_only": {
+            "f1": 0.7096774193548387,
+            "fn": 5,
+            "fp": 4,
+            "local_tight_ap": 0.6202577230781878,
+            "precision": 0.7333333333333333,
+            "recall": 0.6875,
+            "tp": 11
+          },
+          "video_plus_audio": {
+            "f1": 0.8148148148148148,
+            "fn": 5,
+            "fp": 0,
+            "local_tight_ap": 0.7153530812621721,
+            "precision": 1.0,
+            "recall": 0.6875,
+            "tp": 11
+          }
+        },
+        "slowfast-hard4096": {
+          "video_only": {
+            "f1": 0.6470588235294118,
+            "fn": 5,
+            "fp": 7,
+            "local_tight_ap": 0.568851151934201,
+            "precision": 0.6111111111111112,
+            "recall": 0.6875,
+            "tp": 11
+          },
+          "video_plus_audio": {
+            "f1": 0.6666666666666666,
+            "fn": 5,
+            "fp": 6,
+            "local_tight_ap": 0.6692042174996721,
+            "precision": 0.6470588235294118,
+            "recall": 0.6875,
+            "tp": 11
+          }
+        },
+        "x3d-base4096": {
+          "video_only": {
+            "f1": 0.6206896551724138,
+            "fn": 7,
+            "fp": 4,
+            "local_tight_ap": 0.5784042594519656,
+            "precision": 0.6923076923076923,
+            "recall": 0.5625,
+            "tp": 9
+          },
+          "video_plus_audio": {
+            "f1": 0.7407407407407407,
+            "fn": 6,
+            "fp": 1,
+            "local_tight_ap": 0.7284384357408072,
+            "precision": 0.9090909090909091,
+            "recall": 0.625,
+            "tp": 10
+          }
+        },
+        "x3d-expanded8192": {
+          "video_only": {
+            "f1": 0.47368421052631576,
+            "fn": 7,
+            "fp": 13,
+            "local_tight_ap": 0.5136216786868141,
+            "precision": 0.4090909090909091,
+            "recall": 0.5625,
+            "tp": 9
+          },
+          "video_plus_audio": {
+            "f1": 0.7586206896551724,
+            "fn": 5,
+            "fp": 2,
+            "local_tight_ap": 0.7237573520010229,
+            "precision": 0.8461538461538461,
+            "recall": 0.6875,
+            "tp": 11
+          }
+        },
+        "x3d-hard4096": {
+          "video_only": {
+            "f1": 0.6666666666666666,
+            "fn": 6,
+            "fp": 4,
+            "local_tight_ap": 0.5982935738008279,
+            "precision": 0.7142857142857143,
+            "recall": 0.625,
+            "tp": 10
+          },
+          "video_plus_audio": {
+            "f1": 0.7586206896551724,
+            "fn": 5,
+            "fp": 2,
+            "local_tight_ap": 0.7460522720222347,
+            "precision": 0.8461538461538461,
+            "recall": 0.6875,
+            "tp": 11
+          }
+        }
+      },
+      "mining_candidate_audit": {
+        "eligible_extra_windows": 3387,
+        "removable_base_windows": 2012,
+        "same_video_pair_upper_bound_before_scores_and_overlap": 1754
+      },
+      "new_cache_cap_gib": 2,
+      "new_head_fits": 8,
+      "preparation_script": "scripts/prepare_sai_goal_data.py",
+      "preparation_verification": "runs/sai-goal-data/preparation-verification.json",
+      "preparation_verification_sha256": "8c136b891daaeb177e194a2ca19ca1e91b72caf8f759edb4d66086f171a95179",
+      "protocol": "runs/sai-goal-data/plan.json",
+      "protocol_sha256": "a00c2d1044b16cb9ebb68f23c39675d4471e70107ddbe3e540913d5f04cc5b3d",
+      "replay_limitation": "Local action manifests have no replay labels; mining candidates are annotation-negative, not certified replay-free",
+      "reused_exact_controls": 4,
+      "runtime_cap_hours": 5,
+      "script": "scripts/run_sai_goal_data.py",
+      "source": "Active Learning for Action Spotting, hard example mining, SoccerNet-v2",
+      "source_duplicate_audit": "2 exact duplicate Goal rows and 30 close pairs; 3 official JSON snapshots checked; labels unchanged",
+      "source_sha256": {
+        "SoccerNet/videos-224p/train.json": "ad45a774307533db76b63b518bba40f252447db196a0835f95b3b1113f031a34",
+        "configs/goal-data-budget.json": "4b9b0e0e2cdef4424338bdda1a95576a424af28538c28aa02ddcefa897ae0ba7",
+        "configs/resnet18-input.toml": "cbe9db274b4f89f72cde23bab99aef1218ebfbac5bf85bf0c5ca12d64b41930c",
+        "configs/resnet18-weights.json": "ad7bf1121a8bf84ed23449b73dd213cff96741fd883759e0ed6a59396fe73183",
+        "configs/video-extractors.toml": "3fe6c1daeb84ae48c5ac2301d37b16e32014fc8f487a60a89e710d434f688ad0",
+        "configs/video-preprocessing.toml": "66dd92188eb2c6de1f7c5158bf2f4f8658fcee7f3c07e55f9845f9f8818d28a0",
+        "configs/video-weights.json": "ce638edb3e07bc48817b09bdb01c0e7d64a3630ecf9e7fc1ec6f31190a444392",
+        "experiments/manifests/soccernet-v1/videos.json": "60e644c3a0cd7df7a9acf35362eed7e4fd9a9dc3faa826f4930f2dbfce8b156a",
+        "research/source-data/h06-label-check/provenance.json": "8003826ffb98aa3b34e42483c43f9fb22ea818cb958e69966dc92ce44e93f211",
+        "runs/sai-goal-context-loss/plan.json": "6c1c563ac19fe3175a4a3d1b9824767388daa09198b15e48b9e808da933ad961",
+        "runs/sai-goal-context-loss/verification.json": "caa0a7b05b2c902f4032f264f0234e13e5af7ab6c4d347a22ebea7bb65bdde08",
+        "runs/sai-goal-fusion/cache/resnet-pooling/train.pt": "3c1b3db322dfac7f8366ee68be9804120ea2930f396a6ae26d20796196cb99b5",
+        "runs/sai-goal-fusion/plan.json": "93b145176f7db2a3bb8855cbc39bbfcb76dd72f05d7e871300e486eb38078e53",
+        "runs/sai-goal-fusion/verification.json": "a25e3e98b13d896a15cf06a45d9d5aca842be4f9f65289a1691c89fd467331f6",
+        "scripts/cache_sai_goal_data.py": "74a4e7816e7dbd01937ca84a92c8c218f1d38ba22f1dd92e97c06edf7b5c1bea",
+        "scripts/prepare_sai_goal_data.py": "42e4fa11a1444efe1a7d9ece24949301559bc30520cbc3a4581742a96ffedc59",
+        "scripts/run_sai_goal_context_loss.py": "a8bfc997b17e5251f3163580727b9425160b0df3d28fc5044404bf30b8b08980",
+        "scripts/run_sai_goal_data.py": "dfa78f2ca881e1d59dc973e8da422d54cbba5083049387ed8dd3d0be8dd08076",
+        "scripts/run_sai_goal_vlad.py": "b61029be22af93dde0db80dd2832219bfeac6976ec7180838f212d0d7300095d",
+        "src/video_event_highlights/data/clips.py": "3dc934323e5526747aa08fc7c63681114d8dd95cf8ae1e9d7662a9862ac540bd",
+        "src/video_event_highlights/data/protocol.py": "839ec6e4d7ffbe11e595e1ea867340c419a038ad0dab539ad1a96cd771fce876",
+        "src/video_event_highlights/features/native_batch.py": "a1cecf30b30b396a6636d943e3a76f8c572470da63fd1cd7041be635bf76df27",
+        "src/video_event_highlights/features/preprocessing_reuse.py": "75cc0f07adec051b39e51fa6c5db9a15ef2c56dbebee5b9aa314e7d7738c41d3",
+        "src/video_event_highlights/features/resnet.py": "963647b2bc8044269c4d84f492b98e410846ce09eb2d3ba689d0c607a05cc6a8",
+        "src/video_event_highlights/features/video_models.py": "9a9e600c51a133f828b228ff1432fe204b7210c20384440cc7dc8e28b935becf",
+        "src/video_event_highlights/video/sequential.py": "6e352feb51f81692251565f913b6cbfb92b8cb31ade6ad6e549f79fce4735aa0",
+        "tests/test_goal_data.py": "b70f2569b4097c7a5a21d1d9eebb0d2579773bafe527570e998a17a6f1805c63"
+      },
+      "status": "complete",
+      "support": {
+        "base4096": {
+          "covered_close_groups_2000ms_diagnostic": 345,
+          "covered_goal_timestamps": 365,
+          "matches": 300,
+          "multiclass_positive_windows": {
+            "Corner": 558,
+            "Goal": 641,
+            "Shots on target": 962,
+            "Substitution": 512
+          },
+          "nearest_goal_target_ids": 349,
+          "origins": {
+            "event_jitter:Corner": 512,
+            "event_jitter:Goal": 512,
+            "event_jitter:Shots on target": 512,
+            "event_jitter:Substitution": 512,
+            "uniform_background_rejection": 2048
+          },
+          "positive_windows": 411,
+          "random_background_windows": 2048,
+          "unique_windows": 4096,
+          "video_halves": 600,
+          "windows": 4096
+        },
+        "expanded8192": {
+          "covered_close_groups_2000ms_diagnostic": 566,
+          "covered_goal_timestamps": 592,
+          "matches": 300,
+          "multiclass_positive_windows": {
+            "Corner": 1115,
+            "Goal": 1291,
+            "Shots on target": 1938,
+            "Substitution": 1024
+          },
+          "nearest_goal_target_ids": 574,
+          "origins": {
+            "event_jitter:Corner": 1024,
+            "event_jitter:Goal": 1024,
+            "event_jitter:Shots on target": 1024,
+            "event_jitter:Substitution": 1024,
+            "uniform_background_rejection": 4096
+          },
+          "positive_windows": 835,
+          "random_background_windows": 4096,
+          "unique_windows": 8192,
+          "video_halves": 600,
+          "windows": 8192
+        }
+      },
+      "test_used": false,
+      "tests": "tests/test_goal_data.py",
+      "tests_passed": 14,
+      "title": "Проверить состав и объём обучающей выборки",
+      "url": "https://linear.app/saiberia/issue/SAI-47/h06-proverit-sostav-i-obuyom-obuchayushej-vyborki",
+      "verification": "runs/sai-goal-data/verification.json",
+      "verification_sha256": "23d546ed655d1da998f005d3a4a088c3bdd1243d0668f3c2f7212e815ad4b4e7",
+      "verifier": "scripts/verify_sai_goal_data.py"
+    },
+    {
+      "actual_results_available": true,
+      "analysis": "runs/sai-goal-frame-full/analysis.json",
+      "analysis_sha256": "2480a6e37e7877b176e74ea8ac1a5d452aa6449057e5f4d6049b0613891025b4",
+      "cache_bytes": 212455788,
+      "cache_script": "scripts/cache_sai_goal_frame_pilot.py",
+      "charged_seconds": 2499.1720000000205,
+      "code": "H07",
+      "conclusion": {
+        "resnet-pooling": "Reject tested full-frame variant: event F1 and AP decrease in video-only and video+audio; pilot gain did not transfer",
+        "slowfast": "Retain full-frame+audio as candidate: F1 0.8667,13TP/1FP versus BCE0.7586,11TP/2FP and contextual H04 0.8276,12TP/1FP; AP is lower and video-only has more FP, so no universal replacement"
+      },
+      "document": "docs/H07_Повний_кадр.md",
+      "epochs_new_total": 433,
+      "estimated_active_time": "1–3 ч",
+      "full_development": {
+        "actual_results_available": true,
+        "analysis": "runs/sai-goal-frame-full/analysis.json",
+        "analysis_sha256": "a06052bf8bb35736d464bd1cde006a98df79f67cfce5aed574138ca5cd2e48b2",
+        "artifact_identity": "87e9ce86594f4a529b7bdf3b2d92593863543ea38cf4c6166975658adc43da13",
+        "bank_counts": {
+          "resnet18": {
+            "new_train_rows": 3712,
+            "nominal_new_tensor_bytes": 424853504,
+            "pilot_train_rows_reused": 384,
+            "validation": {
+              "assessment": {
+                "halves": 12,
+                "unique_tokens": 66646,
+                "windows": 33107
+              },
+              "calibration": {
+                "halves": 4,
+                "unique_tokens": 22018,
+                "windows": 10937
+              }
+            }
+          },
+          "slowfast_r50": {
+            "new_train_rows": 3712,
+            "nominal_new_tensor_bytes": 1829044224,
+            "pilot_train_rows_reused": 384,
+            "validation": {
+              "assessment": {
+                "halves": 12,
+                "unique_tokens": 132440,
+                "windows": 33107
+              },
+              "calibration": {
+                "halves": 4,
+                "unique_tokens": 43752,
+                "windows": 10937
+              }
+            }
+          }
+        },
+        "budget_extension": "runs/sai-goal-frame-full/budget-extension.json",
+        "cache_bytes": 2277194474,
+        "cache_script": "scripts/cache_sai_goal_frame_full.py",
+        "charged_seconds": 46308.62599999993,
+        "conclusion": {
+          "resnet-pooling": "Reject tested full-frame variant: event F1 and AP decrease in video-only and video+audio; pilot gain did not transfer",
+          "slowfast": "Retain full-frame+audio as candidate: F1 0.8667,13TP/1FP versus BCE0.7586,11TP/2FP and contextual H04 0.8276,12TP/1FP; AP is lower and video-only has more FP, so no universal replacement"
+        },
+        "expected_active_hours": [
+          6,
+          10
+        ],
+        "models": [
+          "resnet-pooling",
+          "slowfast"
+        ],
+        "new_cache_cap_gib": 4,
+        "new_head_fits": 2,
+        "nominal_new_tensor_bytes": 2253897728,
+        "preparation_script": "scripts/prepare_sai_goal_frame_full.py",
+        "preparation_verification": "runs/sai-goal-frame-full/preparation-verification.json",
+        "preparation_verification_scope": "Original 12h preparation retained as historical record; current time-only extension archived separately",
+        "preparation_verification_sha256": "e2ffc679bf5bfc3b5dabae9131ac20c4713cca4d98f7e55b58653da33fe63211",
+        "protocol": "runs/sai-goal-frame-full/plan.json",
+        "protocol_sha256": "294e1100471a279a5c150278de6e36e617aa087338dece2bfb08b78c9aac61bf",
+        "reused_exact_controls": 2,
+        "runtime_cap_hours": 16,
+        "script": "scripts/run_sai_goal_frame_full.py",
+        "source_sha256": {
+          "configs/goal-frame-full-budget.json": "c3503a5cdca26cda662c1d936e91625ca64b3efb34c7275c19ff54aa4f4b6381",
+          "configs/resnet18-input.toml": "cbe9db274b4f89f72cde23bab99aef1218ebfbac5bf85bf0c5ca12d64b41930c",
+          "configs/resnet18-weights.json": "ad7bf1121a8bf84ed23449b73dd213cff96741fd883759e0ed6a59396fe73183",
+          "configs/video-extractors.toml": "3fe6c1daeb84ae48c5ac2301d37b16e32014fc8f487a60a89e710d434f688ad0",
+          "configs/video-preprocessing.toml": "66dd92188eb2c6de1f7c5158bf2f4f8658fcee7f3c07e55f9845f9f8818d28a0",
+          "configs/video-weights.json": "ce638edb3e07bc48817b09bdb01c0e7d64a3630ecf9e7fc1ec6f31190a444392",
+          "runs/sai-goal-audio/assessment-scores.pt": "f398dc7cca039843e3a3c53b7ec856c9509ab6ab530e976c877e0942f088928b",
+          "runs/sai-goal-audio/comparison.json": "780fab4505a2e8d011013933bb1a0a0b1f8c01d76b651e44945f3290c49a029d",
+          "runs/sai-goal-context-loss/plan.json": "6c1c563ac19fe3175a4a3d1b9824767388daa09198b15e48b9e808da933ad961",
+          "runs/sai-goal-context-loss/verification.json": "caa0a7b05b2c902f4032f264f0234e13e5af7ab6c4d347a22ebea7bb65bdde08",
+          "runs/sai-goal-frame-pilot/plan.json": "637cf9ddd63a8113d506b035ae904a62a9e098e0f1008302941b99a6e6c86131",
+          "runs/sai-goal-frame-pilot/verification.json": "0fd1f18f2e1a326aa74ac8305173cd0d4df60e8b67ac5cf579037c59683e08aa",
+          "scripts/cache_sai_goal_frame_full.py": "9a20933507ad9b12f3eccd073d4b81427771b1321e00f9b699946bfb6adbc5bd",
+          "scripts/prepare_sai_goal_frame_full.py": "f60488b6220943beb66ef70316e22607b7157f9b8187192aa1e8e10873045e4b",
+          "scripts/run_sai_goal_context_loss.py": "a8bfc997b17e5251f3163580727b9425160b0df3d28fc5044404bf30b8b08980",
+          "scripts/run_sai_goal_frame_full.py": "a493c6124422087a790ab823336cc11512487ecb62c7186dad7566fc0bd2baa3",
+          "scripts/run_sai_goal_frame_pilot.py": "1fd2f3caacd8be91979e109056b8d4c3c76c3500489918f81dc2e6c49ddfb417",
+          "src/video_event_highlights/features/full_frame.py": "c1917c6e6c1f4bafc29c152f3357e183d7ec8a287fb28c4c5bc3f09d40c2aeda",
+          "src/video_event_highlights/features/full_frame_reuse.py": "a2391403d2eede61bf65c897ceeea60d2133e9fe4e430347e13f4abf33b95234",
+          "src/video_event_highlights/features/native_batch.py": "a1cecf30b30b396a6636d943e3a76f8c572470da63fd1cd7041be635bf76df27",
+          "src/video_event_highlights/video/sequential.py": "6e352feb51f81692251565f913b6cbfb92b8cb31ade6ad6e549f79fce4735aa0",
+          "tests/test_frame_full.py": "ff2cdd35f2c927f32fa46d363f897738d9bb456592a2559a2efc887dd71b3fc5"
+        },
+        "tests_passed": {
+          "test_frame_full.py": 9,
+          "test_frame_pilot.py": 15
+        },
+        "verification": "runs/sai-goal-frame-full/verification.json",
+        "verification_sha256": "0a0985995d3ccbc1137fb2c51ea0e6c1d1cffa645eaec4295255e8546891cd9e"
+      },
+      "full_development_budget": "Separate after positive pilot; not included in 1-3h pilot estimate",
+      "full_development_candidates": [
+        "resnet-pooling",
+        "slowfast"
+      ],
+      "full_development_evaluation_complete": true,
+      "historical_pilot_reused": false,
+      "linear_issue": "SAI-48",
+      "metrics": {
+        "resnet-pooling-crop": {
+          "video_only": {
+            "f1": 0.6842105263157895,
+            "fn": 3,
+            "fp": 9,
+            "local_tight_ap": 0.4508945870838454,
+            "precision": 0.5909090909090909,
+            "recall": 0.8125,
+            "tp": 13
+          },
+          "video_plus_audio": {
+            "f1": 0.9032258064516129,
+            "fn": 2,
+            "fp": 1,
+            "local_tight_ap": 0.6574501200120012,
+            "precision": 0.9333333333333333,
+            "recall": 0.875,
+            "tp": 14
+          }
+        },
+        "resnet-pooling-full_frame": {
+          "video_only": {
+            "f1": 0.4864864864864865,
+            "fn": 7,
+            "fp": 12,
+            "local_tight_ap": 0.2713923783431367,
+            "precision": 0.42857142857142855,
+            "recall": 0.5625,
+            "tp": 9
+          },
+          "video_plus_audio": {
+            "f1": 0.8125,
+            "fn": 3,
+            "fp": 3,
+            "local_tight_ap": 0.6272523163970533,
+            "precision": 0.8125,
+            "recall": 0.8125,
+            "tp": 13
+          }
+        },
+        "slowfast-crop": {
+          "video_only": {
+            "f1": 0.5517241379310345,
+            "fn": 8,
+            "fp": 5,
+            "local_tight_ap": 0.6039800407317152,
+            "precision": 0.6153846153846154,
+            "recall": 0.5,
+            "tp": 8
+          },
+          "video_plus_audio": {
+            "f1": 0.7586206896551724,
+            "fn": 5,
+            "fp": 2,
+            "local_tight_ap": 0.7122486386840453,
+            "precision": 0.8461538461538461,
+            "recall": 0.6875,
+            "tp": 11
+          }
+        },
+        "slowfast-full_frame": {
+          "video_only": {
+            "f1": 0.5945945945945946,
+            "fn": 5,
+            "fp": 10,
+            "local_tight_ap": 0.45395087882359964,
+            "precision": 0.5238095238095238,
+            "recall": 0.6875,
+            "tp": 11
+          },
+          "video_plus_audio": {
+            "f1": 0.8666666666666667,
+            "fn": 3,
+            "fp": 1,
+            "local_tight_ap": 0.6846821160741615,
+            "precision": 0.9285714285714286,
+            "recall": 0.8125,
+            "tp": 13
+          }
+        }
+      },
+      "new_cache_cap_mib": 512,
+      "new_head_fits": 8,
+      "phase": "full_development_verified",
+      "pilot_conclusion": {
+        "resnet-pooling": "Full-frame candidate for matched full-development comparison: F1 improves, AP essentially tied and BCE slightly lower; no production adoption from selected windows",
+        "resnet-transformer": "Do not promote current mean-letterbox variant: lower AP/F1 and substantially higher BCE",
+        "slowfast": "Mixed candidate for matched full-development comparison: AP/calibrated F1 improve, BCE slightly worsens, fixed-0.5 F1 ties; both arms reached epoch cap100",
+        "x3d": "Do not promote from this pilot: AP/BCE and calibration-threshold F1 slightly/worse, while fixed-0.5 F1 improves; retain mixed threshold-sensitivity finding"
+      },
+      "pilot_metrics": {
+        "resnet-pooling-crop": {
+          "ap": 0.944533540397511,
+          "f1": 0.8421052631578947,
+          "fn": 0,
+          "fp": 6,
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "resnet-pooling-full_frame": {
+          "ap": 0.9453310068199774,
+          "f1": 0.9142857142857143,
+          "fn": 0,
+          "fp": 3,
+          "precision": 0.8421052631578947,
+          "recall": 1.0,
+          "support": 16,
+          "tp": 16
+        },
+        "resnet-transformer-crop": {
+          "ap": 0.8760088461375226,
+          "f1": 0.7317073170731707,
+          "fn": 1,
+          "fp": 10,
+          "precision": 0.6,
+          "recall": 0.9375,
+          "support": 16,
+          "tp": 15
+        },
+        "resnet-transformer-full_frame": {
+          "ap": 0.7473495458789576,
+          "f1": 0.5,
+          "fn": 3,
+          "fp": 23,
+          "precision": 0.3611111111111111,
+          "recall": 0.8125,
+          "support": 16,
+          "tp": 13
+        },
+        "slowfast-crop": {
+          "ap": 0.9274487585736156,
+          "f1": 0.7586206896551724,
+          "fn": 5,
+          "fp": 2,
+          "precision": 0.8461538461538461,
+          "recall": 0.6875,
+          "support": 16,
+          "tp": 11
+        },
+        "slowfast-full_frame": {
+          "ap": 0.9400133090593618,
+          "f1": 0.8484848484848485,
+          "fn": 2,
+          "fp": 3,
+          "precision": 0.8235294117647058,
+          "recall": 0.875,
+          "support": 16,
+          "tp": 14
+        },
+        "x3d-crop": {
+          "ap": 0.8576056782129297,
+          "f1": 0.7647058823529411,
+          "fn": 3,
+          "fp": 5,
+          "precision": 0.7222222222222222,
+          "recall": 0.8125,
+          "support": 16,
+          "tp": 13
+        },
+        "x3d-full_frame": {
+          "ap": 0.8490643620776805,
+          "f1": 0.6896551724137931,
+          "fn": 6,
+          "fp": 3,
+          "precision": 0.7692307692307693,
+          "recall": 0.625,
+          "support": 16,
+          "tp": 10
+        }
+      },
+      "preparation_script": "scripts/prepare_sai_goal_frame_pilot.py",
+      "preparation_verification": "runs/sai-goal-frame-pilot/preparation-verification.json",
+      "preparation_verification_sha256": "477b268575b5c782129359b1e645b8e8ed671d14ac578b139bfeebea22bed14d",
+      "protocol": "runs/sai-goal-frame-pilot/plan.json",
+      "protocol_sha256": "637cf9ddd63a8113d506b035ae904a62a9e098e0f1008302941b99a6e6c86131",
+      "runtime_cap_hours": 3,
+      "script": "scripts/run_sai_goal_frame_pilot.py",
+      "source": "E2E-Spot",
+      "source_sha256": {
+        "configs/goal-frame-pilot-budget.json": "3ceb0c5160a56e4aff28acb43c5984b31a1c7273b03b8af8ee08520a5527c9ff",
+        "configs/resnet18-input.toml": "cbe9db274b4f89f72cde23bab99aef1218ebfbac5bf85bf0c5ca12d64b41930c",
+        "configs/resnet18-weights.json": "ad7bf1121a8bf84ed23449b73dd213cff96741fd883759e0ed6a59396fe73183",
+        "configs/video-extractors.toml": "3fe6c1daeb84ae48c5ac2301d37b16e32014fc8f487a60a89e710d434f688ad0",
+        "configs/video-preprocessing.toml": "66dd92188eb2c6de1f7c5158bf2f4f8658fcee7f3c07e55f9845f9f8818d28a0",
+        "configs/video-weights.json": "ce638edb3e07bc48817b09bdb01c0e7d64a3630ecf9e7fc1ec6f31190a444392",
+        "runs/sai-goal-data/plan.json": "a00c2d1044b16cb9ebb68f23c39675d4471e70107ddbe3e540913d5f04cc5b3d",
+        "runs/sai-goal-data/verification.json": "23d546ed655d1da998f005d3a4a088c3bdd1243d0668f3c2f7212e815ad4b4e7",
+        "scripts/cache_sai_goal_data.py": "74a4e7816e7dbd01937ca84a92c8c218f1d38ba22f1dd92e97c06edf7b5c1bea",
+        "scripts/cache_sai_goal_frame_pilot.py": "c1f597369baf20770cbc5a6508ecb2259d49e5a6107d7d9912d19a3258cc87df",
+        "scripts/prepare_sai_goal_frame_pilot.py": "a0189572301165e472699b265234e832e460f21ddc9a50863658bd7b4f8840bd",
+        "scripts/run_sai_goal_data.py": "dfa78f2ca881e1d59dc973e8da422d54cbba5083049387ed8dd3d0be8dd08076",
+        "scripts/run_sai_goal_frame_pilot.py": "1fd2f3caacd8be91979e109056b8d4c3c76c3500489918f81dc2e6c49ddfb417",
+        "src/video_event_highlights/data/clips.py": "3dc934323e5526747aa08fc7c63681114d8dd95cf8ae1e9d7662a9862ac540bd",
+        "src/video_event_highlights/features/full_frame.py": "c1917c6e6c1f4bafc29c152f3357e183d7ec8a287fb28c4c5bc3f09d40c2aeda",
+        "src/video_event_highlights/features/native_batch.py": "a1cecf30b30b396a6636d943e3a76f8c572470da63fd1cd7041be635bf76df27",
+        "src/video_event_highlights/features/preprocessing_reuse.py": "75cc0f07adec051b39e51fa6c5db9a15ef2c56dbebee5b9aa314e7d7738c41d3",
+        "src/video_event_highlights/features/resnet.py": "963647b2bc8044269c4d84f492b98e410846ce09eb2d3ba689d0c607a05cc6a8",
+        "src/video_event_highlights/features/video_models.py": "9a9e600c51a133f828b228ff1432fe204b7210c20384440cc7dc8e28b935becf",
+        "src/video_event_highlights/video/sequential.py": "6e352feb51f81692251565f913b6cbfb92b8cb31ade6ad6e549f79fce4735aa0",
+        "tests/test_frame_pilot.py": "37dc8464996924fcfc34be2e3dd8901ef33719cbb6786169a2d01a06143b5c1d"
+      },
+      "status": "complete",
+      "support": {
+        "assessment": {
+          "covered_close_groups_2000ms_diagnostic": 16,
+          "covered_goal_timestamps": 16,
+          "matches": 6,
+          "multiclass_positive_windows": {
+            "Corner": 3,
+            "Goal": 16,
+            "Shots on target": 80,
+            "Substitution": 0
+          },
+          "nearest_goal_target_ids": 16,
+          "origins": {
+            "validation_grid": 144
+          },
+          "positive_windows": 16,
+          "random_background_windows": 0,
+          "selected_strata": {
+            "background": 64,
+            "goal": 16,
+            "shots": 64
+          },
+          "unique_windows": 144,
+          "video_halves": 12,
+          "windows": 144
+        },
+        "calibration": {
+          "covered_close_groups_2000ms_diagnostic": 4,
+          "covered_goal_timestamps": 4,
+          "matches": 2,
+          "multiclass_positive_windows": {
+            "Corner": 0,
+            "Goal": 20,
+            "Shots on target": 52,
+            "Substitution": 0
+          },
+          "nearest_goal_target_ids": 4,
+          "origins": {
+            "validation_grid": 84
+          },
+          "positive_windows": 20,
+          "random_background_windows": 0,
+          "selected_strata": {
+            "background": 32,
+            "goal": 20,
+            "shots": 32
+          },
+          "unique_windows": 84,
+          "video_halves": 4,
+          "windows": 84
+        },
+        "train": {
+          "covered_close_groups_2000ms_diagnostic": 128,
+          "covered_goal_timestamps": 135,
+          "matches": 209,
+          "multiclass_positive_windows": {
+            "Corner": 17,
+            "Goal": 128,
+            "Shots on target": 245,
+            "Substitution": 0
+          },
+          "nearest_goal_target_ids": 128,
+          "origins": {
+            "event_jitter:Corner": 5,
+            "event_jitter:Goal": 98,
+            "event_jitter:Shots on target": 153,
+            "uniform_background_rejection": 128
+          },
+          "positive_windows": 128,
+          "random_background_windows": 128,
+          "selected_strata": {
+            "background": 128,
+            "goal": 128,
+            "shots": 128
+          },
+          "unique_windows": 384,
+          "video_halves": 281,
+          "windows": 384
+        }
+      },
+      "test_used": false,
+      "tests": "tests/test_frame_pilot.py",
+      "tests_passed": 15,
+      "title": "Проверить полный кадр на сопоставимых пилотах",
+      "url": "https://linear.app/saiberia/issue/SAI-48/h07-proverit-polnyj-kadr-na-sopostavimyh-pilotah",
+      "verification": "runs/sai-goal-frame-full/verification.json",
+      "verification_sha256": "0fd1f18f2e1a326aa74ac8305173cd0d4df60e8b67ac5cf579037c59683e08aa",
+      "verifier": "scripts/verify_sai_goal_frame_pilot.py"
+    },
+    {
+      "actual_quality_results_available": true,
+      "backward_fix": "runs/sai-backbone-probe/backward-fix.json",
+      "candidate_families": [
+        "resnet18",
+        "slowfast_r50"
+      ],
+      "code": "H08",
+      "completed_resource_cases": 4,
+      "conclusion": "Modest paired ResNet improvement; fusion ties historical H04 F1 with slightly lower AP; keep optional adapted candidate, no universal replacement. H08 bounded investigation complete; next H09. SlowFast remains mixed at pilot scale, full adaptation evaluation not performed.",
+      "document": "docs/H08_Донавчання.md",
+      "estimated_active_time": "6–15 ч",
+      "full_development": {
+        "actual_results_available": true,
+        "cache_bytes": 366099534,
+        "cache_cap_gib": 1,
+        "charged_seconds": 1305.2029999999795,
+        "document": "docs/H08_Повні_матчі.md",
+        "expected_minutes": [
+          45,
+          90
+        ],
+        "gpu_started": true,
+        "metrics": {
+          "adapt": {
+            "calibration_transfer": {
+              "fixed_0_5": {
+                "f1": 0.16080402010050251,
+                "fn": 0,
+                "fp": 167,
+                "fp_per_match": 27.833333333333332,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.08743169398907104,
+                "recall": 1.0,
+                "threshold": 0.5,
+                "tp": 16
+              },
+              "max_1_fp_per_match": {
+                "f1": 0.3157894736842105,
+                "fn": 13,
+                "fp": 0,
+                "fp_per_match": 0.0,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 1.0,
+                "recall": 0.1875,
+                "threshold": 0.9916618863741556,
+                "tp": 3
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.3157894736842105,
+                "fn": 13,
+                "fp": 0,
+                "fp_per_match": 0.0,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 1.0,
+                "recall": 0.1875,
+                "threshold": 0.9916618863741556,
+                "tp": 3
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.65,
+                "fn": 3,
+                "fp": 11,
+                "fp_per_match": 1.8333333333333333,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.5416666666666666,
+                "recall": 0.8125,
+                "threshold": 0.9368695020675659,
+                "tp": 13
+              },
+              "max_f1": {
+                "f1": 0.65,
+                "fn": 3,
+                "fp": 11,
+                "fp_per_match": 1.8333333333333333,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.5416666666666666,
+                "recall": 0.8125,
+                "threshold": 0.9368695020675659,
+                "tp": 13
+              }
+            },
+            "lomo": {
+              "audio_only": {
+                "max_1_fp_per_match": {
+                  "f1": 0.5925925925925926,
+                  "fn": 8,
+                  "fp": 3,
+                  "fp_per_match": 0.5,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.7272727272727273,
+                  "recall": 0.5,
+                  "tp": 8
+                },
+                "max_2_fp_per_match": {
+                  "f1": 0.5142857142857142,
+                  "fn": 7,
+                  "fp": 10,
+                  "fp_per_match": 1.6666666666666667,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.47368421052631576,
+                  "recall": 0.5625,
+                  "tp": 9
+                },
+                "max_4_fp_per_match": {
+                  "f1": 0.44,
+                  "fn": 5,
+                  "fp": 23,
+                  "fp_per_match": 3.8333333333333335,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.3235294117647059,
+                  "recall": 0.6875,
+                  "tp": 11
+                },
+                "max_f1": {
+                  "f1": 0.5925925925925926,
+                  "fn": 8,
+                  "fp": 3,
+                  "fp_per_match": 0.5,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.7272727272727273,
+                  "recall": 0.5,
+                  "tp": 8
+                }
+              },
+              "video_only": {
+                "max_1_fp_per_match": {
+                  "f1": 0.625,
+                  "fn": 6,
+                  "fp": 6,
+                  "fp_per_match": 1.0,
+                  "local_tight_ap": 0.4699805436498985,
+                  "precision": 0.625,
+                  "recall": 0.625,
+                  "tp": 10
+                },
+                "max_2_fp_per_match": {
+                  "f1": 0.6486486486486487,
+                  "fn": 4,
+                  "fp": 9,
+                  "fp_per_match": 1.5,
+                  "local_tight_ap": 0.4699805436498985,
+                  "precision": 0.5714285714285714,
+                  "recall": 0.75,
+                  "tp": 12
+                },
+                "max_4_fp_per_match": {
+                  "f1": 0.5777777777777777,
+                  "fn": 3,
+                  "fp": 16,
+                  "fp_per_match": 2.6666666666666665,
+                  "local_tight_ap": 0.4699805436498985,
+                  "precision": 0.4482758620689655,
+                  "recall": 0.8125,
+                  "tp": 13
+                },
+                "max_f1": {
+                  "f1": 0.6666666666666666,
+                  "fn": 5,
+                  "fp": 6,
+                  "fp_per_match": 1.0,
+                  "local_tight_ap": 0.4699805436498985,
+                  "precision": 0.6470588235294118,
+                  "recall": 0.6875,
+                  "tp": 11
+                }
+              },
+              "video_plus_audio": {
+                "max_1_fp_per_match": {
+                  "f1": 0.9032258064516129,
+                  "fn": 2,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.6530343987563239,
+                  "precision": 0.9333333333333333,
+                  "recall": 0.875,
+                  "tp": 14
+                },
+                "max_2_fp_per_match": {
+                  "f1": 0.9032258064516129,
+                  "fn": 2,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.6530343987563239,
+                  "precision": 0.9333333333333333,
+                  "recall": 0.875,
+                  "tp": 14
+                },
+                "max_4_fp_per_match": {
+                  "f1": 0.9032258064516129,
+                  "fn": 2,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.6530343987563239,
+                  "precision": 0.9333333333333333,
+                  "recall": 0.875,
+                  "tp": 14
+                },
+                "max_f1": {
+                  "f1": 0.9032258064516129,
+                  "fn": 2,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.6530343987563239,
+                  "precision": 0.9333333333333333,
+                  "recall": 0.875,
+                  "tp": 14
+                }
+              }
+            }
+          },
+          "frozen": {
+            "calibration_transfer": {
+              "fixed_0_5": {
+                "f1": 0.1951219512195122,
+                "fn": 0,
+                "fp": 132,
+                "fp_per_match": 22.0,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.10810810810810811,
+                "recall": 1.0,
+                "threshold": 0.5,
+                "tp": 16
+              },
+              "max_1_fp_per_match": {
+                "f1": 0.2222222222222222,
+                "fn": 14,
+                "fp": 0,
+                "fp_per_match": 0.0,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 1.0,
+                "recall": 0.125,
+                "threshold": 0.9785381555557251,
+                "tp": 2
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.2222222222222222,
+                "fn": 14,
+                "fp": 0,
+                "fp_per_match": 0.0,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 1.0,
+                "recall": 0.125,
+                "threshold": 0.9785381555557251,
+                "tp": 2
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.6341463414634146,
+                "fn": 3,
+                "fp": 12,
+                "fp_per_match": 2.0,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.52,
+                "recall": 0.8125,
+                "threshold": 0.8891390363375345,
+                "tp": 13
+              },
+              "max_f1": {
+                "f1": 0.6341463414634146,
+                "fn": 3,
+                "fp": 12,
+                "fp_per_match": 2.0,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.52,
+                "recall": 0.8125,
+                "threshold": 0.8891390363375345,
+                "tp": 13
+              }
+            },
+            "lomo": {
+              "audio_only": {
+                "max_1_fp_per_match": {
+                  "f1": 0.5925925925925926,
+                  "fn": 8,
+                  "fp": 3,
+                  "fp_per_match": 0.5,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.7272727272727273,
+                  "recall": 0.5,
+                  "tp": 8
+                },
+                "max_2_fp_per_match": {
+                  "f1": 0.5142857142857142,
+                  "fn": 7,
+                  "fp": 10,
+                  "fp_per_match": 1.6666666666666667,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.47368421052631576,
+                  "recall": 0.5625,
+                  "tp": 9
+                },
+                "max_4_fp_per_match": {
+                  "f1": 0.44,
+                  "fn": 5,
+                  "fp": 23,
+                  "fp_per_match": 3.8333333333333335,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.3235294117647059,
+                  "recall": 0.6875,
+                  "tp": 11
+                },
+                "max_f1": {
+                  "f1": 0.5925925925925926,
+                  "fn": 8,
+                  "fp": 3,
+                  "fp_per_match": 0.5,
+                  "local_tight_ap": 0.49248990106323554,
+                  "precision": 0.7272727272727273,
+                  "recall": 0.5,
+                  "tp": 8
+                }
+              },
+              "video_only": {
+                "max_1_fp_per_match": {
+                  "f1": 0.5806451612903226,
+                  "fn": 7,
+                  "fp": 6,
+                  "fp_per_match": 1.0,
+                  "local_tight_ap": 0.4574559989964886,
+                  "precision": 0.6,
+                  "recall": 0.5625,
+                  "tp": 9
+                },
+                "max_2_fp_per_match": {
+                  "f1": 0.5853658536585366,
+                  "fn": 4,
+                  "fp": 13,
+                  "fp_per_match": 2.1666666666666665,
+                  "local_tight_ap": 0.4574559989964886,
+                  "precision": 0.48,
+                  "recall": 0.75,
+                  "tp": 12
+                },
+                "max_4_fp_per_match": {
+                  "f1": 0.6046511627906976,
+                  "fn": 3,
+                  "fp": 14,
+                  "fp_per_match": 2.3333333333333335,
+                  "local_tight_ap": 0.4574559989964886,
+                  "precision": 0.48148148148148145,
+                  "recall": 0.8125,
+                  "tp": 13
+                },
+                "max_f1": {
+                  "f1": 0.5789473684210527,
+                  "fn": 5,
+                  "fp": 11,
+                  "fp_per_match": 1.8333333333333333,
+                  "local_tight_ap": 0.4574559989964886,
+                  "precision": 0.5,
+                  "recall": 0.6875,
+                  "tp": 11
+                }
+              },
+              "video_plus_audio": {
+                "max_1_fp_per_match": {
+                  "f1": 0.8666666666666667,
+                  "fn": 3,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.624243670767735,
+                  "precision": 0.9285714285714286,
+                  "recall": 0.8125,
+                  "tp": 13
+                },
+                "max_2_fp_per_match": {
+                  "f1": 0.8666666666666667,
+                  "fn": 3,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.624243670767735,
+                  "precision": 0.9285714285714286,
+                  "recall": 0.8125,
+                  "tp": 13
+                },
+                "max_4_fp_per_match": {
+                  "f1": 0.8666666666666667,
+                  "fn": 3,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.624243670767735,
+                  "precision": 0.9285714285714286,
+                  "recall": 0.8125,
+                  "tp": 13
+                },
+                "max_f1": {
+                  "f1": 0.8666666666666667,
+                  "fn": 3,
+                  "fp": 1,
+                  "fp_per_match": 0.16666666666666666,
+                  "local_tight_ap": 0.624243670767735,
+                  "precision": 0.9285714285714286,
+                  "recall": 0.8125,
+                  "tp": 13
+                }
+              }
+            }
+          }
+        },
+        "new_training": false,
+        "nominal_bank_tensor_bytes": 363167744,
+        "preparation_verification": "runs/sai-backbone-full/preparation-verification.json",
+        "preparation_verification_sha256": "ec0e6e157635e6113b62d85bc1003bd4b61771094f7bd6f45fc559848f01f378",
+        "protocol": "runs/sai-backbone-full/plan.json",
+        "protocol_sha256": "84c4a3e15d31939f75332d27548f422e8de503f30e5d56e3b4c2d55bccab59f2",
+        "real_video_cuda_parity_pending": false,
+        "runtime_cap_minutes": 180,
+        "script": "scripts/run_sai_backbone_full.py",
+        "support": {
+          "assessment": {
+            "duration_ms": 33179036,
+            "events": 16,
+            "halves": 12,
+            "unique_frames": 66646,
+            "windows": 33107
+          },
+          "calibration": {
+            "duration_ms": 10961012,
+            "events": 4,
+            "halves": 4,
+            "unique_frames": 22018,
+            "windows": 10937
+          }
+        },
+        "tests_passed": 6,
+        "verification": "runs/sai-backbone-full/verification.json",
+        "verification_sha256": "e1404b4742847086a7605dddf076bfd605daa3e48948e781d12a56d788b4f034"
+      },
+      "full_window_capacity_verified": true,
+      "full_window_resource_probe": {
+        "actual_results_available": true,
+        "cases": 8,
+        "cases_verified": 8,
+        "charged_seconds": 234.0470000000205,
+        "effective_batches": [
+          1,
+          16
+        ],
+        "expected_minutes": [
+          10,
+          30
+        ],
+        "gpu_probe_started": true,
+        "preparation_verification": "runs/sai-window-probe/preparation-verification.json",
+        "preparation_verification_sha256": "5b320276c35b52a2dbe2cd8c88ba78f9e897b5ee005a5decc72f339df15e9585",
+        "protocol": "runs/sai-window-probe/plan.json",
+        "protocol_sha256": "f16393ba85621738ac58488ee1be7f4a54aace0b9de53389991ba95e31280a61",
+        "quality_metrics_available": false,
+        "runtime_cap_minutes": 60,
+        "script": "scripts/run_sai_window_probe.py",
+        "tests_passed": 5,
+        "verification": "runs/sai-window-probe/verification.json",
+        "verification_sha256": "82565b7f4746b3ee9a8f0f7df1c9b33b441959a665b89c77f2dae598813ae996"
+      },
+      "linear_issue": "SAI-20",
+      "metrics": {
+        "adapt": {
+          "calibration_transfer": {
+            "fixed_0_5": {
+              "f1": 0.16080402010050251,
+              "fn": 0,
+              "fp": 167,
+              "fp_per_match": 27.833333333333332,
+              "local_tight_ap": 0.4699805436498985,
+              "precision": 0.08743169398907104,
+              "recall": 1.0,
+              "threshold": 0.5,
+              "tp": 16
+            },
+            "max_1_fp_per_match": {
+              "f1": 0.3157894736842105,
+              "fn": 13,
+              "fp": 0,
+              "fp_per_match": 0.0,
+              "local_tight_ap": 0.4699805436498985,
+              "precision": 1.0,
+              "recall": 0.1875,
+              "threshold": 0.9916618863741556,
+              "tp": 3
+            },
+            "max_2_fp_per_match": {
+              "f1": 0.3157894736842105,
+              "fn": 13,
+              "fp": 0,
+              "fp_per_match": 0.0,
+              "local_tight_ap": 0.4699805436498985,
+              "precision": 1.0,
+              "recall": 0.1875,
+              "threshold": 0.9916618863741556,
+              "tp": 3
+            },
+            "max_4_fp_per_match": {
+              "f1": 0.65,
+              "fn": 3,
+              "fp": 11,
+              "fp_per_match": 1.8333333333333333,
+              "local_tight_ap": 0.4699805436498985,
+              "precision": 0.5416666666666666,
+              "recall": 0.8125,
+              "threshold": 0.9368695020675659,
+              "tp": 13
+            },
+            "max_f1": {
+              "f1": 0.65,
+              "fn": 3,
+              "fp": 11,
+              "fp_per_match": 1.8333333333333333,
+              "local_tight_ap": 0.4699805436498985,
+              "precision": 0.5416666666666666,
+              "recall": 0.8125,
+              "threshold": 0.9368695020675659,
+              "tp": 13
+            }
+          },
+          "lomo": {
+            "audio_only": {
+              "max_1_fp_per_match": {
+                "f1": 0.5925925925925926,
+                "fn": 8,
+                "fp": 3,
+                "fp_per_match": 0.5,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.7272727272727273,
+                "recall": 0.5,
+                "tp": 8
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.5142857142857142,
+                "fn": 7,
+                "fp": 10,
+                "fp_per_match": 1.6666666666666667,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.47368421052631576,
+                "recall": 0.5625,
+                "tp": 9
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.44,
+                "fn": 5,
+                "fp": 23,
+                "fp_per_match": 3.8333333333333335,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.3235294117647059,
+                "recall": 0.6875,
+                "tp": 11
+              },
+              "max_f1": {
+                "f1": 0.5925925925925926,
+                "fn": 8,
+                "fp": 3,
+                "fp_per_match": 0.5,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.7272727272727273,
+                "recall": 0.5,
+                "tp": 8
+              }
+            },
+            "video_only": {
+              "max_1_fp_per_match": {
+                "f1": 0.625,
+                "fn": 6,
+                "fp": 6,
+                "fp_per_match": 1.0,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.625,
+                "recall": 0.625,
+                "tp": 10
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.6486486486486487,
+                "fn": 4,
+                "fp": 9,
+                "fp_per_match": 1.5,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.5714285714285714,
+                "recall": 0.75,
+                "tp": 12
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.5777777777777777,
+                "fn": 3,
+                "fp": 16,
+                "fp_per_match": 2.6666666666666665,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.4482758620689655,
+                "recall": 0.8125,
+                "tp": 13
+              },
+              "max_f1": {
+                "f1": 0.6666666666666666,
+                "fn": 5,
+                "fp": 6,
+                "fp_per_match": 1.0,
+                "local_tight_ap": 0.4699805436498985,
+                "precision": 0.6470588235294118,
+                "recall": 0.6875,
+                "tp": 11
+              }
+            },
+            "video_plus_audio": {
+              "max_1_fp_per_match": {
+                "f1": 0.9032258064516129,
+                "fn": 2,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.6530343987563239,
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "tp": 14
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.9032258064516129,
+                "fn": 2,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.6530343987563239,
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "tp": 14
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.9032258064516129,
+                "fn": 2,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.6530343987563239,
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "tp": 14
+              },
+              "max_f1": {
+                "f1": 0.9032258064516129,
+                "fn": 2,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.6530343987563239,
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "tp": 14
+              }
+            }
+          }
+        },
+        "frozen": {
+          "calibration_transfer": {
+            "fixed_0_5": {
+              "f1": 0.1951219512195122,
+              "fn": 0,
+              "fp": 132,
+              "fp_per_match": 22.0,
+              "local_tight_ap": 0.4574559989964886,
+              "precision": 0.10810810810810811,
+              "recall": 1.0,
+              "threshold": 0.5,
+              "tp": 16
+            },
+            "max_1_fp_per_match": {
+              "f1": 0.2222222222222222,
+              "fn": 14,
+              "fp": 0,
+              "fp_per_match": 0.0,
+              "local_tight_ap": 0.4574559989964886,
+              "precision": 1.0,
+              "recall": 0.125,
+              "threshold": 0.9785381555557251,
+              "tp": 2
+            },
+            "max_2_fp_per_match": {
+              "f1": 0.2222222222222222,
+              "fn": 14,
+              "fp": 0,
+              "fp_per_match": 0.0,
+              "local_tight_ap": 0.4574559989964886,
+              "precision": 1.0,
+              "recall": 0.125,
+              "threshold": 0.9785381555557251,
+              "tp": 2
+            },
+            "max_4_fp_per_match": {
+              "f1": 0.6341463414634146,
+              "fn": 3,
+              "fp": 12,
+              "fp_per_match": 2.0,
+              "local_tight_ap": 0.4574559989964886,
+              "precision": 0.52,
+              "recall": 0.8125,
+              "threshold": 0.8891390363375345,
+              "tp": 13
+            },
+            "max_f1": {
+              "f1": 0.6341463414634146,
+              "fn": 3,
+              "fp": 12,
+              "fp_per_match": 2.0,
+              "local_tight_ap": 0.4574559989964886,
+              "precision": 0.52,
+              "recall": 0.8125,
+              "threshold": 0.8891390363375345,
+              "tp": 13
+            }
+          },
+          "lomo": {
+            "audio_only": {
+              "max_1_fp_per_match": {
+                "f1": 0.5925925925925926,
+                "fn": 8,
+                "fp": 3,
+                "fp_per_match": 0.5,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.7272727272727273,
+                "recall": 0.5,
+                "tp": 8
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.5142857142857142,
+                "fn": 7,
+                "fp": 10,
+                "fp_per_match": 1.6666666666666667,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.47368421052631576,
+                "recall": 0.5625,
+                "tp": 9
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.44,
+                "fn": 5,
+                "fp": 23,
+                "fp_per_match": 3.8333333333333335,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.3235294117647059,
+                "recall": 0.6875,
+                "tp": 11
+              },
+              "max_f1": {
+                "f1": 0.5925925925925926,
+                "fn": 8,
+                "fp": 3,
+                "fp_per_match": 0.5,
+                "local_tight_ap": 0.49248990106323554,
+                "precision": 0.7272727272727273,
+                "recall": 0.5,
+                "tp": 8
+              }
+            },
+            "video_only": {
+              "max_1_fp_per_match": {
+                "f1": 0.5806451612903226,
+                "fn": 7,
+                "fp": 6,
+                "fp_per_match": 1.0,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.6,
+                "recall": 0.5625,
+                "tp": 9
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.5853658536585366,
+                "fn": 4,
+                "fp": 13,
+                "fp_per_match": 2.1666666666666665,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.48,
+                "recall": 0.75,
+                "tp": 12
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.6046511627906976,
+                "fn": 3,
+                "fp": 14,
+                "fp_per_match": 2.3333333333333335,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.48148148148148145,
+                "recall": 0.8125,
+                "tp": 13
+              },
+              "max_f1": {
+                "f1": 0.5789473684210527,
+                "fn": 5,
+                "fp": 11,
+                "fp_per_match": 1.8333333333333333,
+                "local_tight_ap": 0.4574559989964886,
+                "precision": 0.5,
+                "recall": 0.6875,
+                "tp": 11
+              }
+            },
+            "video_plus_audio": {
+              "max_1_fp_per_match": {
+                "f1": 0.8666666666666667,
+                "fn": 3,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.624243670767735,
+                "precision": 0.9285714285714286,
+                "recall": 0.8125,
+                "tp": 13
+              },
+              "max_2_fp_per_match": {
+                "f1": 0.8666666666666667,
+                "fn": 3,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.624243670767735,
+                "precision": 0.9285714285714286,
+                "recall": 0.8125,
+                "tp": 13
+              },
+              "max_4_fp_per_match": {
+                "f1": 0.8666666666666667,
+                "fn": 3,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.624243670767735,
+                "precision": 0.9285714285714286,
+                "recall": 0.8125,
+                "tp": 13
+              },
+              "max_f1": {
+                "f1": 0.8666666666666667,
+                "fn": 3,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "local_tight_ap": 0.624243670767735,
+                "precision": 0.9285714285714286,
+                "recall": 0.8125,
+                "tp": 13
+              }
+            }
+          }
+        }
+      },
+      "next_phase": "H09 postprocessing on existing development scores; no new training or test",
+      "phase": "bounded_adaptation_investigation_complete",
+      "preparation_verification": "runs/sai-backbone-probe/preparation-verification.json",
+      "preparation_verification_scope": "Original preparation retained; scoped backward compatibility fix archived separately",
+      "preparation_verification_sha256": "e6db5a32bfb6e11359bd2224f9d95f853a98da0937cf3135e4e3f689327fa5de",
+      "pretrained_audit": "Reviewed Baidu official paper/READMEs; compatible ResNet/SlowFast checkpoint and test independence not established; no downloads",
+      "protocol": "runs/sai-backbone-probe/plan.json",
+      "protocol_sha256": "3d7dd3739e56086409f46cace26713b233491636a1ec54cca33af2dbccc944a4",
+      "quality_pilot": {
+        "actual_results_available": true,
+        "artifact_cap_gib": 2,
+        "budget": "configs/backbone-quality-pilot-budget.json",
+        "charged_seconds": 7473.969999999972,
+        "effective_batch": 16,
+        "expected_minutes": [
+          90,
+          150
+        ],
+        "gpu_training_started": true,
+        "max_epochs": 3,
+        "paired_comparisons": {
+          "resnet18": {
+            "assessment_ap_delta": 0.018078796203796266,
+            "assessment_bce_delta": -0.004460840061091195,
+            "assessment_f1_delta": 0.026890756302521024,
+            "fixed_0_5_f1_delta": -0.025396825396825418,
+            "per_match": {
+              "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.1428571428571429
+              },
+              "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Juventus 1 - 0 Manchester City": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "france_ligue-1/2016-2017/2016-08-21 - 21-45 Paris SG 3 - 0 Metz": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "germany_bundesliga/2015-2016/2015-09-20 - 18-30 Dortmund 3 - 0 Bayer Leverkusen": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "italy_serie-a/2016-2017/2017-03-12 - 22-45 Palermo 0 - 3 AS Roma": {
+                "ap_delta": 0.061111111111111116,
+                "f1_delta": 0.0
+              },
+              "spain_laliga/2015-2016/2015-09-26 - 17-00 Barcelona 2 - 1 Las Palmas": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              }
+            }
+          },
+          "slowfast_r50": {
+            "assessment_ap_delta": 0.022790368332647803,
+            "assessment_bce_delta": -0.006884633883849675,
+            "assessment_f1_delta": -0.03208556149732622,
+            "fixed_0_5_f1_delta": -0.049420849420849344,
+            "per_match": {
+              "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Juventus 1 - 0 Manchester City": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "france_ligue-1/2016-2017/2016-08-21 - 21-45 Paris SG 3 - 0 Metz": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "germany_bundesliga/2015-2016/2015-09-20 - 18-30 Dortmund 3 - 0 Bayer Leverkusen": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              },
+              "italy_serie-a/2016-2017/2017-03-12 - 22-45 Palermo 0 - 3 AS Roma": {
+                "ap_delta": 0.0,
+                "f1_delta": -0.19999999999999996
+              },
+              "spain_laliga/2015-2016/2015-09-26 - 17-00 Barcelona 2 - 1 Las Palmas": {
+                "ap_delta": 0.0,
+                "f1_delta": 0.0
+              }
+            }
+          }
+        },
+        "preparation_verification": "runs/sai-backbone-quality-pilot/preparation-verification.json",
+        "preparation_verification_sha256": "5d41a21d27c096a553413f4f89da308909e4009407aa618dba6db89af70439f6",
+        "protocol": "runs/sai-backbone-quality-pilot/plan.json",
+        "protocol_sha256": "3bdd47ffd105a063127542fee2039c1eb97c8cdff3af152be36135b24a3d4ff1",
+        "runtime_cap_minutes": 240,
+        "samples": {
+          "assessment": {
+            "matches": 6,
+            "positive_windows": 16,
+            "windows": 144
+          },
+          "calibration": {
+            "matches": 2,
+            "positive_windows": 20,
+            "windows": 84
+          },
+          "train": {
+            "matches": 209,
+            "positive_windows": 128,
+            "windows": 384
+          }
+        },
+        "script": "scripts/run_sai_backbone_quality_pilot.py",
+        "selected_windows_only": true,
+        "tests_passed": 5,
+        "verification": "runs/sai-backbone-quality-pilot/verification.json",
+        "verification_sha256": "403ce41551c0e1a7848c88f1a52aa37788fdeb7bf194e76f315756f707fff6d9"
+      },
+      "resource_metrics": {
+        "resnet18-adapt": {
+          "mean_step_seconds": 0.03633333339045445,
+          "peak_allocated_mib": 289.64013671875
+        },
+        "resnet18-frozen": {
+          "mean_step_seconds": 0.02099999994970858,
+          "peak_allocated_mib": 220.88232421875
+        },
+        "slowfast_r50-adapt": {
+          "mean_step_seconds": 0.14066666659588614,
+          "peak_allocated_mib": 565.57421875
+        },
+        "slowfast_r50-frozen": {
+          "mean_step_seconds": 0.0779999999795109,
+          "peak_allocated_mib": 341.60400390625
+        }
+      },
+      "resource_probe_expected_minutes": [
+        5,
+        15
+      ],
+      "resource_probe_runtime_cap_minutes": 30,
+      "resource_verification": "runs/sai-backbone-probe/verification.json",
+      "resource_verification_sha256": "5bacbdce1e90602ac06cd3beb6a022471f7bda424cb76acd2f6fd7f58a98ddd9",
+      "script": "scripts/run_sai_backbone_probe.py",
+      "source": "Baidu Soccer Embeddings и transfer learning",
+      "status": "complete",
+      "tests": "tests/test_backbone_probe.py",
+      "tests_passed": 6,
+      "title": "Проверить футбольные веса и выборочное дообучение",
+      "url": "https://linear.app/saiberia/issue/SAI-20/h08-proverit-futbolnye-vesa-i-vyborochnoe-doobuchenie"
+    },
+    {
+      "analysis": "runs/sai-audio-only-audit/analysis.json",
+      "analysis_seconds_excluding_imports_and_metadata": 9.797000000020489,
+      "analysis_sha256": "7eed76676f7304e03c43ae312394c8615d5c92926e7cfc6e416387c5e082a2f0",
+      "audio_only_metrics": {
+        "max_1_fp_per_match": {
+          "f1": 0.5925925925925926,
+          "fn": 8,
+          "fp": 3,
+          "fp_per_match": 0.5,
+          "local_tight_ap": 0.49248990106323554,
+          "precision": 0.7272727272727273,
+          "recall": 0.5,
+          "tp": 8
+        },
+        "max_2_fp_per_match": {
+          "f1": 0.5142857142857142,
+          "fn": 7,
+          "fp": 10,
+          "fp_per_match": 1.6666666666666667,
+          "local_tight_ap": 0.49248990106323554,
+          "precision": 0.47368421052631576,
+          "recall": 0.5625,
+          "tp": 9
+        },
+        "max_4_fp_per_match": {
+          "f1": 0.44,
+          "fn": 5,
+          "fp": 23,
+          "fp_per_match": 3.8333333333333335,
+          "local_tight_ap": 0.49248990106323554,
+          "precision": 0.3235294117647059,
+          "recall": 0.6875,
+          "tp": 11
+        },
+        "max_f1": {
+          "f1": 0.5925925925925926,
+          "fn": 8,
+          "fp": 3,
+          "fp_per_match": 0.5,
+          "local_tight_ap": 0.49248990106323554,
+          "precision": 0.7272727272727273,
+          "recall": 0.5,
+          "tp": 8
+        }
+      },
+      "code": "H08A",
+      "complementarity": {
+        "adapt": {
+          "audio_unique": 4,
+          "common": 4,
+          "fusion_minus_video": {
+            "f1": 0.2782258064516129,
+            "fp": -5,
+            "local_tight_ap": 0.18305385510642536,
+            "tp": 4
+          },
+          "video_unique": 6
+        },
+        "frozen": {
+          "audio_unique": 5,
+          "common": 3,
+          "fusion_minus_video": {
+            "f1": 0.2860215053763441,
+            "fp": -5,
+            "local_tight_ap": 0.16678767177124643,
+            "tp": 4
+          },
+          "video_unique": 6
+        }
+      },
+      "conclusion": "Audio-only has Goal signal and complementary TPs; fusion improvement is descriptive on reused development, not an independent test; next H09",
+      "confirmation_panel_used": false,
+      "cpu_audio_smoke_windows": 52,
+      "document": "docs/H08A_Лише_аудіо.md",
+      "gpu_work_started": false,
+      "linear_issue": "SAI-51",
+      "new_training": false,
+      "protocol": "runs/sai-audio-only-audit/plan.json",
+      "protocol_sha256": "7116487f03336967d88c967573064f2dba74382c6de25abd95810f5fca869e70",
+      "script": "scripts/evaluate_sai_audio_only.py",
+      "source_hashes_verified": true,
+      "status": "complete",
+      "test_used": false,
+      "title": "Лише аудіо та внесок у поєднання",
+      "url": "https://linear.app/saiberia/issue/SAI-51/h08a-proverit-audio-otdelno-i-vklad-v-obuedinenie"
+    },
+    {
+      "actual_results_available": true,
+      "analysis": "runs/sai-goal-postprocessing/analysis.json",
+      "analysis_sha256": "c81f6ec569b9677c2e19c455e39fd32ce9636d75c3c5fb0058da13c77533e336",
+      "cache_bytes": 480851,
+      "cache_cap_mib": 32,
+      "candidate_variants": [
+        {
+          "modes": [
+            "video_only",
+            "video_plus_audio"
+          ],
+          "source": "pooling-h04",
+          "variant": "smooth5"
+        },
+        {
+          "modes": [
+            "video_only"
+          ],
+          "source": "pooling-adapt",
+          "variant": "smooth5"
+        },
+        {
+          "modes": [
+            "video_plus_audio"
+          ],
+          "source": "transformer-hard",
+          "variant": "no_smoothing"
+        },
+        {
+          "modes": [
+            "video_only"
+          ],
+          "source": "x3d-context",
+          "variant": "smooth5"
+        },
+        {
+          "modes": [
+            "video_only"
+          ],
+          "source": "slowfast-context",
+          "variant": "smooth5"
+        },
+        {
+          "modes": [
+            "video_only",
+            "video_plus_audio"
+          ],
+          "source": "slowfast-full-frame",
+          "variant": "smooth5"
+        },
+        {
+          "modes": [
+            "video_plus_audio"
+          ],
+          "source": "slowfast-expanded",
+          "variant": "hard6s"
+        }
+      ],
+      "charged_seconds": 65.68699999991804,
+      "code": "H09",
+      "completed_cases": 63,
+      "conclusion": "No universal winner. Smooth5 helps several video modes and H04 pooling/SFfull fusion; Transformer fusion prefers no smoothing by AP. Soft-NMS mostly AP-only and mixed; hard2s increases duplicate FPs. Candidates require later confirmation.",
+      "document": "docs/H09_Постобробка.md",
+      "estimated_active_time": "10–40 мин CPU",
+      "expected_active_minutes": [
+        10,
+        40
+      ],
+      "expected_cases": 63,
+      "full_sweep_started": true,
+      "gpu_used": false,
+      "linear_issue": "SAI-49",
+      "metrics": null,
+      "phase": "postprocessing_ablation_verified",
+      "preparation_verification": "runs/sai-goal-postprocessing/preparation-verification.json",
+      "preparation_verification_sha256": "987e8b76a963b1be2ca929ab8e851b6a498f8c3a44837b9a954d9823e12ee5e8",
+      "protocol": "runs/sai-goal-postprocessing/plan.json",
+      "protocol_sha256": "1f4ee783b30830e8824cd1da4c28f6313b0f4b2e4515373363167c35974dc6f5",
+      "runtime_cap_minutes": 60,
+      "script": "scripts/run_sai_goal_postprocessing.py",
+      "source": "Dense Detection Anchors Revisited и сохранённые scores",
+      "source_candidates": [
+        "pooling-adapt",
+        "pooling-h04",
+        "slowfast-context",
+        "slowfast-expanded",
+        "slowfast-full-frame",
+        "transformer-hard",
+        "x3d-context",
+        "x3d-hard"
+      ],
+      "status": "complete",
+      "tests_passed": 7,
+      "title": "Проверить Soft-NMS, повторные пики и сглаживание",
+      "url": "https://linear.app/saiberia/issue/SAI-49/h09-proverit-soft-nms-povtornye-piki-i-sglazhivanie",
+      "variants": [
+        "control",
+        "hard2s",
+        "hard6s",
+        "linear_soft4s",
+        "local_peak3",
+        "no_smoothing",
+        "smooth5"
+      ],
+      "variants_adopted": [],
+      "verification": "runs/sai-goal-postprocessing/verification.json",
+      "verification_sha256": "1f1bf97506747883a95240b1f8860e39576d7f20a5a199f9faa69b49140783c7"
+    },
+    {
+      "audit": "research/audits/tdeed-snas-2026-11-17.json",
+      "audit_sha256": "32925150fe63f06b445a305e7f0519ec30cddeb3703d3a62438b3a67f253a02b",
+      "author_validation_overlap": true,
+      "checkpoint_downloaded": true,
+      "checkpoint_sha256": "b9afdc3908ae1625a1241340b4d28de901f566fd370ed9cd82bb80903fe49e62",
+      "code": "H10",
+      "conclusion": "External specialized T-DEED reference verified: LOMO Goal F1 .9091/AP .8279, calibration-transfer .9032. Full-video active throughput 38.63x; all raw clips/final scores/reports rebuilt on CPU. Author-validation overlap and different training/native recipe remain limitations. Core configurations unchanged; H10 complete.",
+      "config": "configs/tdeed-reference.json",
+      "config_sha256": "f044273dd1e702517b651b719b17523f03b6b3fd87e0065d743e079c2cae0126",
+      "cpu_preparation_protocol": "runs/sai-tdeed-reference/big-preparation.json",
+      "cpu_preparation_protocol_sha256": "98615675a34be1d394106f18b1a7058f36a2633a1a1e28370f300438e9c0b551",
+      "cpu_preparation_verification": "runs/sai-tdeed-reference/preparation-verification.json",
+      "cpu_preparation_verification_sha256": "e058cf68e8832c757945e56271644990da071b8d7871271133906be5907020b6",
+      "cpu_report": "runs/sai-tdeed-reference/big-cpu-check.json",
+      "cpu_verification": "runs/sai-tdeed-reference/cpu-verification.json",
+      "cpu_verification_sha256": "fd81a006079dcac893e6c1e171502e739638ed2bd000714495f92888010fc8a6",
+      "cpu_weights_verified": true,
+      "development_analysis": "runs/sai-tdeed-development/analysis.json",
+      "development_analysis_sha256": "20628547be36f4a5bc95ad0f4a3251cba92c84229ebb04c6105188f429e6706e",
+      "development_budget": "configs/tdeed-development-budget.json",
+      "development_cache_bytes": 36386392,
+      "development_cache_cap_mib": 256,
+      "development_charged_seconds": 1142.6099999998696,
+      "development_clips": 1832,
+      "development_completed": true,
+      "development_expected_minutes": [
+        20,
+        45
+      ],
+      "development_report": "runs/sai-tdeed-development/comparison.json",
+      "development_runtime_cap_minutes": 120,
+      "development_source_seconds": 44140.048,
+      "development_source_speedup": 38.63089593124954,
+      "development_started": true,
+      "development_verification": "runs/sai-tdeed-development/verification.json",
+      "development_verification_sha256": "9aa068ab3205647732307a8268a9f64eb29c1938c93258c1e5034f95463c38ec",
+      "document": "docs/H10_TDEED.md",
+      "error_bounds_audit_sha256": "f17f13102f15b97450d99f29d782083f541a3d16767cf9767694f01c688f1aec",
+      "estimated_active_time": "0,5–2 ч",
+      "gpu_used": true,
+      "linear_issue": "SAI-50",
+      "metrics": {
+        "calibration_transfer_goal": {
+          "f1": 0.9032258064516129,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.875,
+          "threshold": 0.5021926825866103,
+          "tp": 14
+        },
+        "local_tight_ap": 0.8278995310245311,
+        "primary_lomo_goal": {
+          "f1": 0.9090909090909091,
+          "fn": 1,
+          "fp": 2,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "tp": 15
+        }
+      },
+      "phase": "external_reference_verified",
+      "precision_adopted": false,
+      "precision_comparison": {
+        "available": true,
+        "max_abs_class_probability": 0.0016077756881713867,
+        "max_abs_displaced_goal_score": 1.235445961356163e-05,
+        "max_abs_displacement_frames": 0.003039717674255371,
+        "max_abs_goal_probability": 1.235445961356163e-05,
+        "note": "One-clip numerical diagnostic, not an event-quality acceptance test",
+        "precision_adopted": false,
+        "rounded_displacement_changed_positions": 0
+      },
+      "preparation_verification": "runs/sai-tdeed-development/preparation-verification.json",
+      "preparation_verification_sha256": "fa0d2d54d7de5618ec91b3c356014c5a08fd1e482ac8850b64518985a36ffb5a",
+      "probe_budget": "configs/tdeed-probe-budget.json",
+      "protocol": "runs/sai-tdeed-development/plan.json",
+      "protocol_sha256": "da5287ca99a6178c8fe5c05d8e33a1dbe49a3946c0502be35ac62b12ef1a073b",
+      "quality_metrics_available": true,
+      "resource_analysis": "runs/sai-tdeed-probe/analysis.json",
+      "resource_analysis_sha256": "30ab2fdea824a5858764588f5ce4b149f4e035e5834a8c188d86de4e23b94420",
+      "resource_charged_seconds": 12.561999999918044,
+      "resource_probe_expected_minutes": [
+        1,
+        5
+      ],
+      "resource_probe_preparation_verification": "runs/sai-tdeed-probe/preparation-verification.json",
+      "resource_probe_preparation_verification_sha256": "9bfed41a75abac940e30b12a974dfbb4fdf9264b0c931c3af55748748c5460f3",
+      "resource_probe_protocol": "runs/sai-tdeed-probe/plan.json",
+      "resource_probe_protocol_sha256": "8e2cc5e83b22827c1ebf7a9804044f936bbe598a9c73bb91a296c182715cc401",
+      "resource_probe_runtime_cap_minutes": 10,
+      "resource_probe_started": true,
+      "resource_probe_verified": true,
+      "resource_results": {
+        "fp16": {
+          "class_probability_sum_max_abs_error": 2.924803936821263e-07,
+          "forward_samples_seconds": [
+            0.28100000019185245,
+            0.1720000000204891,
+            0.13999999989755452
+          ],
+          "goal_probability_max": 0.00451130885630846,
+          "mean_end_to_end_seconds": 0.8199999999487773,
+          "mean_forward_seconds": 0.1976666667032987,
+          "observed_gpu_temperature_max_c": 45.0,
+          "observed_gpu_temperature_min_c": 42.0,
+          "outcome": "complete",
+          "peak_allocated_gib": 1.269399642944336,
+          "peak_reserved_gib": 1.74609375
+        },
+        "fp32": {
+          "class_probability_sum_max_abs_error": 2.711698385837735e-07,
+          "forward_samples_seconds": [
+            0.26500000013038516,
+            0.25,
+            0.25
+          ],
+          "goal_probability_max": 0.004523663315922022,
+          "mean_end_to_end_seconds": 0.9064999999245629,
+          "mean_forward_seconds": 0.25500000004346174,
+          "observed_gpu_temperature_max_c": 44.0,
+          "observed_gpu_temperature_min_c": 41.0,
+          "outcome": "complete",
+          "peak_allocated_gib": 1.8000845909118652,
+          "peak_reserved_gib": 2.1875
+        }
+      },
+      "resource_verification": "runs/sai-tdeed-probe/verification.json",
+      "resource_verification_sha256": "a19fb7c8443ae650260484fe0b51a3c0d6b92b390001d87752613b324b9a2d44",
+      "script": "scripts/run_sai_tdeed_development.py",
+      "source": "T-DEED Revisited",
+      "status": "complete",
+      "tests_passed": 21,
+      "title": "Проверить готовый T-DEED как внешний ориентир",
+      "url": "https://linear.app/saiberia/issue/SAI-50/h10-proverit-gotovyj-t-deed-kak-vneshnij-orientir"
+    }
+  ],
+  "input_sha256": {
+    "configs/goal-matched-budget.json": "20cb8e2c1e4e63499634e155067800e95ff16bca9f10d9adb9c922b18812637c",
+    "experiments/manifests/quality-cycle/confirmation-valid.json": "235912cf1a2c7103a1e92179575c8576d10ea1351a2507dbe85c7434a6c8fcf4",
+    "runs/sai-goal-matched/plan.json": "8cdc6d48307f27ea7cadc0cff6b1a4945bdeb5570d2a7aabad1741ebc270b08c",
+    "runs/sai-goal-matched/slowfast-controls.json": "87d4b94196b91b5cf2ed9c8f75be23c21e4e47cb1e4d58e6b38dd303a20e3840",
+    "runs/sai-goal-test/frozen-recipe.json": "186aba81f7480d9355b7438dd8c3b8a955ec624395d73ff7d974524375486a91",
+    "runs/sai-goal-test/plan.json": "5d3364daee98ce2c3108319b80b88dff5700a6cd2edbfed8bbc5ddb4add05cfd"
+  },
+  "linear_document": {
+    "id": "f608ad3d-16a5-4b46-a3c6-4fc59e5145d6",
+    "url": "https://linear.app/saiberia/document/soglasovannyj-plan-uluchshenij-i-sravneniya-modelej-13112026-a3aa492378f2"
+  },
+  "manual_execution": true,
+  "next_action": "User resumes same SAI-41B experiment with I/O-only wrapper; existing audio/ResNet/X3D caches and frozen plan/thresholds/IDs/12h budget retained. No new training, agent GPU run, or new-panel refit.",
+  "next_manual_command": ".\\.venv-dev\\Scripts\\python.exe .\\scripts\\resume_sai_goal_confirmation.py --resume --session-minutes 30",
+  "paused_slowfast_test": {
+    "charged_seconds": 2122.3589999999385,
+    "checkpoints": 83,
+    "compatibility": "Continue cached predictions only with the same frozen configuration",
+    "final_metrics_available": false,
+    "total_windows": 65863,
+    "windows_saved": 5265
+  },
+  "purpose": "Approved sequential research cycle. Runtime and quality results are filled only after verified user-run experiments.",
+  "schema_version": 1,
+  "stages": [
+    {
+      "linear_issue": "SAI-37",
+      "status": "complete",
+      "step": 1,
+      "title": "1 · Зафиксировать общий протокол и реестр экспериментов",
+      "url": "https://linear.app/saiberia/issue/SAI-37/1-zafiksirovat-obshij-protokol-i-reestr-eksperimentov"
+    },
+    {
+      "linear_issue": "SAI-38",
+      "results": {
+        "charged_seconds": 3079.6089999999385,
+        "summary": "runs/sai-goal-matched/summary.json",
+        "summary_sha256": "3b7fd78cfde76ef312f2bb8eef04fa37fa5088e7c57bbc1d5fc5d6f9756f81fd",
+        "verification": "runs/sai-goal-matched/verification.json"
+      },
+      "status": "complete",
+      "step": 2,
+      "title": "2 · Сравнить ResNet и X3D с контекстом 8/16 с и общей аудио-CNN",
+      "url": "https://linear.app/saiberia/issue/SAI-38/2-sravnit-resnet-i-x3d-s-kontekstom-816-s-i-obshej-audio-cnn"
+    },
+    {
+      "linear_issue": "SAI-21",
+      "status": "complete",
+      "step": 3,
+      "title": "3 · Проверить литературные гипотезы и разобрать ошибки",
+      "url": "https://linear.app/saiberia/issue/SAI-21/3-proverit-literaturnye-gipotezy-i-razobrat-oshibki",
+      "verification": "All H01-H10 and H08A are complete with retained controls, candidates, negative results and documented limitations; H10 final audit completes the agreed block."
+    },
+    {
+      "CPU_sweep_started": true,
+      "best_seed_selected": false,
+      "combined_loss_artifact_cap_mib": 128,
+      "combined_loss_charged_seconds": 418.13999999989755,
+      "combined_loss_expected_minutes": [
+        10,
+        30
+      ],
+      "combined_loss_protocol": "runs/sai-goal-combined-loss/plan.json",
+      "combined_loss_protocol_sha256": "b3acad1b8c27166c4bfaef849135d2f52ffe33a22ed43a5eb996cafdd76b0f7a",
+      "combined_loss_runtime_cap_minutes": 60,
+      "combined_loss_tests_completed": [
+        {
+          "model": "x3d",
+          "proposal": "H06 hard4096 crop features + H04 contextual negative weights; recompute weights for replaced rows, not original row indices"
+        },
+        {
+          "model": "slowfast",
+          "proposal": "H07 full-frame features + H04 contextual negative weights; fresh head compared with verified H07 BCE"
+        }
+      ],
+      "combined_loss_training_complete": true,
+      "combined_loss_training_started": true,
+      "combined_loss_verification": "runs/sai-goal-combined-loss/verification.json",
+      "combined_loss_verification_sha256": "0a5d16e43d7bb4ffc8216c0362459b221be96370b88d10e926b70e58a7e3db71",
+      "confirmation_panel_used": false,
+      "document": "docs/SAI39_Поєднання_та_seed.md",
+      "expected_cases": 21,
+      "linear_issue": "SAI-39",
+      "new_tests_passed": 5,
+      "phase": "A_B_C_complete_verified",
+      "phases": {
+        "A": "complete_verified",
+        "B": "complete_verified",
+        "C": "complete_verified"
+      },
+      "preparation_verification": "runs/sai-goal-repeats/preparation-verification.json",
+      "preparation_verification_sha256": "5a6dfd2d632c6ef651eb4e45a12ac111c330b7be4e71b19a5c30339400cbc7f4",
+      "protocol": "runs/sai-goal-repeats/plan.json",
+      "protocol_sha256": "8ec68c0c2cc6c6b9aa784dbb3ba83dc9265418537bbbe4997bdc94b692aebc97",
+      "recipes": "runs/sai-goal-combined-loss/recipes.json",
+      "recipes_changed_after_repeats": false,
+      "recipes_frozen": true,
+      "recipes_sha256": "aadb275cd48d6406b9eb127772d9d1912a7109a9f340196d39581dda40b94738",
+      "repeat_analysis": "runs/sai-goal-repeats/analysis.json",
+      "repeat_analysis_sha256": "cbfcc9221cd3a0af7f1544665e2a5c1d1a46f5aec4bf49d9b03f5a71ed49fac6",
+      "repeat_artifact_cap_mib": 512,
+      "repeat_charged_seconds": 3422.219000000041,
+      "repeat_epochs_trained_total": 197,
+      "repeat_interpretation": "Seed42 pooling/SF fusion peaks are not stable across43/44. X3D has identical discrete F1 but distinct weights/scores. Transformer fusion is strongest repeat mean here, video-only weak. Two seeds/six development matches are not independent test evidence.",
+      "repeat_metrics": {
+        "resnet-pooling": {
+          "video_only": {
+            "delta_repeat_mean_f1_from_selected42": -0.019886363636363646,
+            "seed43_44_ap": {
+              "max": 0.5774363365405338,
+              "mean": 0.5570668173217663,
+              "min": 0.5366972981029987,
+              "sample_std": 0.028806850338200497
+            },
+            "seed43_44_f1": {
+              "max": 0.6875,
+              "mean": 0.646780303030303,
+              "min": 0.6060606060606061,
+              "sample_std": 0.05758634771026806
+            }
+          },
+          "video_plus_audio": {
+            "delta_repeat_mean_f1_from_selected42": -0.06721867632683576,
+            "seed43_44_ap": {
+              "max": 0.7168600648863807,
+              "mean": 0.7135503142082089,
+              "min": 0.7102405635300371,
+              "sample_std": 0.004680694297144104
+            },
+            "seed43_44_f1": {
+              "max": 0.8484848484848485,
+              "mean": 0.8360071301247771,
+              "min": 0.8235294117647058,
+              "sample_std": 0.017646158532284652
+            }
+          }
+        },
+        "resnet-transformer": {
+          "video_only": {
+            "delta_repeat_mean_f1_from_selected42": 0.0015488215488215218,
+            "seed43_44_ap": {
+              "max": 0.323633293650225,
+              "mean": 0.2638958870115783,
+              "min": 0.20415848037293166,
+              "sample_std": 0.08448145064937067
+            },
+            "seed43_44_f1": {
+              "max": 0.37037037037037035,
+              "mean": 0.32154882154882153,
+              "min": 0.2727272727272727,
+              "sample_std": 0.06904409647949454
+            }
+          },
+          "video_plus_audio": {
+            "delta_repeat_mean_f1_from_selected42": -0.013978494623655857,
+            "seed43_44_ap": {
+              "max": 0.7195774827938859,
+              "mean": 0.7002734823474421,
+              "min": 0.6809694819009983,
+              "sample_std": 0.027299979239417124
+            },
+            "seed43_44_f1": {
+              "max": 0.8666666666666667,
+              "mean": 0.8526881720430108,
+              "min": 0.8387096774193549,
+              "sample_std": 0.019768576678333583
+            }
+          }
+        },
+        "slowfast": {
+          "video_only": {
+            "delta_repeat_mean_f1_from_selected42": -0.02941176470588236,
+            "seed43_44_ap": {
+              "max": 0.5285491736683421,
+              "mean": 0.5125263278582342,
+              "min": 0.4965034820481262,
+              "sample_std": 0.02265972585246756
+            },
+            "seed43_44_f1": {
+              "max": 0.7058823529411765,
+              "mean": 0.6764705882352942,
+              "min": 0.6470588235294118,
+              "sample_std": 0.04159451654038516
+            }
+          },
+          "video_plus_audio": {
+            "delta_repeat_mean_f1_from_selected42": -0.06613190730837792,
+            "seed43_44_ap": {
+              "max": 0.7240235143644235,
+              "mean": 0.7131218528945802,
+              "min": 0.7022201914247368,
+              "sample_std": 0.015417277503052659
+            },
+            "seed43_44_f1": {
+              "max": 0.8,
+              "mean": 0.7823529411764706,
+              "min": 0.7647058823529411,
+              "sample_std": 0.024956709924231157
+            }
+          }
+        },
+        "x3d": {
+          "video_only": {
+            "delta_repeat_mean_f1_from_selected42": 0.0,
+            "seed43_44_ap": {
+              "max": 0.5638168447408097,
+              "mean": 0.5604394359921754,
+              "min": 0.5570620272435409,
+              "sample_std": 0.004776377257996316
+            },
+            "seed43_44_f1": {
+              "max": 0.6896551724137931,
+              "mean": 0.6896551724137931,
+              "min": 0.6896551724137931,
+              "sample_std": 0.0
+            }
+          },
+          "video_plus_audio": {
+            "delta_repeat_mean_f1_from_selected42": 0.0,
+            "seed43_44_ap": {
+              "max": 0.7154262970271578,
+              "mean": 0.7153940860322568,
+              "min": 0.7153618750373559,
+              "sample_std": 4.555322584640657e-05
+            },
+            "seed43_44_f1": {
+              "max": 0.8,
+              "mean": 0.8,
+              "min": 0.8,
+              "sample_std": 0.0
+            }
+          }
+        }
+      },
+      "repeat_seeds": [
+        43,
+        44
+      ],
+      "repeat_training_cap_minutes": 150,
+      "repeat_training_complete": true,
+      "repeat_training_expected_minutes": [
+        30,
+        90
+      ],
+      "repeat_training_started": true,
+      "repeat_verification": "runs/sai-goal-repeats/verification.json",
+      "repeat_verification_sha256": "e079c74711f8eda10301a12a0e152c8e2169cd1f49648a9969679d65f9da9145",
+      "repeat_verifier": "scripts/verify_sai_goal_repeats.py",
+      "repeat_verifier_sha256": "fdb7eed9797afd11f7ce83b6d6b50194c0b02aca7f065276b9d5c3e528867579",
+      "screening_charged_seconds": 29.42200000002049,
+      "screening_complete": true,
+      "screening_protocol": "runs/sai-goal-combinations/plan.json",
+      "screening_protocol_sha256": "514282d993443b2bade829ae83d12dfdaa98f44a7f1b713d8e25923823a6ce1d",
+      "screening_results": {
+        "resnet-pooling": {
+          "final_repeat_recipe_frozen": false,
+          "modes": {
+            "video_only": {
+              "case": "pooling-h04--smooth5--offset",
+              "local_tight_ap": 0.5377941201310765,
+              "metrics": {
+                "f1": 0.6666666666666666,
+                "fn": 5,
+                "fp": 6,
+                "fp_per_match": 1.0,
+                "precision": 0.6470588235294118,
+                "recall": 0.6875,
+                "tp": 11
+              },
+              "offset": true,
+              "variant": "smooth5"
+            },
+            "video_plus_audio": {
+              "case": "pooling-h04--smooth5--offset",
+              "local_tight_ap": 0.7100930622620485,
+              "metrics": {
+                "f1": 0.9032258064516129,
+                "fn": 2,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "precision": 0.9333333333333333,
+                "recall": 0.875,
+                "tp": 14
+              },
+              "offset": true,
+              "variant": "smooth5"
+            }
+          },
+          "provisional": true,
+          "source": "pooling-h04"
+        },
+        "resnet-transformer": {
+          "final_repeat_recipe_frozen": false,
+          "modes": {
+            "video_only": {
+              "case": "transformer-hard--control--center",
+              "local_tight_ap": 0.23834191802551397,
+              "metrics": {
+                "f1": 0.32,
+                "fn": 12,
+                "fp": 5,
+                "fp_per_match": 0.8333333333333334,
+                "precision": 0.4444444444444444,
+                "recall": 0.25,
+                "tp": 4
+              },
+              "offset": false,
+              "variant": "control"
+            },
+            "video_plus_audio": {
+              "case": "transformer-hard--no_smoothing--center",
+              "local_tight_ap": 0.70490804744837,
+              "metrics": {
+                "f1": 0.8666666666666667,
+                "fn": 3,
+                "fp": 1,
+                "fp_per_match": 0.16666666666666666,
+                "precision": 0.9285714285714286,
+                "recall": 0.8125,
+                "tp": 13
+              },
+              "offset": false,
+              "variant": "no_smoothing"
+            }
+          },
+          "provisional": true,
+          "source": "transformer-hard"
+        },
+        "slowfast": {
+          "final_repeat_recipe_frozen": false,
+          "modes": {
+            "video_only": {
+              "case": "slowfast-full-frame--smooth5--center",
+              "local_tight_ap": 0.4987634436721287,
+              "metrics": {
+                "f1": 0.6666666666666666,
+                "fn": 5,
+                "fp": 6,
+                "fp_per_match": 1.0,
+                "precision": 0.6470588235294118,
+                "recall": 0.6875,
+                "tp": 11
+              },
+              "offset": false,
+              "variant": "smooth5"
+            },
+            "video_plus_audio": {
+              "case": "slowfast-full-frame--smooth5--center",
+              "local_tight_ap": 0.7145181158339052,
+              "metrics": {
+                "f1": 0.8484848484848485,
+                "fn": 2,
+                "fp": 3,
+                "fp_per_match": 0.5,
+                "precision": 0.8235294117647058,
+                "recall": 0.875,
+                "tp": 14
+              },
+              "offset": false,
+              "variant": "smooth5"
+            }
+          },
+          "provisional": true,
+          "source": "slowfast-full-frame"
+        },
+        "x3d": {
+          "final_repeat_recipe_frozen": false,
+          "modes": {
+            "video_only": {
+              "case": "x3d-context--smooth5--center",
+              "local_tight_ap": 0.5568447441337213,
+              "metrics": {
+                "f1": 0.6896551724137931,
+                "fn": 6,
+                "fp": 3,
+                "fp_per_match": 0.5,
+                "precision": 0.7692307692307693,
+                "recall": 0.625,
+                "tp": 10
+              },
+              "offset": false,
+              "variant": "smooth5"
+            },
+            "video_plus_audio": {
+              "case": "x3d-context--hard6s--center",
+              "local_tight_ap": 0.7153938943001443,
+              "metrics": {
+                "f1": 0.8,
+                "fn": 4,
+                "fp": 2,
+                "fp_per_match": 0.3333333333333333,
+                "precision": 0.8571428571428571,
+                "recall": 0.75,
+                "tp": 12
+              },
+              "offset": false,
+              "variant": "hard6s"
+            }
+          },
+          "provisional": true,
+          "source": "x3d-context"
+        }
+      },
+      "screening_verification": "runs/sai-goal-combinations/verification.json",
+      "screening_verification_sha256": "16ccdaeefb7d48f5d72ef90d4bcafb45fe081af57d73a5722c3ece6fe067e087",
+      "script": "scripts/run_sai_goal_repeats.py",
+      "source_seed": 42,
+      "status": "complete",
+      "step": 4,
+      "test_used": false,
+      "tests_passed": 13,
+      "title": "4 · Проверить лучшие сочетания изменений и дополнительные seed",
+      "url": "https://linear.app/saiberia/issue/SAI-39/4-proverit-luchshie-sochetaniya-izmenenij-i-dopolnitelnye-seed"
+    },
+    {
+      "A_analysis": "runs/sai-multilabel/analysis.json",
+      "A_analysis_sha256": "97424408358e2d4e07b98f375cb888e4bdcc95ac0fc43590e4ca4cdef209c72d",
+      "A_artifact_bytes_before_analysis": 13461619,
+      "A_artifact_cap_mib": 512,
+      "A_audio_only": {
+        "Corner": {
+          "local_tight_ap": 0.012599190839187792,
+          "metrics": {
+            "f1": 0.0,
+            "fn": 54,
+            "fp": 0,
+            "fp_per_match": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          }
+        },
+        "Goal": {
+          "local_tight_ap": 0.4227239562605416,
+          "metrics": {
+            "f1": 0.4827586206896552,
+            "fn": 9,
+            "fp": 6,
+            "fp_per_match": 1.0,
+            "precision": 0.5384615384615384,
+            "recall": 0.4375,
+            "tp": 7
+          }
+        },
+        "Shots on target": {
+          "local_tight_ap": 0.27364944886866394,
+          "metrics": {
+            "f1": 0.2268041237113402,
+            "fn": 68,
+            "fp": 7,
+            "fp_per_match": 1.1666666666666667,
+            "precision": 0.6111111111111112,
+            "recall": 0.13924050632911392,
+            "tp": 11
+          }
+        },
+        "Substitution": {
+          "local_tight_ap": 0.01580389974962534,
+          "metrics": {
+            "f1": 0.0,
+            "fn": 34,
+            "fp": 0,
+            "fp_per_match": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          }
+        }
+      },
+      "A_charged_seconds": 1609.594000000041,
+      "A_epochs_trained_total": 154,
+      "A_results": {
+        "resnet-pooling": {
+          "goal_regression": {
+            "joint_video_frozen_goal_audio_f1": 0.875,
+            "video_only": {
+              "binary43_44_mean_f1": 0.646780303030303,
+              "binary_selected42_f1": 0.6666666666666666,
+              "joint_f1": 0.5806451612903226
+            },
+            "video_plus_audio": {
+              "binary43_44_mean_f1": 0.8360071301247771,
+              "binary_selected42_f1": 0.9032258064516129,
+              "joint_f1": 0.8235294117647058
+            }
+          },
+          "macro_f1": {
+            "video_only": 0.33286814611454285,
+            "video_plus_audio": 0.438340554599605
+          },
+          "per_class_primary_f1": {
+            "Corner": {
+              "video_only": 0.4444444444444444,
+              "video_plus_audio": 0.43902439024390244
+            },
+            "Goal": {
+              "video_only": 0.5806451612903226,
+              "video_plus_audio": 0.8235294117647058,
+              "video_plus_frozen_goal_audio": 0.875
+            },
+            "Shots on target": {
+              "video_only": 0.10638297872340426,
+              "video_plus_audio": 0.3047619047619048
+            },
+            "Substitution": {
+              "video_only": 0.2,
+              "video_plus_audio": 0.18604651162790697
+            }
+          }
+        },
+        "resnet-transformer": {
+          "goal_regression": {
+            "joint_video_frozen_goal_audio_f1": 0.9032258064516129,
+            "video_only": {
+              "binary43_44_mean_f1": 0.32154882154882153,
+              "binary_selected42_f1": 0.32,
+              "joint_f1": 0.7272727272727273
+            },
+            "video_plus_audio": {
+              "binary43_44_mean_f1": 0.8526881720430108,
+              "binary_selected42_f1": 0.8666666666666667,
+              "joint_f1": 0.8
+            }
+          },
+          "macro_f1": {
+            "video_only": 0.31210414533318165,
+            "video_plus_audio": 0.397189797120306
+          },
+          "per_class_primary_f1": {
+            "Corner": {
+              "video_only": 0.15151515151515152,
+              "video_plus_audio": 0.2465753424657534
+            },
+            "Goal": {
+              "video_only": 0.7272727272727273,
+              "video_plus_audio": 0.8,
+              "video_plus_frozen_goal_audio": 0.9032258064516129
+            },
+            "Shots on target": {
+              "video_only": 0.2127659574468085,
+              "video_plus_audio": 0.3853211009174312
+            },
+            "Substitution": {
+              "video_only": 0.1568627450980392,
+              "video_plus_audio": 0.1568627450980392
+            }
+          }
+        },
+        "slowfast": {
+          "goal_regression": {
+            "joint_video_frozen_goal_audio_f1": 0.9032258064516129,
+            "video_only": {
+              "binary43_44_mean_f1": 0.6764705882352942,
+              "binary_selected42_f1": 0.7058823529411765,
+              "joint_f1": 0.6666666666666666
+            },
+            "video_plus_audio": {
+              "binary43_44_mean_f1": 0.7823529411764706,
+              "binary_selected42_f1": 0.8484848484848485,
+              "joint_f1": 0.8235294117647058
+            }
+          },
+          "macro_f1": {
+            "video_only": 0.37488158393330806,
+            "video_plus_audio": 0.4501131221719457
+          },
+          "per_class_primary_f1": {
+            "Corner": {
+              "video_only": 0.5517241379310345,
+              "video_plus_audio": 0.6
+            },
+            "Goal": {
+              "video_only": 0.6666666666666666,
+              "video_plus_audio": 0.8235294117647058,
+              "video_plus_frozen_goal_audio": 0.9032258064516129
+            },
+            "Shots on target": {
+              "video_only": 0.1978021978021978,
+              "video_plus_audio": 0.3269230769230769
+            },
+            "Substitution": {
+              "video_only": 0.08333333333333333,
+              "video_plus_audio": 0.05
+            }
+          }
+        },
+        "x3d": {
+          "goal_regression": {
+            "joint_video_frozen_goal_audio_f1": 0.8387096774193549,
+            "video_only": {
+              "binary43_44_mean_f1": 0.6896551724137931,
+              "binary_selected42_f1": 0.6896551724137931,
+              "joint_f1": 0.6666666666666666
+            },
+            "video_plus_audio": {
+              "binary43_44_mean_f1": 0.8,
+              "binary_selected42_f1": 0.8,
+              "joint_f1": 0.7096774193548387
+            }
+          },
+          "macro_f1": {
+            "video_only": 0.4049919484702093,
+            "video_plus_audio": 0.4726574500768049
+          },
+          "per_class_primary_f1": {
+            "Corner": {
+              "video_only": 0.5185185185185185,
+              "video_plus_audio": 0.5238095238095238
+            },
+            "Goal": {
+              "video_only": 0.6666666666666666,
+              "video_plus_audio": 0.7096774193548387,
+              "video_plus_frozen_goal_audio": 0.8387096774193549
+            },
+            "Shots on target": {
+              "video_only": 0.13043478260869565,
+              "video_plus_audio": 0.3238095238095238
+            },
+            "Substitution": {
+              "video_only": 0.30434782608695654,
+              "video_plus_audio": 0.3333333333333333
+            }
+          }
+        }
+      },
+      "A_runtime_cap_minutes": 360,
+      "A_training_complete": true,
+      "A_verification": "runs/sai-multilabel/verification.json",
+      "A_verification_sha256": "d44e662bb9947f0c4af323684c0e376e8b62bf5211c7294b778abaa391f74471",
+      "A_verifier": "scripts/verify_sai_multilabel.py",
+      "A_verifier_sha256": "fdb0fa9dc7369e917afa027c928ec6d3e56adf6b7568151cb91798f51cd5aaea",
+      "B_analysis": "runs/sai-multilabel-factorial/analysis.json",
+      "B_analysis_sha256": "2525459776d46127b78721f710942b1059763a7619ce1a0474b1d1442d70b2e5",
+      "B_artifact_cap_mib": 256,
+      "B_binary_merge_parity": {
+        "4096": {
+          "calibration_windows": 10937,
+          "max_abs_probability_difference": 3.725290298461914e-09,
+          "merged_model_state_sha256": "c4600538e5cbfefc4226bacba8a771b27785c95580a23f2b99ac210e818881fd"
+        },
+        "8192": {
+          "calibration_windows": 10937,
+          "max_abs_probability_difference": 3.637978807091713e-12,
+          "merged_model_state_sha256": "1ab24e488568518a1eb66f6ef778c2db539f12e834d8bc7ac07aa6f2f9d8667b"
+        }
+      },
+      "B_budget": "configs/multilabel-factorial-budget.json",
+      "B_budget_sha256": "9d7e17816c98763394a44d5a257202a5329aeea96820c4844551d47e58d241b8",
+      "B_charged_seconds": 2264.8910000000615,
+      "B_completion_manifest_sha_verified": true,
+      "B_epochs_trained_total": 259,
+      "B_expanded_covered_timestamps": {
+        "Corner": 609,
+        "Goal": 592,
+        "Shots on target": 1023,
+        "Substitution": 513
+      },
+      "B_expanded_positive_windows": {
+        "Corner": 686,
+        "Goal": 835,
+        "Shots on target": 1295,
+        "Substitution": 623
+      },
+      "B_expected_active_minutes": [
+        20,
+        60
+      ],
+      "B_historical_goal_control": {
+        "exact_state_equal": true,
+        "max_abs_parameter_difference": 0.0,
+        "video_and_frozen_audio_metrics_reproduced_exactly": true
+      },
+      "B_macro_f1": {
+        "binary4096": {
+          "video_only": 0.43206317256849597,
+          "video_plus_audio": 0.4700980392156863
+        },
+        "binary8192": {
+          "video_only": 0.41472384686560654,
+          "video_plus_audio": 0.4794784635849573
+        },
+        "joint4096": {
+          "video_only": 0.4049919484702093,
+          "video_plus_audio": 0.4726574500768049
+        },
+        "joint8192": {
+          "video_only": 0.4207682668208984,
+          "video_plus_audio": 0.49519159562133125
+        }
+      },
+      "B_macro_local_tight_ap": {
+        "binary4096": {
+          "video_only": 0.39284708527389434,
+          "video_plus_audio": 0.43569969598876634
+        },
+        "binary8192": {
+          "video_only": 0.3685943815517915,
+          "video_plus_audio": 0.41633102747680906
+        },
+        "joint4096": {
+          "video_only": 0.4017992566578644,
+          "video_plus_audio": 0.43249851315849874
+        },
+        "joint8192": {
+          "video_only": 0.41945718198679827,
+          "video_plus_audio": 0.42208690038695074
+        }
+      },
+      "B_new_tests_passed": 6,
+      "B_new_training_stages": [
+        {
+          "id": "joint-8192",
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "separate": false,
+          "size": 8192
+        },
+        {
+          "id": "binary-4096-goal",
+          "indices": [
+            0
+          ],
+          "separate": true,
+          "size": 4096
+        },
+        {
+          "id": "binary-4096-substitution",
+          "indices": [
+            1
+          ],
+          "separate": true,
+          "size": 4096
+        },
+        {
+          "id": "binary-4096-corner",
+          "indices": [
+            2
+          ],
+          "separate": true,
+          "size": 4096
+        },
+        {
+          "id": "binary-4096-shots-on-target",
+          "indices": [
+            3
+          ],
+          "separate": true,
+          "size": 4096
+        },
+        {
+          "id": "binary-8192-goal",
+          "indices": [
+            0
+          ],
+          "separate": true,
+          "size": 8192
+        },
+        {
+          "id": "binary-8192-substitution",
+          "indices": [
+            1
+          ],
+          "separate": true,
+          "size": 8192
+        },
+        {
+          "id": "binary-8192-corner",
+          "indices": [
+            2
+          ],
+          "separate": true,
+          "size": 8192
+        },
+        {
+          "id": "binary-8192-shots-on-target",
+          "indices": [
+            3
+          ],
+          "separate": true,
+          "size": 8192
+        }
+      ],
+      "B_preparation_verification": "runs/sai-multilabel-factorial/preparation-verification.json",
+      "B_preparation_verification_sha256": "bf7a24feabb29fae2daa76e67b1a59087094d84de2c56fffce7fe45af9f160ab",
+      "B_protocol": "runs/sai-multilabel-factorial/plan.json",
+      "B_protocol_sha256": "841de9fcfc97999352a4792a0ad41f6c458fe26040b687d09476c3de31b7fa59",
+      "B_runtime_cap_minutes": 120,
+      "B_script": "scripts/run_sai_multilabel_factorial.py",
+      "B_test_log": "runs/sai-multilabel-factorial/tests.log",
+      "B_test_log_sha256": "9d7b7d2dd3a2079599b909b09738100296c98a9f5df11d68309f113053b8adbd",
+      "B_tests_passed": 28,
+      "B_training_complete": true,
+      "B_training_started": true,
+      "B_verification": "runs/sai-multilabel-factorial/verification.json",
+      "B_verification_sha256": "5c5e81257c526c6cd28efe19b523c06174dab28b84aead1ec302c32146693eb7",
+      "B_verifier": "scripts/verify_sai_multilabel_factorial.py",
+      "B_verifier_sha256": "38a816fb6728728a0ce56e1efb528e2d692af36a3d3a25e1a247732e735b5ce3",
+      "C_analysis": "runs/sai-tdeed-multilabel/analysis.json",
+      "C_analysis_sha256": "e29679e8db5d169cc7ccb0648380d0b21dc15029be98f0ef46bfaed7b3ba4ed0",
+      "C_artifact_cap_mib": 32,
+      "C_budget": "configs/tdeed-multilabel-budget.json",
+      "C_budget_sha256": "f48de160252ed6b8c8239d55b22fab9330c762a04dcd26f378cf3f7506f4084a",
+      "C_charged_seconds": 2.1409999998286366,
+      "C_class_indices": {
+        "Corner": 14,
+        "Goal": 3,
+        "Shots on target": 6,
+        "Substitution": 4
+      },
+      "C_complete": true,
+      "C_expected_active_minutes": [
+        1,
+        3
+      ],
+      "C_gpu_used": false,
+      "C_limitations": "External football-specialized pretrained T-DEED has different architecture/data/training budget/native grid. These matches overlap author-validation checkpoint selection. Not an independent test, not an architecture-matched comparison or a replacement of four core models.",
+      "C_macro_f1": 0.7841815591815592,
+      "C_macro_local_tight_ap": 0.7419297966499627,
+      "C_new_inference": false,
+      "C_new_tests_passed": 4,
+      "C_preparation_verification": "runs/sai-tdeed-multilabel/preparation-verification.json",
+      "C_preparation_verification_sha256": "1c043f9bbc090c93f6c0ef7c2063c538cdc93520a7681612f9c4c50ba0aaea90",
+      "C_primary_metrics": {
+        "Corner": {
+          "f1": 0.9814814814814815,
+          "fn": 1,
+          "fp": 1,
+          "precision": 0.9814814814814815,
+          "recall": 0.9814814814814815,
+          "tp": 53
+        },
+        "Goal": {
+          "f1": 0.9090909090909091,
+          "fn": 1,
+          "fp": 2,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "tp": 15
+        },
+        "Shots on target": {
+          "f1": 0.38461538461538464,
+          "fn": 59,
+          "fp": 5,
+          "precision": 0.8,
+          "recall": 0.25316455696202533,
+          "tp": 20
+        },
+        "Substitution": {
+          "f1": 0.8615384615384616,
+          "fn": 6,
+          "fp": 3,
+          "precision": 0.9032258064516129,
+          "recall": 0.8235294117647058,
+          "tp": 28
+        }
+      },
+      "C_protocol": "runs/sai-tdeed-multilabel/plan.json",
+      "C_protocol_sha256": "aea389560ca54e2751a333cc2f2fc6937ee3b5f3f5af4c76d50d548a758ea0e4",
+      "C_runtime_cap_minutes": 10,
+      "C_script": "scripts/run_sai_tdeed_multilabel.py",
+      "C_started": true,
+      "C_test_log": "runs/sai-tdeed-multilabel/tests.log",
+      "C_test_log_sha256": "914685800f07b314ad365a3a3fa2167ed658688bfab983eba7028798ab068729",
+      "C_tests_passed": 32,
+      "C_verification": "runs/sai-tdeed-multilabel/verification.json",
+      "C_verification_sha256": "b6dabdf5918607ebdfdcec57c3eb82e112059aacf34e9372b8b12a63aa42879d",
+      "C_verifier": "scripts/verify_sai_tdeed_multilabel.py",
+      "C_verifier_sha256": "7beea6bd4e2523fb2081127e39523542be2e82dde100405c04690a7aac2ce932",
+      "D_analysis": "runs/sai-x3d-adaptation-probe/analysis.json",
+      "D_analysis_sha256": "54ff86ef4d6c060d0f5c1222d9c2447895da838eb75d430ba5d3965ec0c82650",
+      "D_budget": "configs/x3d-adaptation-probe-budget.json",
+      "D_budget_sha256": "e47b326b4bdfd31ff90abd4c1309b64654bc58be4022a9c35271b484503d7a40",
+      "D_new_tests_passed": 4,
+      "D_preparation_verification": "runs/sai-x3d-adaptation-probe/preparation-verification.json",
+      "D_preparation_verification_sha256": "c547f9ca7e51bea0b6286f1f3c7315cd4088b25c7efb928058164825f3734961",
+      "D_protocol": "runs/sai-x3d-adaptation-probe/plan.json",
+      "D_protocol_sha256": "baae27a60165393ef6a235bae95180a3da05f2a156d1f860f52509ae51c9719f",
+      "D_quality_measured": false,
+      "D_resource_gate_passed": true,
+      "D_resource_only": true,
+      "D_runtime_cap_minutes": 5,
+      "D_scope": "One full32s contextual window: six native13-frame182crop clips, sequential native forwards, one four-output head, effective window batch1, FP32. Not batch16 or a quality experiment.",
+      "D_script": "scripts/run_sai_x3d_adaptation_probe.py",
+      "D_started": true,
+      "D_suffix_parameters": 1347440,
+      "D_test_log": "runs/sai-x3d-adaptation-probe/tests.log",
+      "D_test_log_sha256": "4cae7f4b74b58dfc66876395643f29336d83cb91590ae4620bdab98f5e626949",
+      "D_tests_passed": 36,
+      "D_verification": "runs/sai-x3d-adaptation-probe/verification.json",
+      "D_verification_sha256": "0350b65cd72b3223ca6559ba5cfbb824e042d23fdad02d35b3d5f56ebcb8daf9",
+      "D_verifier": "scripts/verify_sai_x3d_adaptation_probe.py",
+      "D_verifier_sha256": "078677deb8f1ef29e5acc2409168271a97556a947c9298bda6c6618d1e4985a3",
+      "E_active_seconds": 1100.6090000001714,
+      "E_analysis": "runs/sai-x3d-adaptation-pilot/analysis.json",
+      "E_analysis_sha256": "41e432be6bc67ee3fa578f97b1966bf4fd8355ed8f8d7f9c381671a6ef495635",
+      "E_artifact_cap_bytes": 4294967296,
+      "E_best_epoch_each": 0,
+      "E_budget": "configs/x3d-adaptation-pilot-budget.json",
+      "E_budget_sha256": "517328cbb13af4658833ff962788cb0c2c05e98b856fb6cb19252b6b95c3464d",
+      "E_calibration_windows": 128,
+      "E_epochs_each": 3,
+      "E_full_event_run_authorized_by_gate": false,
+      "E_gate": {
+        "full_event_quality_measured": false,
+        "goal_window_AP_drop_maximum": 0.03,
+        "mean_sub_corner_window_AP_gain_minimum": 0.05
+      },
+      "E_head_warmstart_B_verified": true,
+      "E_new_tests_passed": 8,
+      "E_nominal_prefix_cache_bytes": 2760376320,
+      "E_preparation_log": "runs/sai-x3d-adaptation-pilot/preparation.log",
+      "E_preparation_log_sha256": "36688a90f198ecf5dbce2851a903033a1579cb8acac5bc8858f41a38be435ae7",
+      "E_preparation_verification": "runs/sai-x3d-adaptation-pilot/preparation-verification.json",
+      "E_preparation_verification_sha256": "143748bd61937728aac121d5c4beed665a11284a0774640d2ac578e4471db1ad",
+      "E_protocol": "runs/sai-x3d-adaptation-pilot/plan.json",
+      "E_protocol_sha256": "ec058f3f23977dacb9b14afb808bb754e65b63e48d3ed70c943a96772f65831f",
+      "E_runtime_cap_minutes": 120,
+      "E_screen_passed": false,
+      "E_script": "scripts/run_sai_x3d_adaptation_pilot.py",
+      "E_script_sha256": "271856210690a574e421c328d83cf302a665b2e1a7efcb972fceb4b189447287",
+      "E_started": true,
+      "E_summary": "runs/sai-x3d-adaptation-pilot/summary.json",
+      "E_summary_sha256": "2347afb8076e2e6f75c6e42990eb4b6a17eb8d2578a0bd315070ef0d51c4be31",
+      "E_test_log": "runs/sai-x3d-adaptation-pilot/tests.log",
+      "E_test_log_sha256": "aef9fe79285759481923e1731a10ee1a5db5ef817f917d0e00cb2449e95cf921",
+      "E_tests_passed": 44,
+      "E_train_windows": 512,
+      "E_verification": "runs/sai-x3d-adaptation-pilot/verification.json",
+      "E_verification_sha256": "482d1691428cdaab7311251a66c1daa53717446ebe2b63011dd84f32b08e9f01",
+      "E_verifier": "scripts/verify_sai_x3d_adaptation_pilot.py",
+      "E_verifier_sha256": "0cd03adadffc098da1c265275434855c435aab7c84e05419025b95403380f9a2",
+      "adaptation_cycle": {
+        "direction": "Improve our core multi-event models toward external T-DEED;fall back to Goal only without useful near-term progress. T-DEED deployment not selected.",
+        "engineering_working_caps_minutes": {
+          "event_check_only_if_signal": 120,
+          "quality_pilot": 120,
+          "resource": 5
+        },
+        "fallback_activated": true,
+        "fallback_reason": "E completed and verified. Selected epochs0, paired AP gain0, predeclared gate failed. Bounded user-directed cycle ends; focus main product on Goal. No claim broader fine-tuning cannot work.",
+        "first_hypothesis": "Football-domain backbone adaptation;current SAI40 X3D backbone is frozen Kinetics.",
+        "limitations": "Engineering caps/gates;not a guarantee of T-DEED quality or a statement of user-specified exact hours. Spatial full-frame control must be explicit and separately paired.",
+        "quality_pilot": "E complete/verified;3epochs each/96Adamsteps, active1100.609s; last suffix updated but selected original epoch0; no accepted adaptation.",
+        "resource_probe": "Completed/verified. Prefix/BN fixed, trainable suffix updated. No quality measured.",
+        "user_selected_on": "2026-11-19"
+      },
+      "boundary_caveat": "Three Substitution references at half timestamp0 are 4s from first center, outside +/-2.5s. Keep them in primary metrics. Collapse only exact same-video/class/timestamp duplicate rows (35 raw,34 unique Substitution).",
+      "budget": "configs/multilabel-budget.json",
+      "budget_sha256": "c51300854d13cbfa5d748a7f0e00b444930b173e9cf3387c84fc07c901a1002d",
+      "classes": [
+        "Goal",
+        "Substitution",
+        "Corner",
+        "Shots on target"
+      ],
+      "completed_on": "2026-11-19",
+      "confirmation_panel_used": false,
+      "data_audit": "runs/sai-multilabel/data-audit.json",
+      "data_audit_sha256": "352d38108f0877be3632c06f1dfe8eb03702c011d1b266a32ce90307bac4b270",
+      "data_auditor": "scripts/audit_sai_multilabel.py",
+      "data_auditor_sha256": "2295bf0db3977ff0cd4e118575513d68f38e779d126466d7d74b4d93b1c95165",
+      "development_unique_event_support": {
+        "Corner": 54,
+        "Goal": 16,
+        "Shots on target": 79,
+        "Substitution": 34
+      },
+      "document": "docs/SAI40_Чотири_класи.md",
+      "expected_A_active_minutes": [
+        60,
+        180
+      ],
+      "final_goal_candidate_freeze": "complete_verified",
+      "goal_candidate_count": 8,
+      "goal_control": "Preserve initial Goal/shared state; compare joint video with fresh four-output audio AND old frozen Goal audio; retain selected42 and43/44 binary references separately.",
+      "goal_primary_lane": "four_binary_seed42",
+      "goal_secondary_lane": "four_A4096_joint_Goal_seed42",
+      "linear_issue": "SAI-40",
+      "models": [
+        "resnet-pooling",
+        "resnet-transformer",
+        "x3d",
+        "slowfast"
+      ],
+      "new_feature_extraction": false,
+      "new_tests_passed": 9,
+      "next_experiment": {
+        "existing_control": "runs/sai-multilabel/x3d",
+        "factors": {
+          "head_training": [
+            "joint4",
+            "separate_binary_per_class_calibration_selection"
+          ],
+          "train_windows": [
+            4096,
+            8192
+          ]
+        },
+        "feature_policy": "Existing H06 crop32s base/extra feature caches only. Freeze init/support/selection and budget before manual GPU.",
+        "interpretation": "Factors are data volume and head-training/selection scheme. X3D output rows have no shared learned temporal layers. Binary class-wise loss normalization and checkpoint selection differ from joint; this is not isolation of competition between classes. Equal epoch cap gives8192 more updates, not compute-matched training.",
+        "model": "x3d",
+        "protocol": "runs/sai-multilabel-factorial/plan.json",
+        "reason": "Best initial four-class macro F1, fast head, extra features already cached; distinguish data volume from shared training/selection.",
+        "status": "complete_verified"
+      },
+      "next_reference": {
+        "author_validation_overlap": true,
+        "classes": [
+          "Goal",
+          "Substitution",
+          "Corner",
+          "Shots on target"
+        ],
+        "model": "T-DEED_SN-AS_big",
+        "role": "Separate external specialist reference;not a replacement of four core models",
+        "source": "Existing verified H10 final18-output score matrices only",
+        "status": "complete_verified"
+      },
+      "phase": "A_B_C_D_E_verified_Goal_candidate_lanes_and_output_frozen",
+      "phases": {
+        "A": "complete_verified",
+        "B": "complete_verified",
+        "C": "complete_verified",
+        "D": "complete_verified",
+        "E": "complete_verified_no_adaptation_gain",
+        "final_recipe_selection": "complete_two_separate_lanes_frozen_before_confirmation"
+      },
+      "preparation_verification": "runs/sai-multilabel/preparation-verification.json",
+      "preparation_verification_sha256": "2c92879e6518c4fb4bbc5bea52a6d31189a4a8fe65b2273842c21a159dfde1a2",
+      "product_focus": "Goal_only",
+      "protocol": "runs/sai-multilabel/plan.json",
+      "protocol_sha256": "5765e4feeafbaa81f6c6a065154c438141e1a082738a0e43d1b188268af22060",
+      "script": "scripts/run_sai_multilabel.py",
+      "seed": 42,
+      "status": "complete",
+      "step": 5,
+      "test_log": "runs/sai-multilabel/tests.log",
+      "test_log_sha256": "3ca2c7daa225cec066fe1e466f5f9337adb1c017db135959302c16fcd873a0ca",
+      "test_used": false,
+      "tests_passed": 22,
+      "title": "5 · Довести четыре класса и повторно проверить Goal",
+      "train_positive_windows": {
+        "resnet-pooling": {
+          "Corner": 351,
+          "Goal": 411,
+          "Shots on target": 650,
+          "Substitution": 315
+        },
+        "resnet-transformer": {
+          "Corner": 381,
+          "Goal": 411,
+          "Shots on target": 698,
+          "Substitution": 321
+        },
+        "slowfast": {
+          "Corner": 351,
+          "Goal": 411,
+          "Shots on target": 650,
+          "Substitution": 315
+        },
+        "x3d": {
+          "Corner": 351,
+          "Goal": 411,
+          "Shots on target": 650,
+          "Substitution": 315
+        }
+      },
+      "training_started": true,
+      "url": "https://linear.app/saiberia/issue/SAI-40/5-dovesti-chetyre-klassa-i-povtorno-proverit-goal"
+    },
+    {
+      "A_active_seconds": 52.59400000004098,
+      "A_bank_projected_seconds": 23981.354063550327,
+      "A_budget": "configs/goal-confirmation-probe-budget.json",
+      "A_budget_sha256": "2f8b957a505469d38cea837ca6605db34b8ade7ee3330520840d9720f4d61093",
+      "A_cache_cap_bytes": 67108864,
+      "A_preparation_verification": "runs/sai-goal-confirmation-probe/preparation-verification.json",
+      "A_preparation_verification_sha256": "8732f940d61199338461ad1425eef9fe4189437d06826d6584f0d9768ad69fea",
+      "A_protocol": "runs/sai-goal-confirmation-probe/plan.json",
+      "A_protocol_sha256": "4e3b12051bc7ae011703ed05b5c757ea4b88f975d935d718733cd2fbfcec6fe2",
+      "A_runtime_cap_seconds": 300,
+      "A_script": "scripts/run_sai_goal_confirmation_probe.py",
+      "A_script_sha256": "cdfb0ae608fb3bc3953fb7973c08a408543031b403434537dea6ad49413c6c06",
+      "A_started": true,
+      "A_status": "complete_verified",
+      "A_verification": "runs/sai-goal-confirmation-probe/verification.json",
+      "A_verification_sha256": "d8424e48235855f2f461ac64a52b52c5fd1b23a731919607040dfbdd7ad8d8fa",
+      "A_verifier": "scripts/verify_sai_goal_confirmation_probe.py",
+      "A_verifier_sha256": "ed42b7a8814dbfde38b153d9a7058fadad52a3033617ec27273d9dd46b3662b9",
+      "B_artifact_cap_bytes": 4294967296,
+      "B_audio_chunk_windows": 128,
+      "B_bank_chunk_size": 64,
+      "B_budget": "configs/goal-confirmation-budget.json",
+      "B_budget_sha256": "c2b97c0437145b526ce2d3e388e9d1c587f203ce99045ad8cc6cb68bae6943c6",
+      "B_charged_seconds_at_io_failure": 3758.0469999997877,
+      "B_completed_audio": true,
+      "B_completed_resnet_halves": 12,
+      "B_completed_x3d_score_halves": 4,
+      "B_expected_active_hours": [
+        7,
+        10
+      ],
+      "B_head_batch_size": 32,
+      "B_io_repair": "runs/sai-goal-confirmation/io-repair.json",
+      "B_io_repair_protocol_unchanged": true,
+      "B_io_repair_sha256": "389998330217eab562cb6e03ed05b306fd9ac17faa7af2736ef7a258733a3446",
+      "B_io_repair_verification": "runs/sai-goal-confirmation/io-repair-verification.json",
+      "B_io_repair_verification_sha256": "25d7e21b48d73fb60eeff3df4882330efd6b8c769a461a09017c6d448dbc5246",
+      "B_io_test_log": "runs/sai-goal-confirmation/io-repair-tests.log",
+      "B_io_test_log_sha256": "8ed697528a6255e792a2cf7a2b1c32f20f458759dec5b3e10cea923a7b218e70",
+      "B_new_training": false,
+      "B_orphan_recovery": "runs/sai-goal-confirmation/io-orphan-recovery.json",
+      "B_orphan_recovery_sha256": "8849eacf4e6547e77dce0e5afead98bba77da07457ca6a500feda5482bbb8e61",
+      "B_partial_x3d_half_index": 4,
+      "B_preparation_verification": "runs/sai-goal-confirmation/preparation-verification.json",
+      "B_preparation_verification_sha256": "5eebc87038a63212f9c8d01c63d1c08ab977e209792e1bacbf2b8803308dbaf3",
+      "B_protocol": "runs/sai-goal-confirmation/plan.json",
+      "B_protocol_sha256": "54bb8e702d1deda3273ae12f9b74e9bfca96c7cf7d9171b5e395595fd1794ea6",
+      "B_resume_wrapper": "scripts/resume_sai_goal_confirmation.py",
+      "B_resume_wrapper_sha256": "ca34e37ea5d1828dcf74b83dab01673e1d00bb03227b82de219f4c65fe17afea",
+      "B_runtime_cap_seconds": 43200,
+      "B_script": "scripts/run_sai_goal_confirmation.py",
+      "B_script_sha256": "5eb0d595b57493eb068ad707d18dda12d47cfe5f2d99f0b0706e5ebc258794c6",
+      "B_slowfast_started": false,
+      "B_started": true,
+      "B_test_log": "runs/sai-goal-confirmation/tests.log",
+      "B_test_log_sha256": "8cc70448311911cb168d9ecbf800bc25e72c54c14e507e76b0cd82e057caee2d",
+      "B_windows": 32763,
+      "CPU_io_tests_passed": 63,
+      "CPU_new_B_tests_passed": 9,
+      "CPU_new_io_tests_passed": 5,
+      "CPU_new_tests_passed": 5,
+      "CPU_tests_passed": 58,
+      "candidate_freeze": "runs/sai-goal-confirmation-freeze/plan.json",
+      "candidate_freeze_sha256": "dc02d4eda708937c77b53e59a8d88ff481989631cbc853cdda3c7adb75e1d495",
+      "candidate_freeze_verification": "runs/sai-goal-confirmation-freeze/verification.json",
+      "candidate_freeze_verification_sha256": "77f1362e4adaa0630f0726cd71ab6192c4b5a829df7d51bff4b829e73bc66c7e",
+      "candidate_lanes": [
+        "binary",
+        "joint_goal"
+      ],
+      "candidate_preparer": "scripts/prepare_sai_goal_confirmation.py",
+      "candidate_preparer_sha256": "a164f74e3e3dee20e6eb482eafb44785cf06592150935fa6880bbb1baafa1d67",
+      "candidates_per_lane": 4,
+      "class_scope": [
+        "Goal"
+      ],
+      "confirmation_labels_used_for_fitting": false,
+      "confirmation_predictions_created": true,
+      "document": "docs/SAI41_Підтвердження_Goal.md",
+      "full_run_budget_status": "prepared_after_measured_A;7to10h_expected_12h_hard_4GiB;manual_user_launch_pending",
+      "linear_issue": "SAI-41",
+      "new_training": false,
+      "nominal_full_embedding_bank_bytes": 2416752640,
+      "phase": "B_partial_user_run_io_repaired_pending_manual_resume",
+      "seed": 42,
+      "status": "in_progress",
+      "step": 6,
+      "test_log": "runs/sai-goal-confirmation-freeze/tests.log",
+      "test_log_sha256": "2163770855962f478cebe53242f055244f675616bc5c32011434193bc276aeff",
+      "test_used": false,
+      "title": "6 · Подтвердить кандидатов на шести дополнительных validation-матчах",
+      "url": "https://linear.app/saiberia/issue/SAI-41/6-podtverdit-kandidatov-na-shesti-dopolnitelnyh-validation-matchah"
+    },
+    {
+      "linear_issue": "SAI-22",
+      "status": "planned",
+      "step": 7,
+      "title": "7 · Проверить скорость кандидатов и зафиксировать финальные конфигурации",
+      "url": "https://linear.app/saiberia/issue/SAI-22/7-proverit-skorost-kandidatov-i-zafiksirovat-finalnye-konfiguracii"
+    },
+    {
+      "linear_issue": "SAI-23",
+      "status": "planned",
+      "step": 8,
+      "title": "8 · Провести общее финальное test-сравнение четырёх конфигураций",
+      "url": "https://linear.app/saiberia/issue/SAI-23/8-provesti-obshee-finalnoe-test-sravnenie-chetyryoh-konfiguracij"
+    },
+    {
+      "linear_issue": "SAI-27",
+      "status": "planned",
+      "step": 9,
+      "title": "9 · Подготовить диплом, статью и материалы демонстрации",
+      "url": "https://linear.app/saiberia/issue/SAI-27/9-podgotovit-diplom-statyu-i-materialy-demonstracii"
+    }
+  ],
+  "user_scope_update_2026_11_18": {
+    "request": "Try shared four-event mode and justified improvements; may retain only Goal if remaining classes stay weak after experiments. No immediate removal of classes based on a first transfer run.",
+    "status": "conditional_fallback_activated_2026_11_19"
+  },
+  "user_scope_update_2026_11_19": {
+    "request": "Try to reach T-DEED level for several events with our models; if not achievable in near term, keep only Goal. Investigate differences and adjust.",
+    "selected_direction": "Goal_only_focus_after_bounded_multievent_cycle",
+    "status": "conditional_fallback_activated_after_verified_E"
+  },
+  "verification": {
+    "date": "2026-11-13",
+    "gpu_jobs_started": false,
+    "historical_sai19_artifacts": true,
+    "matched_protocol_hashes": true,
+    "paused_test_provenance": true,
+    "split_disjointness": true
+  }
+}

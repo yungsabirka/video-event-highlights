@@ -1,0 +1,16 @@
+{
+  "runtime_cap_seconds": 10800,
+  "cache_cap_bytes": 536870912,
+  "head_batch_size": 16,
+  "max_epochs": 100,
+  "patience": 15,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "selection_seed": 47,
+  "negative_goal_exclusion_ms": 20000,
+  "strata": {
+    "train": [128, 128, 128],
+    "calibration": [20, 32, 32],
+    "assessment": [16, 64, 64]
+  }
+}

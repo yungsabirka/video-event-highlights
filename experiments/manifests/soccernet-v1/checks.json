@@ -1,0 +1,213 @@
+{
+  "classes": [
+    "Goal",
+    "Substitution",
+    "Corner",
+    "Shots on target"
+  ],
+  "duration_source": "cached_SAI7_ffprobe_headers_not_fresh_media_integrity_check",
+  "endpoint_changes_train_valid": [
+    {
+      "label": "Direct free-kick",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "england_epl/2015-2016/2016-01-03 - 16-30 Crystal Palace 0 - 3 Chelsea/1_224p.mkv"
+    },
+    {
+      "label": "Direct free-kick",
+      "normalised_ms": 2869002,
+      "source_ms": 2869003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-08-20 - 19-30 Leicester 0 - 0 Arsenal/2_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2874002,
+      "source_ms": 2874003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United/2_224p.mkv"
+    },
+    {
+      "label": "Indirect free-kick",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-10-22 - 19-30 Liverpool 2 - 1 West Brom/1_224p.mkv"
+    },
+    {
+      "label": "Corner",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal/2_224p.mkv"
+    },
+    {
+      "label": "Clearance",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester/1_224p.mkv"
+    },
+    {
+      "label": "Clearance",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester/2_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "england_epl/2016-2017/2016-12-10 - 20-30 Leicester 4 - 2 Manchester City/1_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli/2_224p.mkv"
+    },
+    {
+      "label": "Foul",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich/2_224p.mkv"
+    },
+    {
+      "label": "Corner",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "france_ligue-1/2015-2016/2015-11-07 - 19-00 Paris SG 5 - 0 Toulouse/1_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "train",
+      "video_path": "spain_laliga/2016-2017/2017-03-18 - 18-15 Ath Bilbao 1 - 2 Real Madrid/1_224p.mkv"
+    },
+    {
+      "label": "Corner",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool/1_224p.mkv"
+    },
+    {
+      "label": "Kick-off",
+      "normalised_ms": 2886002,
+      "source_ms": 2886003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-02 - 18-30 Burnley 0 - 1 Arsenal/2_224p.mkv"
+    },
+    {
+      "label": "Clearance",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough/1_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool/1_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2855002,
+      "source_ms": 2855003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool/2_224p.mkv"
+    },
+    {
+      "label": "Corner",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-12-04 - 16-30 Bournemouth 4 - 3 Liverpool/1_224p.mkv"
+    },
+    {
+      "label": "Kick-off",
+      "normalised_ms": 2919002,
+      "source_ms": 2919003,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-12-04 - 16-30 Bournemouth 4 - 3 Liverpool/2_224p.mkv"
+    },
+    {
+      "label": "Throw-in",
+      "normalised_ms": 2700002,
+      "source_ms": 2700003,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica/2_224p.mkv"
+    }
+  ],
+  "endpoint_policy": "exact_duration_to_duration_minus_1ms",
+  "generator_sha256": "839ec6e4d7ffbe11e595e1ea867340c419a038ad0dab539ad1a96cd771fce876",
+  "input_sha256": {
+    ".cache/dataset-audit/reference/SoccerNetGamesTest.json": "b881a3cc0b1732a86e4d5623e133cdffe931ca5cee70ec2795bc22dd4b15bff6",
+    ".cache/dataset-audit/reference/SoccerNetGamesTrain.json": "24d540d04ef4242f9e625205069cb215b224317f1ce90191512e1294524db9ca",
+    ".cache/dataset-audit/reference/SoccerNetGamesValid.json": "da32eff81408b78ec5a37f498bb8309ece33c16a983d5ca8948cfcd091a78a4d",
+    ".cache/dataset-audit/reference/provenance.json": "746471c1838d826cf992b2fc4038f70b08a6cae9e403acf0b5204e4112d4f89b",
+    ".cache/dataset-audit/soccer_headers.json": "264922d27a8cc07c60ae22f0432667166a329652c27a8394fbc877b7fa81b394",
+    "SoccerNet/videos-224p/test.json": "069854d5fff8e60a499cc0f1ab1ff782a0ee0483ae689174212026458e60daa2",
+    "SoccerNet/videos-224p/train.json": "ad45a774307533db76b63b518bba40f252447db196a0835f95b3b1113f031a34",
+    "SoccerNet/videos-224p/valid.json": "ae77f9599b01318821b10f6047b293bf18b846016835d22a88da2beee90b0360",
+    "configs/protocol.toml": "de4f6f3de3f8c4e27687196cfb69780e8cdb2cd8ce859e1e5ecddc88e7f50e42",
+    "configs/task.toml": "22bc20b42a40f6dfc2ab6df391914a360f70e78d24d43204500ffeb3ed846435",
+    "docs/checks/dataset-audit.windows.json": "652d531f43050c8d50bb9179665b9c0f32c842a9b2b70762f6af651198537b8a"
+  },
+  "output_sha256": {
+    "pilot.train.json": "6570a100116596f94662d91d6c6ce76bc4b5f4f758ad782b05920b9d8f2714bd",
+    "pilot.valid.json": "05fe9a201452407652d2b7a23003850cd91f340b0502c0f6bbc8a91cea726feb",
+    "videos.json": "60e644c3a0cd7df7a9acf35362eed7e4fd9a9dc3faa826f4930f2dbfce8b156a"
+  },
+  "pilot": {
+    "train": {
+      "background": 32,
+      "class_counts": {
+        "Corner": 10,
+        "Goal": 11,
+        "Shots on target": 17,
+        "Substitution": 8
+      },
+      "matches": 58,
+      "windows": 64
+    },
+    "valid": {
+      "background": 16,
+      "class_counts": {
+        "Corner": 4,
+        "Goal": 4,
+        "Shots on target": 7,
+        "Substitution": 4
+      },
+      "matches": 26,
+      "windows": 32
+    }
+  },
+  "python_version": "3.12.10",
+  "schema_version": 1,
+  "seed": 42,
+  "splits": {
+    "test": {
+      "matches": 100,
+      "videos": 200
+    },
+    "train": {
+      "matches": 300,
+      "videos": 600
+    },
+    "valid": {
+      "matches": 100,
+      "videos": 200
+    }
+  },
+  "status": "metadata_checks_passed_not_training"
+}

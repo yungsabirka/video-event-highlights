@@ -1,0 +1,153 @@
+{
+  "annotation_row_counts": {
+    "Corner": 49,
+    "Goal": 26,
+    "Shots on target": 68,
+    "Substitution": 35
+  },
+  "excluded_matches": [
+    "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+    "england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough",
+    "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Juventus 1 - 0 Manchester City",
+    "france_ligue-1/2016-2017/2016-08-21 - 21-45 Paris SG 3 - 0 Metz",
+    "germany_bundesliga/2015-2016/2015-09-20 - 18-30 Dortmund 3 - 0 Bayer Leverkusen",
+    "italy_serie-a/2016-2017/2017-03-12 - 22-45 Palermo 0 - 3 AS Roma",
+    "spain_laliga/2014-2015/2015-04-11 - 21-00 Sevilla 2 - 2 Barcelona",
+    "spain_laliga/2015-2016/2015-09-26 - 17-00 Barcelona 2 - 1 Las Palmas"
+  ],
+  "frozen_on": "2026-11-13",
+  "inference_complete": false,
+  "matches": [
+    "england_epl/2015-2016/2016-01-23 - 20-30 West Ham 2 - 2 Manchester City",
+    "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica",
+    "france_ligue-1/2016-2017/2016-09-09 - 21-45 Paris SG 1 - 1 St Etienne",
+    "germany_bundesliga/2014-2015/2015-04-25 - 19-30 Bayern Munich 1 - 0 Hertha Berlin",
+    "italy_serie-a/2016-2017/2016-12-12 - 23-00 AS Roma 1 - 0 AC Milan",
+    "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano"
+  ],
+  "schema_version": 1,
+  "seed": 42,
+  "selection": "One match per league, minimum SHA-256 of JSON [quality-confirmation, 42, match_id]; exclude all 8 previously used calibration/development matches. Predictions and annotations do not select matches.",
+  "source_seconds": 32837.03,
+  "source_sha256": {
+    "SoccerNet/videos-224p/valid.json": "ae77f9599b01318821b10f6047b293bf18b846016835d22a88da2beee90b0360",
+    "experiments/manifests/soccernet-v1/videos.json": "60e644c3a0cd7df7a9acf35362eed7e4fd9a9dc3faa826f4930f2dbfce8b156a"
+  },
+  "split": "valid",
+  "unique_normalised_event_counts": {
+    "Corner": 49,
+    "Goal": 26,
+    "Shots on target": 68,
+    "Substitution": 35
+  },
+  "videos": [
+    {
+      "bytes": 235668309,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "england_epl/2015-2016/2016-01-23 - 20-30 West Ham 2 - 2 Manchester City",
+      "source_mtime_ns": 1793470980244660900,
+      "split": "valid",
+      "video_path": "england_epl/2015-2016/2016-01-23 - 20-30 West Ham 2 - 2 Manchester City/1_224p.mkv"
+    },
+    {
+      "bytes": 258989977,
+      "duration_ms": 2943003,
+      "half": 2,
+      "match_id": "england_epl/2015-2016/2016-01-23 - 20-30 West Ham 2 - 2 Manchester City",
+      "source_mtime_ns": 1793470993895101300,
+      "split": "valid",
+      "video_path": "england_epl/2015-2016/2016-01-23 - 20-30 West Ham 2 - 2 Manchester City/2_224p.mkv"
+    },
+    {
+      "bytes": 152400124,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica",
+      "source_mtime_ns": 1793472284882067900,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica/1_224p.mkv"
+    },
+    {
+      "bytes": 154945442,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica",
+      "source_mtime_ns": 1793472220998419900,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica/2_224p.mkv"
+    },
+    {
+      "bytes": 140695535,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "france_ligue-1/2016-2017/2016-09-09 - 21-45 Paris SG 1 - 1 St Etienne",
+      "source_mtime_ns": 1793472449831247800,
+      "split": "valid",
+      "video_path": "france_ligue-1/2016-2017/2016-09-09 - 21-45 Paris SG 1 - 1 St Etienne/1_224p.mkv"
+    },
+    {
+      "bytes": 149997275,
+      "duration_ms": 2878003,
+      "half": 2,
+      "match_id": "france_ligue-1/2016-2017/2016-09-09 - 21-45 Paris SG 1 - 1 St Etienne",
+      "source_mtime_ns": 1793472448988294000,
+      "split": "valid",
+      "video_path": "france_ligue-1/2016-2017/2016-09-09 - 21-45 Paris SG 1 - 1 St Etienne/2_224p.mkv"
+    },
+    {
+      "bytes": 224708256,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "germany_bundesliga/2014-2015/2015-04-25 - 19-30 Bayern Munich 1 - 0 Hertha Berlin",
+      "source_mtime_ns": 1793472714925405000,
+      "split": "valid",
+      "video_path": "germany_bundesliga/2014-2015/2015-04-25 - 19-30 Bayern Munich 1 - 0 Hertha Berlin/1_224p.mkv"
+    },
+    {
+      "bytes": 203387004,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "germany_bundesliga/2014-2015/2015-04-25 - 19-30 Bayern Munich 1 - 0 Hertha Berlin",
+      "source_mtime_ns": 1793472703327148700,
+      "split": "valid",
+      "video_path": "germany_bundesliga/2014-2015/2015-04-25 - 19-30 Bayern Munich 1 - 0 Hertha Berlin/2_224p.mkv"
+    },
+    {
+      "bytes": 162282710,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "italy_serie-a/2016-2017/2016-12-12 - 23-00 AS Roma 1 - 0 AC Milan",
+      "source_mtime_ns": 1793473024497277400,
+      "split": "valid",
+      "video_path": "italy_serie-a/2016-2017/2016-12-12 - 23-00 AS Roma 1 - 0 AC Milan/1_224p.mkv"
+    },
+    {
+      "bytes": 163234613,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "italy_serie-a/2016-2017/2016-12-12 - 23-00 AS Roma 1 - 0 AC Milan",
+      "source_mtime_ns": 1793473028520846400,
+      "split": "valid",
+      "video_path": "italy_serie-a/2016-2017/2016-12-12 - 23-00 AS Roma 1 - 0 AC Milan/2_224p.mkv"
+    },
+    {
+      "bytes": 189757721,
+      "duration_ms": 2700000,
+      "half": 1,
+      "match_id": "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano",
+      "source_mtime_ns": 1793473212192161300,
+      "split": "valid",
+      "video_path": "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano/1_224p.mkv"
+    },
+    {
+      "bytes": 179792842,
+      "duration_ms": 2716000,
+      "half": 2,
+      "match_id": "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano",
+      "source_mtime_ns": 1793473211408433800,
+      "split": "valid",
+      "video_path": "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano/2_224p.mkv"
+    }
+  ]
+}

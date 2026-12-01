@@ -1,0 +1,132 @@
+{
+  "config": {
+    "artifact_limit_bytes": 268435456,
+    "batch_size": 1,
+    "cpu_threads": 2,
+    "decoder_threads": 1,
+    "device_results_by_family": {
+      "slowfast_r50": true,
+      "x3d_s": false
+    },
+    "duration_seconds": 180,
+    "embedding_atol": 1e-06,
+    "embedding_rtol": 1e-05,
+    "experiment_id": "sai35-fp32-180s-v1",
+    "factor": "accepted_profile",
+    "families": [
+      "x3d_s",
+      "slowfast_r50"
+    ],
+    "hypothesis": "combined accepted FP32 profile versus sequential pre-O01 reference",
+    "label_prefix": "sai35",
+    "maximum_cuda_allocation_bytes": 4294967296,
+    "maximum_first_scores_extra_seconds": 0.1,
+    "maximum_first_scores_ratio": 1.2,
+    "minimum_faster_pairs": 1,
+    "minimum_median_speedup": 1.05,
+    "native_batch_by_family": {
+      "slowfast_r50": 1,
+      "x3d_s": 2
+    },
+    "orders": [
+      [
+        "baseline",
+        "candidate"
+      ]
+    ],
+    "precision": "float32",
+    "quality_gate": "FP32 numerical and diagnostic output parity",
+    "repeats": 1,
+    "report_name": "sai35-fp32.windows.json",
+    "schema_version": 1,
+    "score_atol": 1e-05,
+    "seed": 42,
+    "start_seconds": 2308.631,
+    "transfer_block_size": 32,
+    "wall_limit_seconds": 540
+  },
+  "decisions": {
+    "slowfast_r50": {
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 144.61701330001233,
+      "baseline_seconds": [
+        144.61701330001233
+      ],
+      "candidate_median_seconds": 78.02363730000798,
+      "candidate_seconds": [
+        78.02363730000798
+      ],
+      "faster_pairs": 1,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 4.256053699995391,
+        "candidate": 2.89960369997425
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speed_passed": true,
+      "speedup": 1.8535025833767116
+    },
+    "x3d_s": {
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 56.19784090004396,
+      "baseline_seconds": [
+        56.19784090004396
+      ],
+      "candidate_median_seconds": 29.149923000019044,
+      "candidate_seconds": [
+        29.149923000019044
+      ],
+      "faster_pairs": 1,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 1.621303399966564,
+        "candidate": 1.1125315999961458
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speed_passed": true,
+      "speedup": 1.9278898575480712
+    }
+  },
+  "mlflow_run_id": "ee918186440d48f8a93568df9072b39c",
+  "quality_scope": "all reference embeddings and diagnostic scores; no trained3D event-quality claim",
+  "runs": [
+    {
+      "family": "x3d_s",
+      "label": "sai35-x3d_s-r0-baseline",
+      "repeat": 0,
+      "report": "docs/checks/sai35-x3d_s-r0-baseline.json",
+      "seconds": 56.19784090004396,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "sai35-x3d_s-r0-candidate",
+      "repeat": 0,
+      "report": "docs/checks/sai35-x3d_s-r0-candidate.json",
+      "seconds": 29.149923000019044,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "sai35-slowfast_r50-r0-baseline",
+      "repeat": 0,
+      "report": "docs/checks/sai35-slowfast_r50-r0-baseline.json",
+      "seconds": 144.61701330001233,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "sai35-slowfast_r50-r0-candidate",
+      "repeat": 0,
+      "report": "docs/checks/sai35-slowfast_r50-r0-candidate.json",
+      "seconds": 78.02363730000798,
+      "variant": "candidate"
+    }
+  ],
+  "test_used": false,
+  "wall_seconds": 312.51600000000326
+}

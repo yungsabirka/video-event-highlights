@@ -1,0 +1,116 @@
+{
+  "experiment_id": "o03-device-results-v1",
+  "models": [
+    {
+      "family": "slowfast_r50",
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 36.171958299994,
+      "baseline_seconds": [
+        36.04669649997959,
+        36.171958299994,
+        36.40070230001584
+      ],
+      "candidate_median_seconds": 30.50223869999172,
+      "candidate_seconds": [
+        30.511191199999303,
+        30.110013400029857,
+        30.50223869999172
+      ],
+      "faster_pairs": 3,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 3.2718955000163987,
+        "candidate": 2.8855113000026904
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speedup": 1.1858788023976685,
+      "time_reduction_percent": 15.674350702774142,
+      "embedding_bitwise_equal_all_pairs": true,
+      "embedding_max_absolute_difference": 0.0,
+      "score_max_absolute_difference": 0.0,
+      "fixed_threshold_diagnostic_events_equal_all_pairs": true,
+      "variant_stats": {
+        "baseline": {
+          "cuda_peak_allocated_bytes": 292931072,
+          "peak_rss_median_bytes": 1259196416,
+          "transfer_counters": {
+            "feature_downloads": 212,
+            "head_feature_uploads": 53,
+            "score_downloads": 53
+          }
+        },
+        "candidate": {
+          "cuda_peak_allocated_bytes": 293220864,
+          "peak_rss_median_bytes": 1201602560,
+          "transfer_counters": {
+            "feature_downloads": 8,
+            "head_feature_uploads": 0,
+            "score_downloads": 8
+          }
+        }
+      }
+    },
+    {
+      "family": "x3d_s",
+      "accepted_for_fp32_path": false,
+      "baseline_median_seconds": 14.375726199999917,
+      "baseline_seconds": [
+        14.127714200003538,
+        14.375726199999917,
+        14.559349299990572
+      ],
+      "candidate_median_seconds": 13.842125199967995,
+      "candidate_seconds": [
+        13.842125199967995,
+        13.797579000005499,
+        13.88405369996326
+      ],
+      "faster_pairs": 3,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 1.0905755000421777,
+        "candidate": 1.0112097000237554
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "speed/latency/memory/parity gate not passed; keep reference",
+      "speedup": 1.038549066153018,
+      "time_reduction_percent": 3.7118194420809547,
+      "embedding_bitwise_equal_all_pairs": true,
+      "embedding_max_absolute_difference": 0.0,
+      "score_max_absolute_difference": 0.0,
+      "fixed_threshold_diagnostic_events_equal_all_pairs": true,
+      "variant_stats": {
+        "baseline": {
+          "cuda_peak_allocated_bytes": 175352832,
+          "peak_rss_median_bytes": 1093881856,
+          "transfer_counters": {
+            "feature_downloads": 106,
+            "head_feature_uploads": 53,
+            "score_downloads": 53
+          }
+        },
+        "candidate": {
+          "cuda_peak_allocated_bytes": 175619072,
+          "peak_rss_median_bytes": 1065410560,
+          "transfer_counters": {
+            "feature_downloads": 8,
+            "head_feature_uploads": 0,
+            "score_downloads": 8
+          }
+        }
+      }
+    }
+  ],
+  "tests_passed": 48,
+  "test_used": false,
+  "cpu_observation_peak_c": 88.875,
+  "gpu_sampled_peak_c": 60.0,
+  "temperature_scope": "entire serial observation,CPU~2s/GPU~5s; shorter peaks may be missed",
+  "scope": "one60s validation segment,3 pairs/model; FP32 parity, not trained3D AP/F1 measurement",
+  "profile": "configs/video-preprocessing.toml",
+  "profile_sha256": "66dd92188eb2c6de1f7c5158bf2f4f8658fcee7f3c07e55f9845f9f8818d28a0",
+  "adoption_note": "SlowFast enabled; X3D experimental-only because speedup below predeclared1.05 practical gate;3/3 X3D pairs faster is preserved, not claimed as no improvement"
+}

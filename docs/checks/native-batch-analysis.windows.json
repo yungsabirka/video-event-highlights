@@ -1,0 +1,98 @@
+{
+  "experiment_id": "o02-native-batch2-v1",
+  "models": [
+    {
+      "family": "slowfast_r50",
+      "accepted_for_fp32_path": false,
+      "baseline_median_seconds": 35.44189020001795,
+      "baseline_seconds": [
+        35.54770140000619,
+        35.44189020001795,
+        35.01537710003322
+      ],
+      "candidate_median_seconds": 35.56588939996436,
+      "candidate_seconds": [
+        36.63975630002096,
+        35.324209100042935,
+        35.56588939996436
+      ],
+      "faster_pairs": 1,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 3.1364182000397705,
+        "candidate": 3.327205000037793
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "speed/latency/memory/parity gate not passed; keep reference",
+      "speedup": 0.9965135358052782,
+      "time_reduction_percent": -0.3498662155054788,
+      "embedding_max_absolute_difference": 0.0,
+      "score_max_absolute_difference": 0.0,
+      "fixed_threshold_diagnostic_events_equal_all_pairs": true,
+      "variant_stats": {
+        "baseline": {
+          "extract_median_seconds": 16.78933350025909,
+          "cuda_peak_allocated_bytes": 292931072,
+          "peak_rss_median_bytes": 1258508288
+        },
+        "candidate": {
+          "extract_median_seconds": 17.292835599859245,
+          "cuda_peak_allocated_bytes": 416663040,
+          "peak_rss_median_bytes": 1356472320
+        }
+      }
+    },
+    {
+      "family": "x3d_s",
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 15.912111399986316,
+      "baseline_seconds": [
+        15.912111399986316,
+        15.783434899989516,
+        16.13017060002312
+      ],
+      "candidate_median_seconds": 14.45416490000207,
+      "candidate_seconds": [
+        14.45416490000207,
+        14.255215000011958,
+        14.513903500046581
+      ],
+      "faster_pairs": 3,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 1.1385734000359662,
+        "candidate": 1.1120057000080124
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speedup": 1.1008668788595346,
+      "time_reduction_percent": 9.16249555659533,
+      "embedding_max_absolute_difference": 1.430511474609375e-06,
+      "score_max_absolute_difference": 5.960464477539063e-08,
+      "fixed_threshold_diagnostic_events_equal_all_pairs": true,
+      "variant_stats": {
+        "baseline": {
+          "extract_median_seconds": 4.729788500000723,
+          "cuda_peak_allocated_bytes": 110402048,
+          "peak_rss_median_bytes": 1096228864
+        },
+        "candidate": {
+          "extract_median_seconds": 3.2255533997667953,
+          "cuda_peak_allocated_bytes": 175352832,
+          "peak_rss_median_bytes": 1093390336
+        }
+      }
+    }
+  ],
+  "cpu_observation_peak_c": 87.375,
+  "gpu_sampled_peak_c": 62.0,
+  "tests_passed": 46,
+  "test_used": false,
+  "scope": "one60s validation input,3 pairs per model; FP32 numerical parity, NOT trained3D AP/F1 measurement",
+  "raw_results": "docs/checks/native-batch.windows.json",
+  "profile": "configs/video-preprocessing.toml",
+  "profile_sha256": "b60d1ae08e301c35884d7baf8c294c47d9e22cc123c748d1f7d723998019180b",
+  "post_measurement_change": "only adopted profile values and explicit batch1 override for future O01 replay; batched computation unchanged"
+}

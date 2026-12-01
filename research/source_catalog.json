@@ -1,0 +1,313 @@
+[
+  {
+    "id": "S1",
+    "kind": "paper",
+    "authors": "He K., Zhang X., Ren S., Sun J.",
+    "title": "Deep Residual Learning for Image Recognition",
+    "year": 2016,
+    "venue": "CVPR, pp. 770–778",
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+    "text": "https://arxiv.org/pdf/1512.03385",
+    "locator": "§3.1–3.3; equations (1)–(2); Figure 2; Table 1",
+    "claim": "Залишкове перетворення поєднує навчувану гілку з прямим шляхом; при різних розмірностях потрібне узгодження. Таблиця 1 задає варіант із 18 шарами.",
+    "role": "Просторовий екстрактор для двох базових підходів.",
+    "limit": "Модель зображень сама не встановлює порядок кадрів. Прочитаний PDF — препринт 2015 року; бібліографічний запис відповідає публікації 2016 року."
+  },
+  {
+    "id": "S2",
+    "kind": "paper",
+    "authors": "Donahue J., Hendricks L. A., Guadarrama S., Rohrbach M., Venugopalan S., Saenko K., Darrell T.",
+    "title": "Long-term Recurrent Convolutional Networks for Visual Recognition and Description",
+    "year": 2015,
+    "venue": "CVPR",
+    "url": "https://arxiv.org/abs/1411.4389",
+    "text": "https://arxiv.org/pdf/1411.4389v1",
+    "locator": "§2 Background; §3 LRCN model; Figure 1",
+    "claim": "LRCN поєднує згорткове представлення візуального входу з рекурентною обробкою послідовності.",
+    "role": "Теоретичний контекст часових модулів, не додаткова обов'язкова модель.",
+    "limit": "Прочитано релевантні розділи препринту v1 2014 року; запис стосується роботи CVPR 2015. Не приписуємо користувачеві читання повного тексту."
+  },
+  {
+    "id": "S3",
+    "kind": "paper",
+    "authors": "Vaswani A. et al.",
+    "title": "Attention Is All You Need",
+    "year": 2017,
+    "venue": "Advances in Neural Information Processing Systems 30",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "text": "https://arxiv.org/pdf/1706.03762",
+    "locator": "§3.2.1–3.2.2; equation (1); §3.5 Positional Encoding",
+    "claim": "Scaled dot-product attention використовує нормалізовані скалярні добутки Q і K для зважування V; позиційну інформацію вводять окремо.",
+    "role": "Математична основа малого часового Transformer на ознаках кадрів.",
+    "limit": "Вихідна робота описує мовну задачу. Застосування її механізму до нашого часового модуля є проєктною інтерпретацією, не результатом авторів для нашої системи."
+  },
+  {
+    "id": "S4",
+    "kind": "paper",
+    "authors": "Carreira J., Zisserman A.",
+    "title": "Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset",
+    "year": 2017,
+    "venue": "CVPR",
+    "url": "https://arxiv.org/abs/1705.07750",
+    "text": "https://arxiv.org/pdf/1705.07750",
+    "locator": "§2.4 The New: Two-Stream Inflated 3D ConvNets; Figure 1",
+    "claim": "I3D розширює просторові фільтри часовим виміром; повторення 2D-ваг уздовж часу з масштабуванням пояснює один спосіб початкового перенесення ваг.",
+    "role": "Теоретичне пояснення переходу від 2D до 3D.",
+    "limit": "Назва й дані авторів — контекст роботи; наш датасет не обрано. I3D не додається до чотирьох обов'язкових конфігурацій."
+  },
+  {
+    "id": "S5",
+    "kind": "paper",
+    "authors": "Feichtenhofer C.",
+    "title": "X3D: Expanding Architectures for Efficient Video Recognition",
+    "year": 2020,
+    "venue": "CVPR, pp. 203–213",
+    "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Feichtenhofer_X3D_Expanding_Architectures_for_Efficient_Video_Recognition_CVPR_2020_paper.html",
+    "text": "https://arxiv.org/pdf/2004.04730",
+    "locator": "§3 X3D Networks; network expansion axes; Figure 1; Table 1",
+    "claim": "Сімейство X3D утворюється послідовним розширенням архітектури за часовими, просторовими й каналовими осями та глибиною.",
+    "role": "Погоджений просторово-часовий підхід X3D-S.",
+    "limit": "Архітектурна ефективність не гарантує перевагу швидкодії або якості на наших майбутніх даних та обладнанні."
+  },
+  {
+    "id": "S6",
+    "kind": "paper",
+    "authors": "Feichtenhofer C., Fan H., Malik J., He K.",
+    "title": "SlowFast Networks for Video Recognition",
+    "year": 2019,
+    "venue": "ICCV, pp. 6202–6211",
+    "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Feichtenhofer_SlowFast_Networks_for_Video_Recognition_ICCV_2019_paper.html",
+    "text": "https://arxiv.org/pdf/1812.03982",
+    "locator": "§3.1–3.4; Figure 1; description of α and β",
+    "claim": "Два потоки аналізують один часовий проміжок із різними частотами вибірки; Fast має меншу каналову місткість, потоки взаємодіють через бічні зв'язки.",
+    "role": "Погоджений підхід SlowFast-R50.",
+    "limit": "Результати авторів не є нашими вимірюваннями. Співвідношення вибірки й входи залежать від конкретної конфігурації."
+  },
+  {
+    "id": "S7",
+    "kind": "paper",
+    "authors": "Bertasius G., Wang H., Torresani L.",
+    "title": "Is Space-Time Attention All You Need for Video Understanding?",
+    "year": 2021,
+    "venue": "ICML, PMLR 139, pp. 813–824",
+    "url": "https://proceedings.mlr.press/v139/bertasius21a.html",
+    "text": "https://arxiv.org/pdf/2102.05095",
+    "locator": "§3 Proposed Method; divided space-time attention; Figure 2",
+    "claim": "TimeSformer подає відео як просторово-часові патчі й досліджує схеми уваги, зокрема розділену просторову та часову увагу.",
+    "role": "Контекст повного відеотрансформера та відмінності від часового модуля на ResNet-ознаках.",
+    "limit": "Повний TimeSformer не є п'ятою обов'язковою моделлю. Порівняння з нашим часовим модулем є пояснювальним, а не проведеним експериментом."
+  },
+  {
+    "id": "S8",
+    "kind": "paper",
+    "authors": "Zhang C.-L., Wu J., Li Y.",
+    "title": "ActionFormer: Localizing Moments of Actions with Transformers",
+    "year": 2022,
+    "venue": "ECCV",
+    "url": "https://arxiv.org/abs/2202.07925",
+    "text": "https://arxiv.org/html/2202.07925v2",
+    "locator": "§3.1–3.3; equations (1)–(5); Figure 2; §3.4 Inference; первинний metrics.py: compute_average_precision_detection / interpolated_prec_rec",
+    "claim": "Модель формує багатомасштабне часове представлення, класифікує часові позиції та передбачає відстані до початку й кінця події.",
+    "role": "Контекст прямої часової локалізації на відміну від класифікації ковзних кліпів.",
+    "limit": "Модель працює з послідовністю ознак, має власні навчальні вимоги. Її опрацювання не зобов'язує реалізувати її в нашій системі.",
+    "extra_urls": [
+      "https://github.com/happyharrycn/actionformer_release/blob/main/libs/utils/metrics.py"
+    ]
+  },
+  {
+    "id": "S9",
+    "kind": "paper",
+    "authors": "Zhang Y., Sun P., Jiang Y., Yu D., Weng F., Yuan Z., Luo P., Liu W., Wang X.",
+    "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+    "year": 2022,
+    "venue": "ECCV",
+    "url": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/315_ECCV_2022_paper.php",
+    "text": "https://arxiv.org/html/2110.06864v3",
+    "locator": "§3 BYTE; association of high- and low-score detections; Algorithm 1; первинний код BYTETracker / STrack; KalmanFilter.predict / update",
+    "claim": "Метод спочатку зіставляє надійні детекції з треками, а потім використовує частину слабших детекцій для відновлення відповідностей.",
+    "role": "Додатковий напрям траєкторій та ознак руху.",
+    "limit": "Трекінг не є розпізнаванням подій і не гарантує стійкість до руху камери. Додатковий напрям не змінює основний обсяг практики.",
+    "extra_urls": [
+      "https://github.com/FoundationVision/ByteTrack/blob/main/yolox/tracker/byte_tracker.py",
+      "https://github.com/FoundationVision/ByteTrack/blob/main/yolox/tracker/kalman_filter.py"
+    ]
+  },
+  {
+    "id": "S10",
+    "kind": "documentation",
+    "authors": "PyTorch contributors",
+    "title": "PyTorch documentation: autograd, mixed precision and CUDA semantics",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://docs.pytorch.org/docs/2.14/notes/autograd.html",
+    "extra_urls": [
+      "https://docs.pytorch.org/docs/2.14/notes/amp_examples.html",
+      "https://docs.pytorch.org/docs/2.14/notes/cuda.html",
+      "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.Conv3d.html",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.LSTM.html",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.TransformerEncoderLayer.html",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.MultiheadAttention.html",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.Module.html",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.CrossEntropyLoss.html",
+      "https://docs.pytorch.org/docs/2.9/notes/amp_examples.html",
+      "https://docs.pytorch.org/docs/2.9/generated/torch.nn.Module.html",
+      "https://docs.pytorch.org/docs/2.9/benchmark_utils.html",
+      "https://docs.pytorch.org/docs/main/notes/randomness.html"
+    ],
+    "locator": "Autograd: Locally disabling gradient computation / Evaluation Mode; AMP: Gradient accumulation; CUDA: Asynchronous execution",
+    "claim": "Заморожування параметрів, eval і no_grad мають різні функції; AMP і накопичення потребують узгодженого масштабування; GPU-замір потребує синхронізації.",
+    "role": "Перевірка принципів адаптації, навчальних фрагментів коду й протоколу ресурсних вимірювань.",
+    "limit": "Перевірено потрібні розділи документації, не весь сайт. PyTorch/PyTorchVideo/torchvision не встановлювалися й навчальні GPU-приклади не виконувалися."
+  },
+  {
+    "id": "S11",
+    "kind": "documentation",
+    "authors": "torchvision contributors",
+    "title": "torchvision.models.resnet18",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html",
+    "locator": "Signature; weights; ResNet18_Weights; inference transforms",
+    "claim": "API надає ResNet-18, типи попередньо навчених ваг і пов'язані з ними перетворення входу.",
+    "role": "Просторовий екстрактор та узгодження передобробки.",
+    "limit": "Конкретні ваги для наших експериментів ще не затверджено. Документаційна схема не є виконаним завантаженням ваг.",
+    "extra_urls": [
+      "https://docs.pytorch.org/vision/stable/_modules/torchvision/models/resnet.html"
+    ]
+  },
+  {
+    "id": "S12",
+    "kind": "documentation",
+    "authors": "PyTorchVideo contributors",
+    "title": "Running a pre-trained PyTorchVideo classification model using Torch Hub",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://pytorchvideo.org/docs/tutorial_torchhub_inference",
+    "extra_urls": [
+      "https://pytorchvideo.readthedocs.io/en/latest/model_zoo.html",
+      "https://pytorchvideo.readthedocs.io/en/latest/api/models/x3d.html",
+      "https://pytorchvideo.readthedocs.io/en/latest/_modules/pytorchvideo/models/x3d.html",
+      "https://pytorchvideo.readthedocs.io/en/latest/api/models/slowfast.html",
+      "https://pytorchvideo.readthedocs.io/en/latest/api/models/head.html"
+    ],
+    "locator": "Load Model; Input Transform; PackPathway; Get model predictions; model zoo",
+    "claim": "Відеомоделі мають відповідну вибірку кадрів, передобробку й структуру входу; SlowFast отримує два часові потоки.",
+    "role": "Роль бібліотеки для X3D-S і SlowFast-R50.",
+    "limit": "Приклади завантаження відео з документації не виконуються. Потрібні версії й сумісність мають бути перевірені на етапі реалізації."
+  },
+  {
+    "id": "S13",
+    "kind": "documentation",
+    "authors": "FFmpeg developers",
+    "title": "FFmpeg documentation",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://ffmpeg.org/ffmpeg.html",
+    "extra_urls": [
+      "https://ffmpeg.org/ffmpeg-filters.html",
+      "https://ffmpeg.org/ffmpeg-formats.html",
+      "https://ffmpeg.org/ffprobe.html#Main-options",
+      "https://ffmpeg.org/ffmpeg-formats.html#concat"
+    ],
+    "locator": "§3.1 Streamcopy; §3.2 Transcoding; §5.4 Main options (-ss, -t); filters fps/scale/concat; concat demuxer",
+    "claim": "Розрізняються копіювання потоків і перекодування; точне вирізання та з'єднання залежать від режиму й узгодження потоків.",
+    "role": "Декодування та формування відеодобірки.",
+    "limit": "Числа й назви файлів у командах навчальні. Жодне відео не завантажено, не декодовано й не змонтовано."
+  },
+  {
+    "id": "S14",
+    "kind": "documentation",
+    "authors": "OpenCV contributors",
+    "title": "Getting Started with Videos",
+    "year": null,
+    "venue": "OpenCV official documentation",
+    "url": "https://docs.opencv.org/4.13.0/dd/d43/tutorial_py_video_display.html",
+    "locator": "Capture Video from Camera / Playing Video from file; VideoCapture.read; release; VideoWriter",
+    "claim": "VideoCapture читає кадри, а кадр може бути переданий до подальшого перетворення й аналізу.",
+    "role": "Пояснення покадрової обробки поряд із FFmpeg.",
+    "limit": "Часові позначки й точність позиціювання залежать від контейнера та backend; середній FPS не замінює часові позначки для змінної частоти кадрів.",
+    "extra_urls": [
+      "https://docs.opencv.org/4.x/d8/dfe/classcv_1_1VideoCapture.html",
+      "https://docs.opencv.org/4.x/de/d25/imgproc_color_conversions.html"
+    ]
+  },
+  {
+    "id": "S15",
+    "kind": "documentation",
+    "authors": "MLflow contributors",
+    "title": "MLflow Tracking",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://mlflow.org/docs/latest/ml/tracking/",
+    "locator": "Concepts (Runs / Experiments); Tracking Runs; Tracking UI; Backend Store / Artifact Store; Common Setups",
+    "claim": "Tracking зберігає параметри, метрики та артефакти запусків; підтримує локальну організацію.",
+    "role": "Відтворюваність і документування майбутніх експериментів.",
+    "limit": "Реальних запусків MLflow у цій задачі не створено. Навчальні метрики не реєструються як результат моделей."
+  },
+  {
+    "id": "S16",
+    "kind": "documentation",
+    "authors": "ONNX contributors",
+    "title": "ONNX Concepts",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://onnx.ai/onnx/intro/concepts.html",
+    "locator": "Graph; serialization; metadata; What is an opset version?",
+    "claim": "ONNX описує граф операцій, типи, параметри й версії наборів операторів; формат не є середовищем виконання.",
+    "role": "Додатковий напрям експорту моделі.",
+    "limit": "Жодну модель не експортовано. Сумісність операторів і динамічних форм перевірятиметься окремо."
+  },
+  {
+    "id": "S17",
+    "kind": "documentation",
+    "authors": "ONNX Runtime contributors",
+    "title": "ONNX Runtime Execution Providers",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://onnxruntime.ai/docs/execution-providers/",
+    "extra_urls": [
+      "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+      "https://onnxruntime.ai/docs/api/python/api_summary.html"
+    ],
+    "locator": "Execution Providers; Use Execution Providers; priority and fallback; quantization overview",
+    "claim": "Середовище виконання передає підтримувані вузли обраному Execution Provider, а решта може виконуватися через інший provider.",
+    "role": "Додатковий інференс і перевірка числової еквівалентності.",
+    "limit": "GPU-виконання й прискорення не гарантуються одним фактом експорту в ONNX."
+  },
+  {
+    "id": "S18",
+    "kind": "documentation",
+    "authors": "NVIDIA",
+    "title": "TensorRT documentation: Working with Quantized Types",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/work-with-quantized-types.html",
+    "locator": "Quantization Workflows; Quantization Schemes; Explicit Quantization",
+    "claim": "Режими числової точності та квантизації мають власні схеми, вимоги до масштабів і перевірки якості.",
+    "role": "Додатковий напрям TensorRT та INT8.",
+    "limit": "Текст не обіцяє прискорення, підтримку конкретного GPU чи операцій; перевірено загальні принципи, не створено engine.",
+    "extra_urls": [
+      "https://docs.nvidia.com/deeplearning/tensorrt/latest/architecture/how-trt-works.html",
+      "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/engine-compatibility.html",
+      "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/quantized-types-workflows.html",
+      "https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html"
+    ]
+  },
+  {
+    "id": "S19",
+    "kind": "documentation",
+    "authors": "Ultralytics",
+    "title": "Model Prediction with Ultralytics YOLO",
+    "year": null,
+    "venue": "Official documentation",
+    "url": "https://docs.ultralytics.com/modes/predict/",
+    "locator": "Inference Sources; Results; Boxes; coordinates, confidence, class identifiers",
+    "claim": "Об'єктна детекція дає просторові рамки, оцінки та класи об'єктів; ці результати можна передавати до трекінгу.",
+    "role": "Необов'язковий навчальний блок YOLO + ByteTrack.",
+    "limit": "Не обираємо конкретну версію YOLO, не завантажуємо ваги й не навчаємо детектор. Результати детекції не є класами часових подій.",
+    "extra_urls": [
+      "https://docs.ultralytics.com/tasks/detect/"
+    ]
+  }
+]

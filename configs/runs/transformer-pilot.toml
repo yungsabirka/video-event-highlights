@@ -1,0 +1,31 @@
+schema_version = 1
+purpose = "technical_pilot_not_final_quality"
+seed = 42
+device = "cuda"
+cpu_threads = 2
+cache_directory = ".cache/features/resnet18/07f2b6865eac26b407fd45e85dda6336d45724c09e7fedd157a98f7ef9ae8311"
+cache_key = "07f2b6865eac26b407fd45e85dda6336d45724c09e7fedd157a98f7ef9ae8311"
+input_dim = 512
+num_outputs = 4
+architecture = "temporal_transformer"
+pooling_reference = "docs/checks/pooling-pilot.windows.json"
+epochs = 100
+batch_size = 16
+learning_rate = 0.001
+optimizer = "Adam"
+loss = "BCEWithLogitsLoss"
+patience = 15
+checkpoint_selection = "validation_bce"
+threshold = 0.5
+overfit_samples = 8
+overfit_steps = 500
+overfit_learning_rate = 0.001
+overfit_target_loss = 0.02
+
+[model]
+input_dim = 512
+hidden_dim = 128
+heads = 4
+layers = 2
+max_frames = 16
+outputs = 4

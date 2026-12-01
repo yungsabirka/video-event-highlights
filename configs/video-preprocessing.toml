@@ -1,0 +1,15 @@
+schema_version = 1
+reference_experiment = "o01-spatial-reuse-v1"
+batch_reference_experiment = "o02-native-batch2-v1"
+device_result_reference_experiment = "o03-device-results-v1"
+max_cache_bytes = 67108864
+
+[x3d_s]
+spatial_reuse = true
+native_batch_size = 2
+device_results = false
+
+[slowfast_r50]
+spatial_reuse = true
+native_batch_size = 1
+device_results = true

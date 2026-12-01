@@ -1,0 +1,962 @@
+[
+  {
+    "end_ms": 2281970,
+    "match_id": "europe_uefa-champions-league/2016-2017/2017-02-14 - 22-45 Paris SG 4 - 0 Barcelona",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2273970,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2016-2017/2017-02-14 - 22-45 Paris SG 4 - 0 Barcelona/2_224p.mkv"
+  },
+  {
+    "end_ms": 1771624,
+    "match_id": "spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1763624,
+    "target": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "video_path": "spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid/1_224p.mkv"
+  },
+  {
+    "end_ms": 2740268,
+    "match_id": "italy_serie-a/2015-2016/2015-09-22 - 21-45 Udinese 2 - 3 AC Milan",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2732268,
+    "target": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "video_path": "italy_serie-a/2015-2016/2015-09-22 - 21-45 Udinese 2 - 3 AC Milan/1_224p.mkv"
+  },
+  {
+    "end_ms": 389301,
+    "match_id": "spain_laliga/2015-2016/2016-03-13 - 22-30 Las Palmas 1 - 2 Real Madrid",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 381301,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2015-2016/2016-03-13 - 22-30 Las Palmas 1 - 2 Real Madrid/2_224p.mkv"
+  },
+  {
+    "end_ms": 2002484,
+    "match_id": "england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1994484,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa/1_224p.mkv"
+  },
+  {
+    "end_ms": 431630,
+    "match_id": "europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 423630,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich/1_224p.mkv"
+  },
+  {
+    "end_ms": 2616977,
+    "match_id": "france_ligue-1/2016-2017/2017-04-22 - 18-00 Paris SG 2 - 0 Montpellier",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2608977,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2017-04-22 - 18-00 Paris SG 2 - 0 Montpellier/1_224p.mkv"
+  },
+  {
+    "end_ms": 516542,
+    "match_id": "germany_bundesliga/2014-2015/2015-05-09 - 16-30 Dortmund 2 - 0 Hertha Berlin",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 508542,
+    "target": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "video_path": "germany_bundesliga/2014-2015/2015-05-09 - 16-30 Dortmund 2 - 0 Hertha Berlin/1_224p.mkv"
+  },
+  {
+    "end_ms": 607246,
+    "match_id": "spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 599246,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga/2_224p.mkv"
+  },
+  {
+    "end_ms": 810281,
+    "match_id": "spain_laliga/2016-2017/2016-08-20 - 19-15 Barcelona 6 - 2 Betis",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 802281,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2016-2017/2016-08-20 - 19-15 Barcelona 6 - 2 Betis/2_224p.mkv"
+  },
+  {
+    "end_ms": 8023,
+    "match_id": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 23,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham/2_224p.mkv"
+  },
+  {
+    "end_ms": 1197706,
+    "match_id": "germany_bundesliga/2015-2016/2016-04-02 - 16-30 Bayern Munich 1 - 0 Eintracht Frankfurt",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1189706,
+    "target": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "video_path": "germany_bundesliga/2015-2016/2016-04-02 - 16-30 Bayern Munich 1 - 0 Eintracht Frankfurt/2_224p.mkv"
+  },
+  {
+    "end_ms": 690220,
+    "match_id": "italy_serie-a/2015-2016/2015-09-22 - 21-45 Udinese 2 - 3 AC Milan",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 682220,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "italy_serie-a/2015-2016/2015-09-22 - 21-45 Udinese 2 - 3 AC Milan/2_224p.mkv"
+  },
+  {
+    "end_ms": 1667400,
+    "match_id": "spain_laliga/2015-2016/2016-04-16 - 17-00 Getafe 1 - 5 Real Madrid",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1659400,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2015-2016/2016-04-16 - 17-00 Getafe 1 - 5 Real Madrid/2_224p.mkv"
+  },
+  {
+    "end_ms": 1694066,
+    "match_id": "france_ligue-1/2016-2017/2016-10-01 - 18-00 Paris SG 2 - 0 Bordeaux",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1686066,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2016-10-01 - 18-00 Paris SG 2 - 0 Bordeaux/2_224p.mkv"
+  },
+  {
+    "end_ms": 693359,
+    "match_id": "france_ligue-1/2016-2017/2016-09-23 - 21-45 Toulouse 2 - 0 Paris SG",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 685359,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2016-09-23 - 21-45 Toulouse 2 - 0 Paris SG/1_224p.mkv"
+  },
+  {
+    "end_ms": 1035193,
+    "match_id": "england_epl/2016-2017/2016-09-10 - 17-00 Arsenal 2 - 1 Southampton",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1027193,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "england_epl/2016-2017/2016-09-10 - 17-00 Arsenal 2 - 1 Southampton/1_224p.mkv"
+  },
+  {
+    "end_ms": 2562880,
+    "match_id": "england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2554880,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United/2_224p.mkv"
+  },
+  {
+    "end_ms": 2459786,
+    "match_id": "spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2451786,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid/1_224p.mkv"
+  },
+  {
+    "end_ms": 1911772,
+    "match_id": "italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1903772,
+    "target": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "video_path": "italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan/1_224p.mkv"
+  },
+  {
+    "end_ms": 2362548,
+    "match_id": "france_ligue-1/2016-2017/2016-10-01 - 18-00 Paris SG 2 - 0 Bordeaux",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2354548,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2016-10-01 - 18-00 Paris SG 2 - 0 Bordeaux/1_224p.mkv"
+  },
+  {
+    "end_ms": 1074044,
+    "match_id": "italy_serie-a/2016-2017/2017-05-28 - 19-00 Sampdoria 2 - 4 Napoli",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1066044,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "italy_serie-a/2016-2017/2017-05-28 - 19-00 Sampdoria 2 - 4 Napoli/2_224p.mkv"
+  },
+  {
+    "end_ms": 467901,
+    "match_id": "england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 459901,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City/1_224p.mkv"
+  },
+  {
+    "end_ms": 1655418,
+    "match_id": "germany_bundesliga/2016-2017/2016-09-20 - 21-00 Wolfsburg 1 - 5 Dortmund",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1647418,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "germany_bundesliga/2016-2017/2016-09-20 - 21-00 Wolfsburg 1 - 5 Dortmund/2_224p.mkv"
+  },
+  {
+    "end_ms": 2245754,
+    "match_id": "europe_uefa-champions-league/2016-2017/2016-10-19 - 21-45 Barcelona 4 - 0 Manchester City",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2237754,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2016-2017/2016-10-19 - 21-45 Barcelona 4 - 0 Manchester City/1_224p.mkv"
+  },
+  {
+    "end_ms": 1896992,
+    "match_id": "england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1888992,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal/2_224p.mkv"
+  },
+  {
+    "end_ms": 209794,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 201794,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia/2_224p.mkv"
+  },
+  {
+    "end_ms": 1173905,
+    "match_id": "italy_serie-a/2016-2017/2016-09-17 - 21-45 Napoli 3 - 1 Bologna",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1165905,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "italy_serie-a/2016-2017/2016-09-17 - 21-45 Napoli 3 - 1 Bologna/2_224p.mkv"
+  },
+  {
+    "end_ms": 2545938,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Sevilla 3 - 0 B. Monchengladbach",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2537938,
+    "target": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Sevilla 3 - 0 B. Monchengladbach/1_224p.mkv"
+  },
+  {
+    "end_ms": 1690607,
+    "match_id": "germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1682607,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke/2_224p.mkv"
+  },
+  {
+    "end_ms": 2386925,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-12-09 - 22-45 D. Zagreb 0 - 2 Bayern Munich",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2378925,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-12-09 - 22-45 D. Zagreb 0 - 2 Bayern Munich/1_224p.mkv"
+  },
+  {
+    "end_ms": 2333775,
+    "match_id": "italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2325775,
+    "target": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "video_path": "italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino/2_224p.mkv"
+  },
+  {
+    "end_ms": 2429590,
+    "match_id": "italy_serie-a/2015-2016/2015-09-20 - 13-30 Chievo 0 - 1 Inter",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2421590,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "italy_serie-a/2015-2016/2015-09-20 - 13-30 Chievo 0 - 1 Inter/1_224p.mkv"
+  },
+  {
+    "end_ms": 927897,
+    "match_id": "italy_serie-a/2015-2016/2015-09-20 - 13-30 Chievo 0 - 1 Inter",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 919897,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "italy_serie-a/2015-2016/2015-09-20 - 13-30 Chievo 0 - 1 Inter/1_224p.mkv"
+  },
+  {
+    "end_ms": 142638,
+    "match_id": "europe_uefa-champions-league/2016-2017/2017-02-15 - 22-45 Real Madrid 3 - 1 Napoli",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 134638,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2016-2017/2017-02-15 - 22-45 Real Madrid 3 - 1 Napoli/1_224p.mkv"
+  },
+  {
+    "end_ms": 899820,
+    "match_id": "germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 891820,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke/1_224p.mkv"
+  },
+  {
+    "end_ms": 2145108,
+    "match_id": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2137108,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid/2_224p.mkv"
+  },
+  {
+    "end_ms": 1804981,
+    "match_id": "spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1796981,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid/1_224p.mkv"
+  },
+  {
+    "end_ms": 2265798,
+    "match_id": "europe_uefa-champions-league/2014-2015/2014-12-10 - 22-45 Bayern Munich 3 - 0 CSKA Moscow",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2257798,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2014-2015/2014-12-10 - 22-45 Bayern Munich 3 - 0 CSKA Moscow/2_224p.mkv"
+  },
+  {
+    "end_ms": 2692353,
+    "match_id": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2684353,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG/1_224p.mkv"
+  },
+  {
+    "end_ms": 1345278,
+    "match_id": "europe_uefa-champions-league/2014-2015/2015-05-12 - 21-45 Bayern Munich 3 - 2 Barcelona",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1337278,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2014-2015/2015-05-12 - 21-45 Bayern Munich 3 - 2 Barcelona/2_224p.mkv"
+  },
+  {
+    "end_ms": 1127786,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Malmo FF 0 - 5 Paris SG",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1119786,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Malmo FF 0 - 5 Paris SG/1_224p.mkv"
+  },
+  {
+    "end_ms": 8000,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 0,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev/2_224p.mkv"
+  },
+  {
+    "end_ms": 963874,
+    "match_id": "england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 955874,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City/1_224p.mkv"
+  },
+  {
+    "end_ms": 242620,
+    "match_id": "germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 234620,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund/1_224p.mkv"
+  },
+  {
+    "end_ms": 2127057,
+    "match_id": "italy_serie-a/2016-2017/2017-02-04 - 22-45 Bologna 1 - 7 Napoli",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2119057,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "italy_serie-a/2016-2017/2017-02-04 - 22-45 Bologna 1 - 7 Napoli/1_224p.mkv"
+  },
+  {
+    "end_ms": 929132,
+    "match_id": "spain_laliga/2016-2017/2017-03-04 - 22-45 Barcelona 5 - 0 Celta Vigo",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 921132,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2016-2017/2017-03-04 - 22-45 Barcelona 5 - 0 Celta Vigo/1_224p.mkv"
+  },
+  {
+    "end_ms": 1683207,
+    "match_id": "spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1675207,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar/2_224p.mkv"
+  },
+  {
+    "end_ms": 2394491,
+    "match_id": "italy_serie-a/2016-2017/2017-01-15 - 17-00 Napoli 3 - 1 Pescara",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2386491,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "italy_serie-a/2016-2017/2017-01-15 - 17-00 Napoli 3 - 1 Pescara/2_224p.mkv"
+  },
+  {
+    "end_ms": 342671,
+    "match_id": "germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 334671,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt/1_224p.mkv"
+  },
+  {
+    "end_ms": 2215197,
+    "match_id": "germany_bundesliga/2014-2015/2015-02-21 - 17-30 Paderborn 0 - 6 Bayern Munich",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2207197,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "germany_bundesliga/2014-2015/2015-02-21 - 17-30 Paderborn 0 - 6 Bayern Munich/1_224p.mkv"
+  },
+  {
+    "end_ms": 299735,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Maccabi Tel Aviv 1 - 3 FC Porto",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 291735,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Maccabi Tel Aviv 1 - 3 FC Porto/1_224p.mkv"
+  },
+  {
+    "end_ms": 1922457,
+    "match_id": "england_epl/2016-2017/2016-12-14 - 22-45 Middlesbrough 0 - 3 Liverpool",
+    "origin": "event_jitter:Substitution",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1914457,
+    "target": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "video_path": "england_epl/2016-2017/2016-12-14 - 22-45 Middlesbrough 0 - 3 Liverpool/2_224p.mkv"
+  },
+  {
+    "end_ms": 1110018,
+    "match_id": "spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1102018,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas/2_224p.mkv"
+  },
+  {
+    "end_ms": 593652,
+    "match_id": "france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 585652,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG/2_224p.mkv"
+  },
+  {
+    "end_ms": 952941,
+    "match_id": "england_epl/2016-2017/2016-09-16 - 22-00 Chelsea 1 - 2 Liverpool",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 944941,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "england_epl/2016-2017/2016-09-16 - 22-00 Chelsea 1 - 2 Liverpool/2_224p.mkv"
+  },
+  {
+    "end_ms": 1995809,
+    "match_id": "spain_laliga/2014-2015/2015-05-17 - 20-00 Espanyol 1 - 4 Real Madrid",
+    "origin": "event_jitter:Goal",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1987809,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "spain_laliga/2014-2015/2015-05-17 - 20-00 Espanyol 1 - 4 Real Madrid/2_224p.mkv"
+  },
+  {
+    "end_ms": 2674253,
+    "match_id": "italy_serie-a/2016-2017/2017-05-28 - 19-00 AS Roma 3 - 2 Genoa",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2666253,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "italy_serie-a/2016-2017/2017-05-28 - 19-00 AS Roma 3 - 2 Genoa/1_224p.mkv"
+  },
+  {
+    "end_ms": 1869720,
+    "match_id": "england_epl/2015-2016/2015-10-31 - 15-45 Chelsea 1 - 3 Liverpool",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1861720,
+    "target": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "video_path": "england_epl/2015-2016/2015-10-31 - 15-45 Chelsea 1 - 3 Liverpool/2_224p.mkv"
+  },
+  {
+    "end_ms": 2248345,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Gent 1 - 1 Lyon",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 2240345,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Gent 1 - 1 Lyon/2_224p.mkv"
+  },
+  {
+    "end_ms": 285615,
+    "match_id": "france_ligue-1/2016-2017/2017-02-19 - 23-00 Paris SG 0 - 0 Toulouse",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 277615,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "france_ligue-1/2016-2017/2017-02-19 - 23-00 Paris SG 0 - 0 Toulouse/1_224p.mkv"
+  },
+  {
+    "end_ms": 902545,
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-11-24 - 20-00 Zenit Petersburg 2 - 0 Valencia",
+    "origin": "event_jitter:Corner",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 894545,
+    "target": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "video_path": "europe_uefa-champions-league/2015-2016/2015-11-24 - 20-00 Zenit Petersburg 2 - 0 Valencia/2_224p.mkv"
+  },
+  {
+    "end_ms": 1498113,
+    "match_id": "italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone",
+    "origin": "uniform_background_rejection",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1490113,
+    "target": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "video_path": "italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone/2_224p.mkv"
+  },
+  {
+    "end_ms": 1147202,
+    "match_id": "germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke",
+    "origin": "event_jitter:Shots on target",
+    "seed": 42,
+    "split": "train",
+    "start_ms": 1139202,
+    "target": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "video_path": "germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke/2_224p.mkv"
+  }
+]

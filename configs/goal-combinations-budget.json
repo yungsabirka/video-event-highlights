@@ -1,0 +1,22 @@
+{
+  "runtime_cap_seconds": 1800,
+  "cache_cap_bytes": 33554432,
+  "expected_active_minutes": [2, 10],
+  "cpu_threads": 1,
+  "source_seed": 42,
+  "repeat_seeds": [43, 44],
+  "source_options": {
+    "pooling-h04": {"model": "resnet-pooling", "variants": ["control", "smooth5"], "offsets": [false, true]},
+    "transformer-hard": {"model": "resnet-transformer", "variants": ["control", "no_smoothing"], "offsets": [false]},
+    "x3d-context": {"model": "x3d", "variants": ["control", "smooth5", "hard6s"], "offsets": [false]},
+    "slowfast-context": {"model": "slowfast", "variants": ["control", "smooth5", "no_smoothing"], "offsets": [false, true]},
+    "slowfast-expanded": {"model": "slowfast", "variants": ["control", "hard6s"], "offsets": [false, true]},
+    "slowfast-full-frame": {"model": "slowfast", "variants": ["control", "smooth5"], "offsets": [false]}
+  },
+  "anchors": {
+    "resnet-pooling": "pooling-h04",
+    "resnet-transformer": "transformer-hard",
+    "x3d": "x3d-context",
+    "slowfast": "slowfast-context"
+  }
+}

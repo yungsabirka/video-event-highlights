@@ -1,0 +1,48 @@
+# Initial engineering defaults for SAI-9, not a measured or optimised recipe.
+schema_version = 1
+seed = 42
+split_unit = "source_match"
+split_policy = "official"
+test_policy = "final_evaluation_only"
+annotation_endpoint_policy = "exact_duration_to_duration_minus_1ms"
+repeat_seeds_candidate = [42, 43, 44]
+repeat_budget_status = "pending_resource_pilot"
+
+[sampling]
+positive_fraction = 0.5
+positive_class_policy = "round_robin_uniform_event_jitter"
+resnet_frames = 16
+resnet_frame_positions = "equal_bin_centres"
+
+[training]
+loss = "BCEWithLogitsLoss"
+class_weights = "none_initially"
+checkpoint_metric = "tight_average_map_4class"
+checkpoint_tie_break = "earliest_epoch"
+smoke_checkpoint_metric = "validation_loss"
+epochs_and_batch_size = "pending_resource_pilot"
+
+[evaluation]
+primary = "tight_average_map_4class"
+secondary = ["loose_average_map_4class", "per_class_ap", "window_macro_f1"]
+tight_delta_seconds = [1, 2, 3, 4, 5]
+loose_delta_seconds = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
+matching_radius = "delta_divided_by_two"
+ap_interpolation = "11_point"
+sdk_score_threshold_count = 200
+sdk_time_grid_hz = 2
+average_map_integration = "normalised_trapezoid_over_delta"
+sdk_commit = "dbf27e0633a11ea10cec048cbe0ebb8bdf80827b"
+visibility_metrics = false
+scope = "local_converted_annotations_four_classes_not_official_leaderboard"
+validation_distribution = "full_halves_natural_frequency"
+threshold_selection = "per_class_f1_on_validation_only"
+evaluation_adapter_status = "not_implemented"
+
+[postprocessing]
+timestamp = "window_centre"
+same_class_min_distance_ms = 4000
+score_tie_break = "earlier_timestamp"
+cross_class_suppression = false
+export_clip_to_video_bounds = true
+export_merge_overlapping_or_touching = true

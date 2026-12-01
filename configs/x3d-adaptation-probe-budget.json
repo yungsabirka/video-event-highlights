@@ -1,0 +1,10 @@
+{
+  "runtime_cap_seconds": 300,
+  "cache_cap_bytes": 33554432,
+  "seed": 42,
+  "warmup_steps": 1,
+  "measured_steps": 3,
+  "head_lr": 0.001,
+  "suffix_lr": 0.00001,
+  "cases": ["frozen", "adapt_suffix"]
+}

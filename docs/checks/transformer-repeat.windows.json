@@ -1,0 +1,183 @@
+{
+  "architecture": "transformer",
+  "best_epoch": 11,
+  "best_valid_bce": 0.2956937253475189,
+  "cache_index_sha256": "2c7e00c197aef82c94472deadc38784f7d13c433c2795aa3f17bc384435898fa",
+  "cache_key": "07f2b6865eac26b407fd45e85dda6336d45724c09e7fedd157a98f7ef9ae8311",
+  "checkpoint_reload_ok": true,
+  "cuda_peak_allocated_bytes": 87285248,
+  "device": "cuda",
+  "elapsed_seconds_including_tracking_and_overfit": 5.636590100009926,
+  "epochs_completed": 26,
+  "frequency_baseline": {
+    "macro_f1": 0.0,
+    "per_class": {
+      "Corner": {
+        "ap": 0.125,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      },
+      "Goal": {
+        "ap": 0.125,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      },
+      "Shots on target": {
+        "ap": 0.21875,
+        "f1": 0.0,
+        "fn": 7,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 7,
+        "tp": 0
+      },
+      "Substitution": {
+        "ap": 0.125,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      }
+    },
+    "threshold": 0.5,
+    "window_map": 0.1484375
+  },
+  "initial_train_bce": 0.7279554605484009,
+  "last_train_bce": 0.0011794439051300287,
+  "memory_scope": "cached_sequences_and_heads_not_ResNet_or_decoding",
+  "model_config": {
+    "heads": 4,
+    "hidden_dim": 128,
+    "input_dim": 512,
+    "layers": 2,
+    "max_frames": 16,
+    "outputs": 4
+  },
+  "ok": true,
+  "overfit": {
+    "final_bce": 0.01334171649068594,
+    "initial_bce": 0.6630443334579468,
+    "samples": 8,
+    "steps": 16
+  },
+  "pooling_comparison": {
+    "best_valid_bce": 0.3025107979774475,
+    "same_cache": true,
+    "validation": {
+      "macro_f1": 0.35,
+      "per_class": {
+        "Corner": {
+          "ap": 0.875,
+          "f1": 0.6666666666666666,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 4,
+          "tp": 2
+        },
+        "Goal": {
+          "ap": 0.5060876623376623,
+          "f1": 0.4,
+          "fn": 3,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.25,
+          "support": 4,
+          "tp": 1
+        },
+        "Shots on target": {
+          "ap": 0.5737244897959183,
+          "f1": 0.3333333333333333,
+          "fn": 5,
+          "fp": 3,
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "support": 7,
+          "tp": 2
+        },
+        "Substitution": {
+          "ap": 0.3875,
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 4,
+          "tp": 0
+        }
+      },
+      "threshold": 0.5,
+      "window_map": 0.5855780380333951
+    }
+  },
+  "purpose": "technical_pilot_not_final_quality",
+  "run_id": "10912a3d3c8240d1a70556e965eec024",
+  "seed": 42,
+  "test_used": false,
+  "train_windows": 64,
+  "trainable_parameters": 333188,
+  "valid_windows": 32,
+  "validation": {
+    "macro_f1": 0.25980392156862747,
+    "per_class": {
+      "Corner": {
+        "ap": 0.875,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      },
+      "Goal": {
+        "ap": 0.37499999999999994,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      },
+      "Shots on target": {
+        "ap": 0.7328231292517007,
+        "f1": 0.7058823529411765,
+        "fn": 1,
+        "fp": 4,
+        "precision": 0.6,
+        "recall": 0.8571428571428571,
+        "support": 7,
+        "tp": 6
+      },
+      "Substitution": {
+        "ap": 0.4571428571428572,
+        "f1": 0.3333333333333333,
+        "fn": 3,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.25,
+        "support": 4,
+        "tp": 1
+      }
+    },
+    "threshold": 0.5,
+    "window_map": 0.6099914965986395
+  },
+  "work_directory": "runs/transformer/f0e4fb8e6f1a4c31a71de43e54b963b3"
+}

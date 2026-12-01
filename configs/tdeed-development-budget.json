@@ -1,0 +1,15 @@
+{
+  "runtime_cap_seconds": 7200,
+  "cache_cap_bytes": 268435456,
+  "seed": 42,
+  "cpu_threads": 1,
+  "precision": "fp32",
+  "clip_frames": 100,
+  "hop_frames": 50,
+  "pad_frames": 5,
+  "sample_step_ms": 480,
+  "size_wh": [398, 224],
+  "nms_ms": 4000,
+  "smooth_radius": 0,
+  "expected_active_minutes": [20, 45]
+}

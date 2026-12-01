@@ -1,0 +1,230 @@
+[
+  {
+    "id": "system_overview",
+    "purpose": "Roles of processing and training components; planned system.",
+    "status": "original educational figure",
+    "numbers": null,
+    "experimental_results": false
+  },
+  {
+    "id": "resnet_residual",
+    "purpose": "Original simplified residual-block illustration; final activation shown.",
+    "status": "original educational figure",
+    "numbers": null,
+    "experimental_results": false
+  },
+  {
+    "id": "temporal_pooling",
+    "purpose": "Permutation invariance of temporal mean; toy scalar features.",
+    "status": "original educational figure",
+    "numbers": {
+      "a": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "b": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "mean": 1.5
+    },
+    "experimental_results": false
+  },
+  {
+    "id": "attention_weights",
+    "purpose": "Exact row-softmax of QK^T/sqrt(2), K=Q; artificial values, not learned attention.",
+    "status": "original educational figure",
+    "numbers": {
+      "q": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "k": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "weights": [
+        [
+          0.3654723070154712,
+          0.1802029521613177,
+          0.3654723070154712,
+          0.08885243380773993
+        ],
+        [
+          0.16511922533667156,
+          0.33488077466332844,
+          0.33488077466332844,
+          0.16511922533667156
+        ],
+        [
+          0.23412450236190258,
+          0.23412450236190258,
+          0.4748314108109336,
+          0.05691958446526123
+        ],
+        [
+          0.12282952007783794,
+          0.24911238985843215,
+          0.12282952007783794,
+          0.505228569985892
+        ]
+      ]
+    },
+    "experimental_results": false
+  },
+  {
+    "id": "conv3d",
+    "purpose": "Illustrative temporal extent of a 3D kernel; synthetic moving pixel.",
+    "status": "original educational figure",
+    "numbers": {
+      "kernel_size": [
+        3,
+        3,
+        3
+      ]
+    },
+    "experimental_results": false
+  },
+  {
+    "id": "slowfast_sampling",
+    "purpose": "Toy 4:1 sampling ratio illustrates SlowFast principle; not a fixed model configuration.",
+    "status": "original educational figure",
+    "numbers": {
+      "fast_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "slow_indices": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "illustrative_ratio": 4
+    },
+    "experimental_results": false
+  },
+  {
+    "id": "event_timeline",
+    "purpose": "Toy temporal candidates: union is not precise event localization; NMS and union differ.",
+    "status": "original educational figure",
+    "numbers": {
+      "windows": [
+        [
+          8,
+          12,
+          0.74
+        ],
+        [
+          10,
+          14,
+          0.91
+        ],
+        [
+          12,
+          16,
+          0.83
+        ]
+      ],
+      "union": [
+        8,
+        16
+      ],
+      "context_before": 1.5,
+      "context_after": 2,
+      "clip": [
+        6.5,
+        18
+      ],
+      "reference": [
+        10,
+        15
+      ]
+    },
+    "experimental_results": false
+  },
+  {
+    "id": "precision_recall",
+    "purpose": "Interpolated all-points AP from toy TP,FP,TP,FP,TP sequence with 3 ground truths.",
+    "status": "original educational figure",
+    "numbers": {
+      "tp_sequence": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "truth_count": 3,
+      "precision": [
+        1.0,
+        0.5,
+        0.6666666666666666,
+        0.5,
+        0.6
+      ],
+      "recall": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0
+      ],
+      "interpolated_ap": 0.7555555555555555
+    },
+    "experimental_results": false
+  },
+  {
+    "id": "transfer_learning",
+    "purpose": "Frozen extraction/cache versus gradient-updated small head; conceptual adaptation.",
+    "status": "original educational figure",
+    "numbers": null,
+    "experimental_results": false
+  }
+]

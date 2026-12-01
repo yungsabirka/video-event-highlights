@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="695.52pt" height="661.893844pt" viewBox="0 0 695.52 661.893844" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-10T20:45:13.735726</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 661.893844 
+L 695.52 661.893844 
+L 695.52 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 53.8056 90.2667 
+L 333.6984 90.2667 
+Q 345.7512 90.2667 345.7512 80.2875 
+L 345.7512 52.5675 
+Q 345.7512 42.5883 333.6984 42.5883 
+L 53.8056 42.5883 
+Q 41.7528 42.5883 41.7528 52.5675 
+L 41.7528 80.2875 
+Q 41.7528 90.2667 53.8056 90.2667 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 53.8056 151.2507 
+L 333.6984 151.2507 
+Q 345.7512 151.2507 345.7512 141.2715 
+L 345.7512 113.5515 
+Q 345.7512 103.5723 333.6984 103.5723 
+L 53.8056 103.5723 
+Q 41.7528 103.5723 41.7528 113.5515 
+L 41.7528 141.2715 
+Q 41.7528 151.2507 53.8056 151.2507 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 53.8056 212.2347 
+L 333.6984 212.2347 
+Q 345.7512 212.2347 345.7512 202.2555 
+L 345.7512 174.5355 
+Q 345.7512 164.5563 333.6984 164.5563 
+L 53.8056 164.5563 
+Q 41.7528 164.5563 41.7528 174.5355 
+L 41.7528 202.2555 
+Q 41.7528 212.2347 53.8056 212.2347 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 53.8056 290.9595 
+L 333.6984 290.9595 
+Q 345.7512 290.9595 345.7512 280.9803 
+L 345.7512 234.4107 
+Q 345.7512 224.4315 333.6984 224.4315 
+L 53.8056 224.4315 
+Q 41.7528 224.4315 41.7528 234.4107 
+L 41.7528 280.9803 
+Q 41.7528 290.9595 53.8056 290.9595 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.8056 350.8347 
+L 333.6984 350.8347 
+Q 345.7512 350.8347 345.7512 340.8555 
+L 345.7512 313.1355 
+Q 345.7512 303.1563 333.6984 303.1563 
+L 53.8056 303.1563 
+Q 41.7528 303.1563 41.7528 313.1355 
+L 41.7528 340.8555 
+Q 41.7528 350.8347 53.8056 350.8347 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 53.8056 411.8187 
+L 333.6984 411.8187 
+Q 345.7512 411.8187 345.7512 401.8395 
+L 345.7512 374.1195 
+Q 345.7512 364.1403 333.6984 364.1403 
+L 53.8056 364.1403 
+Q 41.7528 364.1403 41.7528 374.1195 
+L 41.7528 401.8395 
+Q 41.7528 411.8187 53.8056 411.8187 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 53.8056 472.8027 
+L 333.6984 472.8027 
+Q 345.7512 472.8027 345.7512 462.8235 
+L 345.7512 435.1035 
+Q 345.7512 425.1243 333.6984 425.1243 
+L 53.8056 425.1243 
+Q 41.7528 425.1243 41.7528 435.1035 
+L 41.7528 462.8235 
+Q 41.7528 472.8027 53.8056 472.8027 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 53.8056 533.7867 
+L 333.6984 533.7867 
+Q 345.7512 533.7867 345.7512 523.8075 
+L 345.7512 496.0875 
+Q 345.7512 486.1083 333.6984 486.1083 
+L 53.8056 486.1083 
+Q 41.7528 486.1083 41.7528 496.0875 
+L 41.7528 523.8075 
+Q 41.7528 533.7867 53.8056 533.7867 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #2563a6; fill-opacity: 0.062745; stroke: #2563a6; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 405.3456 102.1863 
+L 651.7584 102.1863 
+Q 663.8112 102.1863 663.8112 92.2071 
+L 663.8112 51.7359 
+Q 663.8112 41.7567 651.7584 41.7567 
+L 405.3456 41.7567 
+Q 393.2928 41.7567 393.2928 51.7359 
+L 393.2928 92.2071 
+Q 393.2928 102.1863 405.3456 102.1863 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #26805b; fill-opacity: 0.062745; stroke: #26805b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 405.3456 182.5743 
+L 651.7584 182.5743 
+Q 663.8112 182.5743 663.8112 172.5951 
+L 663.8112 132.1239 
+Q 663.8112 122.1447 651.7584 122.1447 
+L 405.3456 122.1447 
+Q 393.2928 122.1447 393.2928 132.1239 
+L 393.2928 172.5951 
+Q 393.2928 182.5743 405.3456 182.5743 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #26805b; fill-opacity: 0.062745; stroke: #26805b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 405.3456 254.6463 
+L 651.7584 254.6463 
+Q 663.8112 254.6463 663.8112 244.6671 
+L 663.8112 204.1959 
+Q 663.8112 194.2167 651.7584 194.2167 
+L 405.3456 194.2167 
+Q 393.2928 194.2167 393.2928 204.1959 
+L 393.2928 244.6671 
+Q 393.2928 254.6463 405.3456 254.6463 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #26805b; fill-opacity: 0.062745; stroke: #26805b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 405.3456 326.7183 
+L 651.7584 326.7183 
+Q 663.8112 326.7183 663.8112 316.7391 
+L 663.8112 276.2679 
+Q 663.8112 266.2887 651.7584 266.2887 
+L 405.3456 266.2887 
+Q 393.2928 266.2887 393.2928 276.2679 
+L 393.2928 316.7391 
+Q 393.2928 326.7183 405.3456 326.7183 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #26805b; fill-opacity: 0.062745; stroke: #26805b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 405.3456 398.7903 
+L 651.7584 398.7903 
+Q 663.8112 398.7903 663.8112 388.8111 
+L 663.8112 348.3399 
+Q 663.8112 338.3607 651.7584 338.3607 
+L 405.3456 338.3607 
+Q 393.2928 338.3607 393.2928 348.3399 
+L 393.2928 388.8111 
+Q 393.2928 398.7903 405.3456 398.7903 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #26805b; fill-opacity: 0.062745; stroke: #26805b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 405.3456 471.1395 
+L 651.7584 471.1395 
+Q 663.8112 471.1395 663.8112 461.1603 
+L 663.8112 431.2227 
+Q 663.8112 421.2435 651.7584 421.2435 
+L 405.3456 421.2435 
+Q 393.2928 421.2435 393.2928 431.2227 
+L 393.2928 461.1603 
+Q 393.2928 471.1395 405.3456 471.1395 
+z
+" clip-path="url(#p6e2e1cc2f5)" style="fill: #26805b; fill-opacity: 0.062745; stroke: #26805b; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="193.752" y="24.8475" transform="rotate(-0 193.752 24.8475)">Оброблення одного відео</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="521.856" y="24.8475" transform="rotate(-0 521.856 24.8475)">Підготовка моделі</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="69.025547" transform="rotate(-0 193.752 69.025547)">Відеозапис і часові позначки</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="130.009547" transform="rotate(-0 193.752 130.009547)">Читання кадрів: FFmpeg / OpenCV</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 193.752 92.264489 
+Q 193.752 96.917642 193.752 99.893744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 95.493744 
+L 193.752 99.893744 
+L 191.552 95.493744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="190.993547" transform="rotate(-0 193.752 190.993547)">Підготовка коротких кліпів</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 193.752 153.248489 
+Q 193.752 157.901642 193.752 160.877744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 156.477744 
+L 193.752 160.877744 
+L 191.552 156.477744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(135.4895 248.290813)">Одна вибрана модель</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(115.397312 260.293547)">ResNet + pooling / Transformer</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(129.260594 272.466594)">або X3D-S / SlowFast-R50</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 193.752 214.23276 
+Q 193.752 218.333669 193.752 220.757528 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 216.357528 
+L 193.752 220.757528 
+L 191.552 216.357528 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="329.593547" transform="rotate(-0 193.752 329.593547)">Оцінки класів і часові інтервали</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 193.752 292.95756 
+Q 193.752 297.058469 193.752 299.482328 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 295.082328 
+L 193.752 299.482328 
+L 191.552 295.082328 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="390.662703" transform="rotate(-0 193.752 390.662703)">Постобробка й потрібні типи подій</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 193.752 352.832489 
+Q 193.752 357.485642 193.752 360.461744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 356.061744 
+L 193.752 360.461744 
+L 191.552 356.061744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="451.561547" transform="rotate(-0 193.752 451.561547)">Контекст, вирізання й монтаж: FFmpeg</text>
+   </g>
+   <g id="patch_21">
+    <path d="M 193.752 413.816489 
+Q 193.752 418.469642 193.752 421.445744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 417.045744 
+L 193.752 421.445744 
+L 191.552 417.045744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="193.752" y="512.630703" transform="rotate(-0 193.752 512.630703)">Відеодобірка й перелік подій</text>
+   </g>
+   <g id="patch_22">
+    <path d="M 193.752 474.800489 
+Q 193.752 479.453642 193.752 482.429744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 195.952 478.029744 
+L 193.752 482.429744 
+L 191.552 478.029744 
+" style="fill: none; stroke: #536273; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(461.37075 68.56818)">Попередньо навчені ваги</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(470.347313 80.570914)">й навчальні приклади</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(460.116844 148.955789)">Заморожений екстрактор</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182332" transform="translate(498.241844 160.958523)">і кеш ознак</text>
+   </g>
+   <g id="patch_23">
+    <path d="M 528.552 104.46738 
+Q 528.552 112.167018 528.552 118.189605 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 530.752 113.789605 
+L 528.552 118.189605 
+L 526.352 113.789605 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="528.552" y="227.029156" transform="rotate(-0 528.552 227.029156)">Навчання малого модуля</text>
+   </g>
+   <g id="patch_24">
+    <path d="M 528.552 184.851996 
+Q 528.552 188.395146 528.552 190.261246 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 530.752 185.861246 
+L 528.552 190.261246 
+L 526.352 185.861246 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="528.552" y="299.101547" transform="rotate(-0 528.552 299.101547)">Оцінювання якості, часу й пам'яті</text>
+   </g>
+   <g id="patch_25">
+    <path d="M 528.552 256.923996 
+Q 528.552 260.467146 528.552 262.333246 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 530.752 257.933246 
+L 528.552 262.333246 
+L 526.352 257.933246 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="528.552" y="371.258703" transform="rotate(-0 528.552 371.258703)">Вибрана конфігурація й ваги</text>
+   </g>
+   <g id="patch_26">
+    <path d="M 528.552 328.995996 
+Q 528.552 332.539146 528.552 334.405246 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 530.752 330.005246 
+L 528.552 334.405246 
+L 526.352 330.005246 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 528.552 398.296334 
+Q 528.552 408.771301 528.552 417.569216 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 530.752 413.169216 
+L 528.552 417.569216 
+L 526.352 413.169216 
+" style="fill: none; stroke: #26805b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182332" x="528.552" y="448.789547" transform="rotate(-0 528.552 448.789547)">MLflow: параметри й результати</text>
+   </g>
+   <g id="patch_28">
+    <path d="M 392.504986 366.738103 
+Q 369.522607 313.136915 347.245162 261.179828 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #26805b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 346.957096 266.090736 
+L 347.245162 261.179828 
+L 351.001049 264.356825 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #26805b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26805b" x="381.24" y="249.3795" transform="rotate(-0 381.24 249.3795)">ваги</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #536273" transform="translate(454.172313 488.714031)">FastAPI — локальний доступ</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #536273" transform="translate(448.022312 500.716766)">Docker — середовище запуску</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #536273" transform="translate(484.340281 512.7195)">Git — версії коду</text>
+   </g>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="336.96" y="646.5315" transform="rotate(-0 336.96 646.5315)">Концептуальна схема майбутньої системи. Модельні підходи є альтернативами.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6e2e1cc2f5">
+   <rect x="12.96" y="16.5315" width="669.6" height="554.4"/>
+  </clipPath>
+ </defs>
+</svg>

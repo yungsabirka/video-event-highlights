@@ -1,0 +1,47 @@
+# Agreed task definition and initial SAI-9 timing. Not a runnable experiment configuration.
+schema_version = 1
+
+[dataset]
+name = "SoccerNet"
+sport = "football"
+representation = "videos-224p"
+root = "SoccerNet/videos-224p"
+train_manifest = "train.json"
+validation_manifest = "valid.json"
+test_manifest = "test.json"
+annotation_type = "point"
+annotation_time_unit = "milliseconds"
+annotation_time_origin = "video_half_start"
+
+[task]
+input_scope = "scene"
+target_mode = "multi_label"
+# Output position is defined by this order, independently of the 17-class source vocabulary.
+classes = ["Goal", "Substitution", "Corner", "Shots on target"]
+num_outputs = 4
+window_interval = "left_closed_right_open"
+positive_rule = "selected_event_point_in_window"
+background_encoding = "all_zeros"
+unselected_event_policy = "retain_window_and_ignore_unselected_class"
+event_output = "class_timestamp_score"
+clip_boundaries = "context_around_detected_point"
+
+[pilot]
+purpose = "technical_smoke_test"
+max_train_clips = 64
+max_validation_clips = 32
+include_all_selected_classes = true
+include_background = true
+group_by = "source_match"
+use_official_train_validation_splits = true
+use_test = false
+# Frame sampling, seed, metrics and postprocessing remain in the SAI-9 draft.
+
+[window]
+# Initial prototype values confirmed on 2026-11-04; tune only on validation.
+duration_ms = 8000
+inference_stride_ms = 1000
+
+[highlights]
+context_before_ms = 10000
+context_after_ms = 10000

@@ -1,0 +1,231 @@
+{
+  "actual_load_seconds": 480.2029999999795,
+  "automatic_temperature_stop": false,
+  "completed": true,
+  "cpu_temperature_available": true,
+  "cpu_temperature_note": "LibreHardwareMonitor CPU Tctl/Tdie via elevated PawnIO reader",
+  "last_minute_gpu_temperature_mean_c": 51.0,
+  "phases": {
+    "baseline": {
+      "cpu_package_power_w": {
+        "first": 32.79683,
+        "last": 11.7104616,
+        "max": 32.79683,
+        "mean": 18.979767275,
+        "min": 10.2914944
+      },
+      "cpu_system_load_percent": {
+        "first": 12.117714945181767,
+        "last": 7.678983833718245,
+        "max": 12.117714945181767,
+        "mean": 8.259156003223081,
+        "min": 4.9807692307692335
+      },
+      "cpu_temperature_c": {
+        "first": 60.0000076,
+        "last": 62.8750076,
+        "max": 66.50001,
+        "mean": 62.4687582,
+        "min": 60.0000076
+      },
+      "gpu_load_percent": {
+        "first": 12.0,
+        "last": 1.0,
+        "max": 30.0,
+        "mean": 11.0,
+        "min": 1.0
+      },
+      "gpu_memory_mib": {
+        "first": 929.0,
+        "last": 943.0,
+        "max": 943.0,
+        "mean": 930.75,
+        "min": 922.0
+      },
+      "gpu_power_w": {
+        "first": 8.24,
+        "last": 6.84,
+        "max": 8.24,
+        "mean": 7.422499999999999,
+        "min": 6.84
+      },
+      "gpu_temperature_c": {
+        "first": 43.0,
+        "last": 43.0,
+        "max": 43.0,
+        "mean": 43.0,
+        "min": 43.0
+      },
+      "samples": 4
+    },
+    "initialisation": {
+      "cpu_package_power_w": {
+        "first": 14.4680414,
+        "last": 14.4680414,
+        "max": 14.4680414,
+        "mean": 14.4680414,
+        "min": 14.4680414
+      },
+      "cpu_system_load_percent": {
+        "first": 5.725853094274147,
+        "last": 5.725853094274147,
+        "max": 5.725853094274147,
+        "mean": 5.725853094274147,
+        "min": 5.725853094274147
+      },
+      "cpu_temperature_c": {
+        "first": 66.62501,
+        "last": 66.62501,
+        "max": 66.62501,
+        "mean": 66.62501,
+        "min": 66.62501
+      },
+      "gpu_load_percent": {
+        "first": 1.0,
+        "last": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "gpu_memory_mib": {
+        "first": 924.0,
+        "last": 924.0,
+        "max": 924.0,
+        "mean": 924.0,
+        "min": 924.0
+      },
+      "gpu_power_w": {
+        "first": 5.39,
+        "last": 5.39,
+        "max": 5.39,
+        "mean": 5.39,
+        "min": 5.39
+      },
+      "gpu_temperature_c": {
+        "first": 43.0,
+        "last": 43.0,
+        "max": 43.0,
+        "mean": 43.0,
+        "min": 43.0
+      },
+      "samples": 1
+    },
+    "load": {
+      "cpu_package_power_w": {
+        "first": 28.97352,
+        "last": 34.72504,
+        "max": 36.3549957,
+        "mean": 28.395457927659574,
+        "min": 26.0349255
+      },
+      "cpu_system_load_percent": {
+        "first": 17.566525260316233,
+        "last": 25.467875747636505,
+        "max": 31.403204014668983,
+        "mean": 20.71509683524785,
+        "min": 16.28846153846154
+      },
+      "cpu_temperature_c": {
+        "first": 69.25001,
+        "last": 74.25001,
+        "max": 85.375,
+        "mean": 75.79389074468085,
+        "min": 69.25001
+      },
+      "gpu_load_percent": {
+        "first": 27.0,
+        "last": 31.0,
+        "max": 35.0,
+        "mean": 30.095744680851062,
+        "min": 22.0
+      },
+      "gpu_memory_mib": {
+        "first": 1391.0,
+        "last": 1422.0,
+        "max": 1446.0,
+        "mean": 1389.0106382978724,
+        "min": 1338.0
+      },
+      "gpu_power_w": {
+        "first": 23.39,
+        "last": 24.73,
+        "max": 70.06,
+        "mean": 38.29702127659574,
+        "min": 23.39
+      },
+      "gpu_temperature_c": {
+        "first": 45.0,
+        "last": 51.0,
+        "max": 59.0,
+        "mean": 51.648936170212764,
+        "min": 45.0
+      },
+      "samples": 94
+    },
+    "recovery": {
+      "cpu_package_power_w": {
+        "first": 30.2957611,
+        "last": 14.2873964,
+        "max": 30.2957611,
+        "mean": 20.8674460625,
+        "min": 14.2873964
+      },
+      "cpu_system_load_percent": {
+        "first": 22.476446837146703,
+        "last": 7.983839938437864,
+        "max": 22.476446837146703,
+        "mean": 11.940138042545298,
+        "min": 6.248794599807139
+      },
+      "cpu_temperature_c": {
+        "first": 79.375,
+        "last": 60.5000076,
+        "max": 79.375,
+        "mean": 69.68750845,
+        "min": 60.5000076
+      },
+      "gpu_load_percent": {
+        "first": 16.0,
+        "last": 12.0,
+        "max": 20.0,
+        "mean": 13.125,
+        "min": 2.0
+      },
+      "gpu_memory_mib": {
+        "first": 1005.0,
+        "last": 1079.0,
+        "max": 1087.0,
+        "mean": 1057.5,
+        "min": 1005.0
+      },
+      "gpu_power_w": {
+        "first": 24.95,
+        "last": 7.22,
+        "max": 24.95,
+        "mean": 11.28875,
+        "min": 5.98
+      },
+      "gpu_temperature_c": {
+        "first": 50.0,
+        "last": 45.0,
+        "max": 50.0,
+        "mean": 47.25,
+        "min": 45.0
+      },
+      "samples": 8
+    }
+  },
+  "power_settings_changed": false,
+  "requested_load_seconds": 480,
+  "samples_file": ".cache/thermal-cpu-gpu/samples.jsonl",
+  "telemetry_errors": [],
+  "windows": 452,
+  "workload": "slowfast_r50_real_decode_transform_frozen_extract_four_native_subclips",
+  "cpu_native_observation": {
+    "samples": 274,
+    "interval_seconds": 2,
+    "max_temperature_c": 86.125,
+    "scope": "entire native CPU observation, including baseline and recovery",
+    "samples_file": ".cache/thermal-sensors/cpu-observation.jsonl"
+  }
+}

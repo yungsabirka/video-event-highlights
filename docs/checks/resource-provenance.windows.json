@@ -1,0 +1,40 @@
+{
+  "av": "19.0.2",
+  "cuda_runtime": "12.6",
+  "files_sha256": {
+    "configs/resnet18-input.toml": "cbe9db274b4f89f72cde23bab99aef1218ebfbac5bf85bf0c5ca12d64b41930c",
+    "configs/resnet18-weights.json": "ad7bf1121a8bf84ed23449b73dd213cff96741fd883759e0ed6a59396fe73183",
+    "configs/resource-pilot.toml": "5c8a4a90b27499e16606f362b59ae7b7011f00ee7ead4dfd5b949d62be9198b3",
+    "configs/video-extractors.toml": "3fe6c1daeb84ae48c5ac2301d37b16e32014fc8f487a60a89e710d434f688ad0",
+    "configs/video-weights.json": "ce638edb3e07bc48817b09bdb01c0e7d64a3630ecf9e7fc1ec6f31190a444392",
+    "src/video_event_highlights/features/resources.py": "5c92c676fb0edabf8ddd632886d55e6ad730dc5a33233af38a4abfad2099c429",
+    "src/video_event_highlights/models/temporal_transformer.py": "12c42d2e24ec21aac2f63d6de8c27d2e3c49b085e77207ad04bd8cff548cd558"
+  },
+  "note": "Provenance collected immediately after measured run; reports remain local",
+  "python": "3.12.10",
+  "torch": "2.14.1+cu126",
+  "torchvision": "0.29.1+cu126",
+  "weights": {
+    "resnet18": {
+      "bytes": 46830571,
+      "path": ".cache/weights/resnet18-f37072fd.pth",
+      "recipe": "ResNet18_Weights.IMAGENET1K_V1",
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+    },
+    "video_models": {
+      "slowfast_r50": {
+        "bytes": 277138115,
+        "path": ".cache/weights/SLOWFAST_8x8_R50.pyth",
+        "sha256": "454f39e1c1f985df2bee2aa27887ed53ff56e74ed8b8cca11203a1a1264d7cc2",
+        "url": "https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOWFAST_8x8_R50.pyth"
+      },
+      "x3d_s": {
+        "bytes": 30779313,
+        "path": ".cache/weights/X3D_S.pyth",
+        "sha256": "26b95f1605d49650b54049db40ba3a56e023b86b58c3b3e0e10e0992a9c8682f",
+        "url": "https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/X3D_S.pyth"
+      }
+    }
+  }
+}

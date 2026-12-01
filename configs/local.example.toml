@@ -1,0 +1,7 @@
+# Path reference only; the configuration loader is not implemented yet.
+# Relative paths refer to the repository root.
+[paths]
+data_root = "data"
+soccernet_root = "SoccerNet"
+cache_root = ".cache"
+output_root = "outputs"

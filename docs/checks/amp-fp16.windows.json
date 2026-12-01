@@ -1,0 +1,212 @@
+{
+  "config": {
+    "artifact_limit_bytes": 268435456,
+    "batch_size": 1,
+    "cpu_threads": 2,
+    "decoder_threads": 1,
+    "device_results_by_family": {
+      "slowfast_r50": true,
+      "x3d_s": false
+    },
+    "duration_seconds": 60,
+    "embedding_atol": 1e-06,
+    "embedding_rtol": 1e-05,
+    "experiment_id": "o06-amp-fp16-v1",
+    "factor": "precision",
+    "families": [
+      "x3d_s",
+      "slowfast_r50"
+    ],
+    "hypothesis": "CUDA autocast FP16 for extractor; FP32 aggregation and head",
+    "label_prefix": "o06",
+    "maximum_cuda_allocation_bytes": 4294967296,
+    "maximum_first_scores_extra_seconds": 0.1,
+    "maximum_first_scores_ratio": 1.2,
+    "minimum_faster_pairs": 2,
+    "minimum_median_speedup": 1.05,
+    "native_batch_by_family": {
+      "slowfast_r50": 1,
+      "x3d_s": 2
+    },
+    "orders": [
+      [
+        "baseline",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "baseline"
+      ],
+      [
+        "baseline",
+        "candidate"
+      ]
+    ],
+    "precision": "float32",
+    "quality_gate": "strict FP32 parity reported as diagnostic; adoption requires trained-head validation",
+    "repeats": 3,
+    "report_name": "amp-fp16.windows.json",
+    "schema_version": 1,
+    "score_atol": 1e-05,
+    "seed": 42,
+    "start_seconds": 2308.631,
+    "transfer_block_size": 32,
+    "wall_limit_seconds": 540
+  },
+  "decisions": {
+    "slowfast_r50": {
+      "accepted_for_fp32_path": false,
+      "baseline_median_seconds": 29.458537800004706,
+      "baseline_seconds": [
+        29.541931099956855,
+        29.30809910001699,
+        29.458537800004706
+      ],
+      "candidate_median_seconds": 26.144635599979665,
+      "candidate_seconds": [
+        26.7897726999945,
+        26.144635599979665,
+        26.13361860002624
+      ],
+      "faster_pairs": 3,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 2.7820976999937557,
+        "candidate": 2.691289799986407
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": false,
+      "reason": "exploratory precision pilot; trained-head quality evaluation pending",
+      "speed_passed": true,
+      "speedup": 1.1267526635570173
+    },
+    "x3d_s": {
+      "accepted_for_fp32_path": false,
+      "baseline_median_seconds": 14.516372599988244,
+      "baseline_seconds": [
+        14.421855400025379,
+        14.61793360003503,
+        14.516372599988244
+      ],
+      "candidate_median_seconds": 15.274381900031585,
+      "candidate_seconds": [
+        15.310039600008167,
+        14.385499899974093,
+        15.274381900031585
+      ],
+      "faster_pairs": 1,
+      "first_window_scores_median_seconds_excluding_imports": {
+        "baseline": 1.0884366999962367,
+        "candidate": 1.2774706999771297
+      },
+      "latency_passed": true,
+      "memory_passed": true,
+      "parity_passed": false,
+      "reason": "exploratory precision pilot; trained-head quality evaluation pending",
+      "speed_passed": false,
+      "speedup": 0.9503738151236238
+    }
+  },
+  "mlflow_run_id": "d125dc004db34051b5437164886891d1",
+  "quality_scope": "all reference embeddings and diagnostic scores; no trained3D event-quality claim",
+  "runs": [
+    {
+      "family": "x3d_s",
+      "label": "o06-x3d_s-r0-baseline",
+      "repeat": 0,
+      "report": "docs/checks/o06-x3d_s-r0-baseline.json",
+      "seconds": 14.421855400025379,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o06-x3d_s-r0-candidate",
+      "repeat": 0,
+      "report": "docs/checks/o06-x3d_s-r0-candidate.json",
+      "seconds": 15.310039600008167,
+      "variant": "candidate"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o06-x3d_s-r1-candidate",
+      "repeat": 1,
+      "report": "docs/checks/o06-x3d_s-r1-candidate.json",
+      "seconds": 14.385499899974093,
+      "variant": "candidate"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o06-x3d_s-r1-baseline",
+      "repeat": 1,
+      "report": "docs/checks/o06-x3d_s-r1-baseline.json",
+      "seconds": 14.61793360003503,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o06-x3d_s-r2-baseline",
+      "repeat": 2,
+      "report": "docs/checks/o06-x3d_s-r2-baseline.json",
+      "seconds": 14.516372599988244,
+      "variant": "baseline"
+    },
+    {
+      "family": "x3d_s",
+      "label": "o06-x3d_s-r2-candidate",
+      "repeat": 2,
+      "report": "docs/checks/o06-x3d_s-r2-candidate.json",
+      "seconds": 15.274381900031585,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o06-slowfast_r50-r0-baseline",
+      "repeat": 0,
+      "report": "docs/checks/o06-slowfast_r50-r0-baseline.json",
+      "seconds": 29.541931099956855,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o06-slowfast_r50-r0-candidate",
+      "repeat": 0,
+      "report": "docs/checks/o06-slowfast_r50-r0-candidate.json",
+      "seconds": 26.7897726999945,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o06-slowfast_r50-r1-candidate",
+      "repeat": 1,
+      "report": "docs/checks/o06-slowfast_r50-r1-candidate.json",
+      "seconds": 26.144635599979665,
+      "variant": "candidate"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o06-slowfast_r50-r1-baseline",
+      "repeat": 1,
+      "report": "docs/checks/o06-slowfast_r50-r1-baseline.json",
+      "seconds": 29.30809910001699,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o06-slowfast_r50-r2-baseline",
+      "repeat": 2,
+      "report": "docs/checks/o06-slowfast_r50-r2-baseline.json",
+      "seconds": 29.458537800004706,
+      "variant": "baseline"
+    },
+    {
+      "family": "slowfast_r50",
+      "label": "o06-slowfast_r50-r2-candidate",
+      "repeat": 2,
+      "report": "docs/checks/o06-slowfast_r50-r2-candidate.json",
+      "seconds": 26.13361860002624,
+      "variant": "candidate"
+    }
+  ],
+  "test_used": false,
+  "wall_seconds": 261.7820000000065
+}

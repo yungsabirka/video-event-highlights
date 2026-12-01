@@ -1,0 +1,7 @@
+{
+  "runtime_cap_seconds": 7200,
+  "cache_cap_bytes": 536870912,
+  "head_batch_size": 64,
+  "max_epochs": 40,
+  "patience": 8
+}

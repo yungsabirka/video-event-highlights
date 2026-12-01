@@ -1,0 +1,182 @@
+{
+  "mode": "legacy",
+  "output": "outputs\\acceleration-legacy-60s",
+  "process_wall_seconds": 27.104922600032296,
+  "process_real_time_factor": 0.4517487100005383,
+  "file_cache_state": "uncontrolled; validation source previously read; no persisted feature cache",
+  "startup": "fresh Python process; pretrained weights read in that process",
+  "test_used": false,
+  "cpu_temperature_max_c": 74.87501,
+  "gpu_temperature_max_c": 47.0,
+  "telemetry": [
+    {
+      "elapsed_seconds": 0.0836418000399135,
+      "cpu_c": 63.0000076,
+      "gpu_c": 45.0,
+      "gpu_memory_mib": 676.0
+    },
+    {
+      "elapsed_seconds": 5.148453300003894,
+      "cpu_c": 62.7500076,
+      "gpu_c": 45.0,
+      "gpu_memory_mib": 627.0
+    },
+    {
+      "elapsed_seconds": 10.209494600014295,
+      "cpu_c": 69.62501,
+      "gpu_c": 46.0,
+      "gpu_memory_mib": 946.0
+    },
+    {
+      "elapsed_seconds": 15.34781450004084,
+      "cpu_c": 68.75001,
+      "gpu_c": 46.0,
+      "gpu_memory_mib": 927.0
+    },
+    {
+      "elapsed_seconds": 20.422723499999847,
+      "cpu_c": 74.87501,
+      "gpu_c": 47.0,
+      "gpu_memory_mib": 913.0
+    },
+    {
+      "elapsed_seconds": 25.495031700003892,
+      "cpu_c": 71.62501,
+      "gpu_c": 46.0,
+      "gpu_memory_mib": 912.0
+    }
+  ],
+  "inference": {
+    "analysis_end_ms": 2368631,
+    "analysis_start_ms": 2308631,
+    "checkpoint_sha256": "d212d2d7256ecc2ea9847de4437afd1863ab45fdb1b3da5eaab718b1d9156138",
+    "classes": [
+      "Goal",
+      "Substitution",
+      "Corner",
+      "Shots on target"
+    ],
+    "clips": [
+      {
+        "actual_duration_ms": 61000,
+        "end_ms": 2374631.0,
+        "event_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "file": "clip-001.mp4",
+        "start_ms": 2313631.0
+      }
+    ],
+    "config_sha256": "cdafa8dfdaee8240fed422e29d020bfe7bb672469d1ed05b6befdc0bd3c67525",
+    "context_bounds": "full_source_video_may_extend_beyond_analysis_range",
+    "decoded_frames": 15531,
+    "elapsed_seconds": 15.807017899991479,
+    "end_to_end_seconds": 20.207494499976747,
+    "events": [
+      {
+        "class": "Goal",
+        "score": 0.3523437976837158,
+        "timestamp_ms": 2323631.0
+      },
+      {
+        "class": "Shots on target",
+        "score": 0.4867592751979828,
+        "timestamp_ms": 2323631.0
+      },
+      {
+        "class": "Shots on target",
+        "score": 0.20390798151493073,
+        "timestamp_ms": 2327631.0
+      },
+      {
+        "class": "Shots on target",
+        "score": 0.15159684419631958,
+        "timestamp_ms": 2332631.0
+      },
+      {
+        "class": "Goal",
+        "score": 0.29364070296287537,
+        "timestamp_ms": 2336631.0
+      },
+      {
+        "class": "Shots on target",
+        "score": 0.26523756980895996,
+        "timestamp_ms": 2336631.0
+      },
+      {
+        "class": "Goal",
+        "score": 0.26428574323654175,
+        "timestamp_ms": 2343631.0
+      },
+      {
+        "class": "Shots on target",
+        "score": 0.22194164991378784,
+        "timestamp_ms": 2345631.0
+      },
+      {
+        "class": "Goal",
+        "score": 0.1593857854604721,
+        "timestamp_ms": 2347631.0
+      },
+      {
+        "class": "Substitution",
+        "score": 0.36871084570884705,
+        "timestamp_ms": 2352631.0
+      },
+      {
+        "class": "Goal",
+        "score": 0.2770332992076874,
+        "timestamp_ms": 2360631.0
+      },
+      {
+        "class": "Shots on target",
+        "score": 0.361169695854187,
+        "timestamp_ms": 2361631.0
+      },
+      {
+        "class": "Goal",
+        "score": 0.18760840594768524,
+        "timestamp_ms": 2364631.0
+      }
+    ],
+    "extracted_frames": 848,
+    "ok": true,
+    "peak_cuda_allocated_bytes": 135390720,
+    "peak_retained_rgb_frames": 16,
+    "prototype": "trained_on_64_windows_not_final_quality",
+    "real_time_factor": 0.33679157499961243,
+    "reused_frames": 0,
+    "sequential_decode": false,
+    "thresholds": [
+      0.15,
+      0.2,
+      0.45,
+      0.15
+    ],
+    "timing_scope": "function entry through export and local tracking; excludes Python imports/process startup",
+    "timing_seconds": {
+      "decode": 8.051466699922457,
+      "export": 2.456183800008148,
+      "extract": 2.7281818000483327,
+      "head": 0.04417249996913597,
+      "postprocess": 0.00014899997040629387,
+      "startup": 0.6450395999709144,
+      "transform": 2.5253610999207012
+    },
+    "video": "D:\\ML\\Pycharm\\video-event-highlights\\SoccerNet\\videos-224p\\germany_bundesliga\\2014-2015\\2015-05-02 - 16-30 Hoffenheim 1 - 1 Dortmund\\2_224p.mkv",
+    "video_duration_ms": 2786003,
+    "windows": 53
+  }
+}

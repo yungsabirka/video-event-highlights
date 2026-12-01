@@ -1,0 +1,100 @@
+{
+  "experiment_id": "o01-spatial-reuse-v1",
+  "raw_results": "docs\\checks\\spatial-reuse.windows.json",
+  "raw_results_sha256": "1c3a742a6e27c66e08170ef1a9d715ce76ec3406031cec0179c189343bcc4fbf",
+  "models": [
+    {
+      "family": "slowfast_r50",
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 51.27130480000051,
+      "baseline_seconds": [
+        50.985143399972,
+        51.27130480000051,
+        52.64509359997464
+      ],
+      "candidate_median_seconds": 35.422323899983894,
+      "candidate_seconds": [
+        35.422323899983894,
+        35.916968300007284,
+        34.96462510002311
+      ],
+      "faster_pairs": 3,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speedup": 1.4474291676843885,
+      "time_reduction_percent": 30.911990560490786,
+      "embedding_bitwise_equal_all_pairs": true,
+      "score_bitwise_equal_all_pairs": true,
+      "variant_stats": {
+        "baseline": {
+          "transform_median_seconds": 20.104635100462474,
+          "peak_rss_median_bytes": 1330036736,
+          "first_window_scores_median_seconds_excluding_process_imports": 4.083826799993403,
+          "cache": null
+        },
+        "candidate": {
+          "transform_median_seconds": 5.763983699900564,
+          "peak_rss_median_bytes": 1259016192,
+          "first_window_scores_median_seconds_excluding_process_imports": 3.216000400017947,
+          "cache": {
+            "peak_cached_bytes": 41680896,
+            "reused_frames": 5333,
+            "transformed_frames": 1451
+          }
+        }
+      }
+    },
+    {
+      "family": "x3d_s",
+      "accepted_for_fp32_path": true,
+      "baseline_median_seconds": 23.273815000022296,
+      "baseline_seconds": [
+        23.00902319996385,
+        23.959636199986562,
+        23.273815000022296
+      ],
+      "candidate_median_seconds": 16.860373999981675,
+      "candidate_seconds": [
+        16.854751400009263,
+        17.431500900012907,
+        16.860373999981675
+      ],
+      "faster_pairs": 3,
+      "parity_passed": true,
+      "reason": "repeatable speedup and parity passed",
+      "speedup": 1.3803854528996564,
+      "time_reduction_percent": 27.55646635514838,
+      "embedding_bitwise_equal_all_pairs": true,
+      "score_bitwise_equal_all_pairs": true,
+      "variant_stats": {
+        "baseline": {
+          "transform_median_seconds": 6.540494100248907,
+          "peak_rss_median_bytes": 1101996032,
+          "first_window_scores_median_seconds_excluding_process_imports": 1.5604084000224248,
+          "cache": null
+        },
+        "candidate": {
+          "transform_median_seconds": 0.9334756001480855,
+          "peak_rss_median_bytes": 1097072640,
+          "first_window_scores_median_seconds_excluding_process_imports": 1.2585384999983944,
+          "cache": {
+            "peak_cached_bytes": 5167344,
+            "reused_frames": 2456,
+            "transformed_frames": 300
+          }
+        }
+      }
+    }
+  ],
+  "tests_passed": 44,
+  "cpu_observation_peak_c": 84.125,
+  "cpu_observation_scope": "entire serial experiment including startup and pauses,2s; not temperature maxima guaranteed between samples",
+  "gpu_sampled_peak_c": 56.0,
+  "cpu_samples": 217,
+  "validation_scope": "one60s validation segment,3 fresh-process pairs/model; all212 subclip embeddings/run and53 window scores; diagnostic3D heads, no sport AP/F1 measurement",
+  "test_used": false,
+  "adopted_profile": "configs/video-preprocessing.toml",
+  "adopted_profile_sha256": "aa6c1b2ee41fb991de658301c45d0a01aa154863b79b3fb1399145310608ad43",
+  "adoption_scope": "default3D benchmark/native preprocessing profile; old content-addressed pilot caches unmodified; expanded training launcher will use this module with new provenance",
+  "post_measurement_changes": "only adopted-profile selection and explicit BooleanOptionalAction reference override; spatial preprocessing computation unchanged"
+}

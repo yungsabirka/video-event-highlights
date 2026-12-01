@@ -1,0 +1,18 @@
+{
+  "runtime_cap_seconds": 600,
+  "cache_cap_bytes": 33554432,
+  "seed": 42,
+  "cpu_threads": 1,
+  "decoder_threads": 1,
+  "warmup_steps": 1,
+  "measured_steps": 3,
+  "end_to_end_steps": 2,
+  "clip_frames": 100,
+  "sample_interval_ms": 480,
+  "first_sample_ms": 60000,
+  "resize_wh": [398, 224],
+  "max_timestamp_error_ms": 40,
+  "cases": ["fp32", "fp16"],
+  "batch_size": 1,
+  "overlap_frames_for_projection": 50
+}

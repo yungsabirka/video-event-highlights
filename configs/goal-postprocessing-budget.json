@@ -1,0 +1,15 @@
+{
+  "runtime_cap_seconds": 3600,
+  "cache_cap_bytes": 33554432,
+  "expected_active_minutes": [10, 40],
+  "threads": 1,
+  "variants": {
+    "control": {"smooth_radius": 1, "peak_radius": 0, "radius_ms": 4000, "method": "hard"},
+    "no_smoothing": {"smooth_radius": 0, "peak_radius": 0, "radius_ms": 4000, "method": "hard"},
+    "smooth5": {"smooth_radius": 2, "peak_radius": 0, "radius_ms": 4000, "method": "hard"},
+    "local_peak3": {"smooth_radius": 1, "peak_radius": 1, "radius_ms": 4000, "method": "hard"},
+    "hard2s": {"smooth_radius": 1, "peak_radius": 0, "radius_ms": 2000, "method": "hard"},
+    "hard6s": {"smooth_radius": 1, "peak_radius": 0, "radius_ms": 6000, "method": "hard"},
+    "linear_soft4s": {"smooth_radius": 1, "peak_radius": 0, "radius_ms": 4000, "method": "linear_soft"}
+  }
+}

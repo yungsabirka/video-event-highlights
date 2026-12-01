@@ -1,0 +1,9 @@
+{
+  "max_absolute_score_difference": 7.450580596923828e-07,
+  "score_tolerance": 1e-05,
+  "event_classes_times_equal": true,
+  "event_scores_within_tolerance": true,
+  "clips_equal": true,
+  "windows": 53,
+  "test_used": false
+}

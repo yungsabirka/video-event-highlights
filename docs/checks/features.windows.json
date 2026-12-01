@@ -1,0 +1,31 @@
+{
+  "bytes": 3538313,
+  "cache_path": ".cache/features/resnet18/07f2b6865eac26b407fd45e85dda6336d45724c09e7fedd157a98f7ef9ae8311",
+  "device": "cuda",
+  "elapsed_seconds": 24.750138900009915,
+  "eval_mode": true,
+  "frozen": true,
+  "key": "07f2b6865eac26b407fd45e85dda6336d45724c09e7fedd157a98f7ef9ae8311",
+  "mlflow_run_id": "9ab785a81cf4419f8031d0c79977f95e",
+  "ok": true,
+  "reuse_verified": true,
+  "reused": false,
+  "shape": [
+    16,
+    512
+  ],
+  "shards_unchanged_on_reuse": true,
+  "splits": {
+    "train": {
+      "recomputed_first_identical": true,
+      "windows": 64
+    },
+    "valid": {
+      "recomputed_first_identical": true,
+      "windows": 32
+    }
+  },
+  "test_used": false,
+  "tests_passed": 25,
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+}

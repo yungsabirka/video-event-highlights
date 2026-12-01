@@ -1,0 +1,124 @@
+{
+  "best_epoch": 98,
+  "best_valid_bce": 0.3025107979774475,
+  "cache_key": "07f2b6865eac26b407fd45e85dda6336d45724c09e7fedd157a98f7ef9ae8311",
+  "checkpoint_reload_ok": true,
+  "cuda_peak_allocated_bytes": 67410944,
+  "device": "cuda",
+  "elapsed_seconds_including_tracking_and_overfit": 8.860127399966586,
+  "epochs_completed": 100,
+  "frequency_baseline": {
+    "macro_f1": 0.0,
+    "per_class": {
+      "Corner": {
+        "ap": 0.125,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      },
+      "Goal": {
+        "ap": 0.125,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      },
+      "Shots on target": {
+        "ap": 0.21875,
+        "f1": 0.0,
+        "fn": 7,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 7,
+        "tp": 0
+      },
+      "Substitution": {
+        "ap": 0.125,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      }
+    },
+    "threshold": 0.5,
+    "window_map": 0.1484375
+  },
+  "initial_train_bce": 0.72215336561203,
+  "last_train_bce": 0.11474977433681488,
+  "memory_scope": "cached_vectors_and_heads_not_ResNet_or_decoding",
+  "ok": true,
+  "overfit": {
+    "final_bce": 0.01899503730237484,
+    "initial_bce": 0.7002819776535034,
+    "samples": 8,
+    "steps": 44
+  },
+  "purpose": "technical_pilot_not_final_quality",
+  "repeat_run_id": "39560256b21b4d7d96921684e11de92b",
+  "repeat_verified": true,
+  "run_id": "5b3bec53108f485aa73e78908447b92e",
+  "seed": 42,
+  "test_used": false,
+  "tests_passed": 29,
+  "train_windows": 64,
+  "valid_windows": 32,
+  "validation": {
+    "macro_f1": 0.35,
+    "per_class": {
+      "Corner": {
+        "ap": 0.875,
+        "f1": 0.6666666666666666,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "support": 4,
+        "tp": 2
+      },
+      "Goal": {
+        "ap": 0.5060876623376623,
+        "f1": 0.4,
+        "fn": 3,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "support": 4,
+        "tp": 1
+      },
+      "Shots on target": {
+        "ap": 0.5737244897959183,
+        "f1": 0.3333333333333333,
+        "fn": 5,
+        "fp": 3,
+        "precision": 0.4,
+        "recall": 0.2857142857142857,
+        "support": 7,
+        "tp": 2
+      },
+      "Substitution": {
+        "ap": 0.3875,
+        "f1": 0.0,
+        "fn": 4,
+        "fp": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4,
+        "tp": 0
+      }
+    },
+    "threshold": 0.5,
+    "window_map": 0.5855780380333951
+  },
+  "work_directory": "runs/pooling/27efba2b2bdb4c689bb05776c52335a3"
+}

@@ -1,0 +1,141 @@
+{
+  "mode": "sequential",
+  "family": "slowfast_r50",
+  "output": "outputs\\o06-slowfast_r50-r0-baseline",
+  "process_wall_seconds": 29.541931099956855,
+  "process_real_time_factor": 0.49236551833261427,
+  "file_cache_state": "uncontrolled; validation source previously read; no persisted feature cache",
+  "startup": "fresh Python process; pretrained weights read in that process",
+  "test_used": false,
+  "cpu_temperature_max_c": 76.62501,
+  "gpu_temperature_max_c": 51.0,
+  "inference_peak_working_set_bytes": 1201561600,
+  "telemetry": [
+    {
+      "elapsed_seconds": 0.07554659998277202,
+      "cpu_c": 76.62501,
+      "gpu_c": 44.0,
+      "gpu_memory_mib": 558.0
+    },
+    {
+      "elapsed_seconds": 5.135031099955086,
+      "cpu_c": 68.00001,
+      "gpu_c": 43.0,
+      "gpu_memory_mib": 558.0
+    },
+    {
+      "elapsed_seconds": 10.200641899951734,
+      "cpu_c": 72.75001,
+      "gpu_c": 49.0,
+      "gpu_memory_mib": 1033.0
+    },
+    {
+      "elapsed_seconds": 15.291168699972332,
+      "cpu_c": 74.87501,
+      "gpu_c": 50.0,
+      "gpu_memory_mib": 1033.0
+    },
+    {
+      "elapsed_seconds": 20.35169409995433,
+      "cpu_c": 70.50001,
+      "gpu_c": 51.0,
+      "gpu_memory_mib": 1033.0
+    },
+    {
+      "elapsed_seconds": 25.416329199972097,
+      "cpu_c": 72.37501,
+      "gpu_c": 51.0,
+      "gpu_memory_mib": 1033.0
+    }
+  ],
+  "inference": {
+    "analysis_end_ms": 2368631,
+    "analysis_start_ms": 2308631,
+    "decoded_frames": 1513,
+    "decoder": "sequential",
+    "device_results": true,
+    "end_to_end_seconds": 23.023418300028425,
+    "export_policy": "fixed_entire_analysed_interval_NOT_model_highlights",
+    "family": "slowfast_r50",
+    "first_scores_seconds_excluding_imports": 2.927280800009612,
+    "head": "random_seed42_diagnostic_NOT_trained_event_detector",
+    "implementation_sha256": {
+      "scripts/benchmark_video_path.py": "9889d1756137f3ad2cf2cba531cfbbe418bff4383b4fe78057693a5396c52bfe",
+      "src/video_event_highlights/features/video_models.py": "9a9e600c51a133f828b228ff1432fe204b7210c20384440cc7dc8e28b935becf",
+      "src/video_event_highlights/video/sequential.py": "6e352feb51f81692251565f913b6cbfb92b8cb31ade6ad6e549f79fce4735aa0"
+    },
+    "native_batch_size": 1,
+    "ok": true,
+    "peak_cuda_allocated_bytes": 293220864,
+    "peak_process_working_set_bytes": 1201561600,
+    "peak_retained_rgb_frames": 266,
+    "precision": "fp32",
+    "preprocessing_profile_sha256": "66dd92188eb2c6de1f7c5158bf2f4f8658fcee7f3c07e55f9845f9f8818d28a0",
+    "quality_evaluated": false,
+    "real_time_factor": 0.38372363833380707,
+    "recipe": {
+      "batch_size": 1,
+      "device": "cuda",
+      "dtype": "float32",
+      "mean": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "schema_version": 1,
+      "slowfast_r50": {
+        "alpha": 4,
+        "crop": 256,
+        "feature_dim": 2304,
+        "frames": 32,
+        "reference_fps": 30,
+        "sampling_rate": 2
+      },
+      "std": [
+        0.225,
+        0.225,
+        0.225
+      ],
+      "subclips": 4,
+      "window_policy": "evenly_spaced_native_subclips_within_8s",
+      "windows_per_split": 1,
+      "x3d_s": {
+        "crop": 182,
+        "feature_dim": 2048,
+        "frames": 13,
+        "reference_fps": 30,
+        "sampling_rate": 6
+      }
+    },
+    "spatial_cache": {
+      "peak_cached_bytes": 41680896,
+      "reused_frames": 5333,
+      "transformed_frames": 1451
+    },
+    "spatial_reuse": true,
+    "subclips_per_window": 4,
+    "test_used": false,
+    "timing_note": "device extract timer measures enqueue; waits accounted in transfer/validation; compare complete process wall time",
+    "timing_seconds": {
+      "decode": 2.564100899908226,
+      "export_and_full_decode_verification": 2.1822876000078395,
+      "extract": 10.719281499332283,
+      "head": 0.06316919991513714,
+      "postprocess": 0.00022059999173507094,
+      "result_transfer_and_validation": 0.36211770004592836,
+      "startup": 1.1053981000441127,
+      "transform": 5.685200600128155
+    },
+    "transfer_block_size": 32,
+    "transfer_counters": {
+      "feature_downloads": 8,
+      "head_feature_uploads": 0,
+      "score_downloads": 8
+    },
+    "video": "D:\\ML\\Pycharm\\video-event-highlights\\SoccerNet\\videos-224p\\germany_bundesliga\\2014-2015\\2015-05-02 - 16-30 Hoffenheim 1 - 1 Dortmund\\2_224p.mkv",
+    "video_height": 224,
+    "video_width": 398,
+    "weights_sha256": "454f39e1c1f985df2bee2aa27887ed53ff56e74ed8b8cca11203a1a1264d7cc2",
+    "windows": 53
+  }
+}

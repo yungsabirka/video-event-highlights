@@ -1,0 +1,16 @@
+{
+  "runtime_cap_seconds": 7200,
+  "cache_cap_bytes": 4294967296,
+  "seed": 42,
+  "train_windows": 512,
+  "calibration_windows": 128,
+  "positive_quotas": [64, 96, 96, 64],
+  "max_train_windows_per_match": 4,
+  "head_lr": 0.0003,
+  "suffix_lr": 0.00001,
+  "effective_batch_size": 16,
+  "max_epochs": 10,
+  "patience": 3,
+  "minimum_mean_sub_corner_AP_gain": 0.05,
+  "maximum_goal_AP_drop": 0.03
+}

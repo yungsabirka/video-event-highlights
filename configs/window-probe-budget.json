@@ -1,0 +1,11 @@
+{
+  "runtime_cap_seconds": 3600,
+  "cache_cap_bytes": 1048576,
+  "seed": 42,
+  "selection_seed": 48,
+  "warmup_steps": 1,
+  "measured_steps": 2,
+  "accumulation_steps": [1, 16],
+  "head_lr": 0.0001,
+  "suffix_lr": 0.00001
+}

@@ -1,0 +1,10 @@
+{
+  "bank_chunk_size": 128,
+  "cache_cap_bytes": 4294967296,
+  "head_batch_size": 16,
+  "learning_rate": 0.001,
+  "max_epochs": 100,
+  "patience": 15,
+  "runtime_cap_seconds": 57600,
+  "seed": 42
+}

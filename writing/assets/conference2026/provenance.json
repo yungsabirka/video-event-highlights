@@ -1,0 +1,58 @@
+{
+  "created_on": "2026-11-16",
+  "new_model_inference": false,
+  "new_training": false,
+  "test_or_confirmation_used": false,
+  "sources_sha256": {
+    "runs/sai-goal-context32/resnet-pooling/context-16/comparison.json": "96d7d289568ccd10e3480d7adff93fa54fed428d704deb940ac7d33e1ccdb76c",
+    "runs/sai-goal-context32/resnet-pooling/context-16/assessment-scores.pt": "0930b68daf7b324482ad57c4206e8b4cbcf2934c07aea3dee1a7bed1a8d3e216",
+    "runs/sai-goal-context32/resnet-pooling/context-32/comparison.json": "742b1bc8fb5bc6eaf853867b7e9b9fe5dac9ffb1099edf2ff4d82d8f4d4242a8",
+    "runs/sai-goal-context32/resnet-pooling/context-32/assessment-scores.pt": "a382682830a8a65381e597b36411cb150195280ce9c991356fda1b920fdf5275",
+    "runs/sai-goal-context32/resnet-transformer/context-16/comparison.json": "2d9b1b099f38f62eba533b98750d79e7c0b0b8bd99c38563e8a75d45b64bdae7",
+    "runs/sai-goal-context32/resnet-transformer/context-16/assessment-scores.pt": "76985d44a190a1fafbb60cd69438dfc2ca7cf960a5a539337eccc7562306c7b8",
+    "runs/sai-goal-context32/resnet-transformer/context-32/comparison.json": "54ef04b8f09d9d9924db05ed75cd19a4b3e81979d75e355076c1f8cbaaf01a66",
+    "runs/sai-goal-context32/resnet-transformer/context-32/assessment-scores.pt": "a80e87f8dfd529f3e92e2fe519879f65c59eecd2f99e6c92969e65b7a465d8ac",
+    "runs/sai-goal-context32/x3d/context-16/comparison.json": "03b9bd8f1274a45ce3468ef85cf8b088912910cc1466c60e080f31ede66754df",
+    "runs/sai-goal-context32/x3d/context-16/assessment-scores.pt": "19c91ad73b14182f95e86fcb34324f3d6d3f5888599895f037c9cde42f301ada",
+    "runs/sai-goal-context32/x3d/context-32/comparison.json": "3e890fd8503da5db942e97b23d312174b2e2a64bf5105f2c30cfedf049c179de",
+    "runs/sai-goal-context32/x3d/context-32/assessment-scores.pt": "8ffa43ac0f2ec09d77827a89da661122a8f9c29350dc6749502e8b94423ed61e",
+    "runs/sai-goal-context32/slowfast/context-16/comparison.json": "ed6183a76c6d9fa9060b497678b9182f36f20e675fc6af67171c20da463ed511",
+    "runs/sai-goal-context32/slowfast/context-16/assessment-scores.pt": "1d08fdcfbdd43921cbbee6c38dd9c840f30aa2acb380d1252792945a9acb4d81",
+    "runs/sai-goal-context32/slowfast/context-32/comparison.json": "3bd8aa2c4d2262abaea00ea9041e210f788adaf0d2d3f613c2e5383bd8bdc4e7",
+    "runs/sai-goal-context32/slowfast/context-32/assessment-scores.pt": "9dae54f95498886341c23b0c8d6a9c2418f5539508d0b5ed7a63ab0e2ee29705",
+    "runs/sai-goal-audio/cache/assessment/0001.pt": "9ffbe041c13406e79c09d872fea3599ea8f9e4a75d31fc8dccb7976ffe56cf08",
+    "runs/sai-goal-speed/fusion/half-1/scores.pt": "95d09db2743875ed18d4c9df66993129572b1a83805784a6f621234c80c4f983",
+    "runs/sai-goal-speed/fusion/half-1/events.json": "281fcf36f9aec3b19d60f2adf20c34ad1c0b330cc070f55197d1a8c9fa02d1eb",
+    "runs/sai-goal-speed/plan.json": "cd3474cfbe957ffb3f9f20952daaf0b613f05db5941277c38348b1fb1dde8e96",
+    "runs/sai-goal-audio/assessment-scores.pt": "f398dc7cca039843e3a3c53b7ec856c9509ab6ab530e976c877e0942f088928b",
+    "runs/sai-quality-scale/additional-validation-plan.json": "191071a140e924a829aabc6c6bf95f19e4e71017499e9aae0e2831d6e9f4d9c4",
+    "SoccerNet/videos-224p/valid.json": "ae77f9599b01318821b10f6047b293bf18b846016835d22a88da2beee90b0360"
+  },
+  "example": {
+    "video": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland/1_224p.mkv",
+    "match": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+    "half": 1,
+    "annotation_seconds": 2888.646,
+    "goal_window": {
+      "index": 2885,
+      "start_seconds": 2885.0,
+      "end_seconds": 2893.0
+    },
+    "background_window": {
+      "index": 2845,
+      "start_seconds": 2845.0,
+      "end_seconds": 2853.0
+    },
+    "spectrogram_display": "uint8 / 2.55 - 100; approximate dB after clipping/quantization",
+    "prediction_model": "SlowFast 16s from existing speed benchmark, not H01 32s",
+    "detected_seconds": 2889.0,
+    "absolute_error_seconds": 0.35399999999981446,
+    "clip_start_seconds": 2879.0,
+    "clip_end_seconds": 2899.0
+  },
+  "method_details": {
+    "fusion_weight_selection": "maximize TP under <=1 FP/match on five development matches; ties fewer FP then smaller audio weight",
+    "reported_threshold_policy": "maximum event F1 on five development matches",
+    "local_tight_ap": "11-point interpolated AP at radii 0.5,1,1.5,2,2.5 seconds, normalized trapezoidal integral"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "health_status": 200,
+  "host": "127.0.0.1",
+  "ok": true,
+  "server_stopped": true,
+  "temporary_port": 51669,
+  "ui_status": 200
+}

@@ -1,0 +1,11 @@
+schema_version = 1
+manifest_dir = "experiments/manifests/soccernet-v1"
+input_config = "configs/resnet18-input.toml"
+weights_config = "configs/resnet18-weights.json"
+cache_root = ".cache/features/resnet18"
+device = "cuda"
+frame_batch_size = 8
+feature_dim = 512
+dtype = "float32"
+seed = 42
+cpu_threads = 2

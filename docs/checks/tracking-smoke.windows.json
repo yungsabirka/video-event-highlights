@@ -1,0 +1,61 @@
+{
+  "compared_fields": [
+    "execution_sha256",
+    "input_tensor_sha256",
+    "losses",
+    "diagnostic_validation_bce",
+    "checkpoint_inference_equal",
+    "checkpoint_optimizer_rng_resume_equal",
+    "checkpoint_step",
+    "mlflow_artifact_reload_equal"
+  ],
+  "ok": true,
+  "repeat_identical": true,
+  "research_models_trained": false,
+  "runs": [
+    {
+      "checkpoint_inference_equal": true,
+      "checkpoint_optimizer_rng_resume_equal": true,
+      "checkpoint_step": 3,
+      "diagnostic_validation_bce": 0.775774359703064,
+      "execution_sha256": "d9108a064fb7420ded1da8db9877e13b5626c45b6a9075e948dbb94665890aa0",
+      "input_tensor_sha256": "b11deea7c34e7ca9a8b578771fb7fbcf3ec97b3825e6abb455c24149dd269f8f",
+      "losses": [
+        0.6752244234085083,
+        0.6626466512680054,
+        0.661366879940033
+      ],
+      "mlflow_artifact_reload_equal": true,
+      "ok": true,
+      "purpose": "infrastructure_smoke_not_model_comparison",
+      "research_models_trained": false,
+      "run_config_sha256": "7c3cbc7e929b74c533b7bfa5d3a2c75032eacbdff75ad3086fe0a484231e6f97",
+      "run_id": "8d18d2043ad24ad7b3d4cdf072a079ef",
+      "test_used": false,
+      "tracking_backend": "local_sqlite"
+    },
+    {
+      "checkpoint_inference_equal": true,
+      "checkpoint_optimizer_rng_resume_equal": true,
+      "checkpoint_step": 3,
+      "diagnostic_validation_bce": 0.775774359703064,
+      "execution_sha256": "d9108a064fb7420ded1da8db9877e13b5626c45b6a9075e948dbb94665890aa0",
+      "input_tensor_sha256": "b11deea7c34e7ca9a8b578771fb7fbcf3ec97b3825e6abb455c24149dd269f8f",
+      "losses": [
+        0.6752244234085083,
+        0.6626466512680054,
+        0.661366879940033
+      ],
+      "mlflow_artifact_reload_equal": true,
+      "ok": true,
+      "purpose": "infrastructure_smoke_not_model_comparison",
+      "research_models_trained": false,
+      "run_config_sha256": "7c3cbc7e929b74c533b7bfa5d3a2c75032eacbdff75ad3086fe0a484231e6f97",
+      "run_id": "8cfcbb9b55004f289edc104868b703ff",
+      "test_used": false,
+      "tracking_backend": "local_sqlite"
+    }
+  ],
+  "test_used": false,
+  "tests_passed": 22
+}

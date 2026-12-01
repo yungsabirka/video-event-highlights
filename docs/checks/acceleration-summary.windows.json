@@ -1,0 +1,56 @@
+{
+  "requirement": "new-video process wall time including initialization, analysis, export, export full-decode verification <= analysed video duration",
+  "short_process_speedup": 1.7166615350361665,
+  "short_window_analysis_speedup": 7.610984125071051,
+  "short_score_equivalence": {
+    "max_absolute_score_difference": 7.450580596923828e-07,
+    "score_tolerance": 1e-05,
+    "event_classes_times_equal": true,
+    "event_scores_within_tolerance": true,
+    "clips_equal": true,
+    "windows": 53,
+    "test_used": false
+  },
+  "full_video_seconds": 2786.003,
+  "full_process_seconds": 180.7210352999973,
+  "full_real_time_factor": 0.06486749486630032,
+  "full_faster_than_video": 15.416041610071728,
+  "clips": 23,
+  "exported_seconds": 2610.005,
+  "native_cpu_max_c": 88.25,
+  "gpu_max_c": 53.0,
+  "peak_interpreter_ram_bytes": 1175158784,
+  "peak_torch_cuda_allocation_bytes": 135388672,
+  "peak_retained_rgb_frames": 31,
+  "extracted_frames": 5572,
+  "reused_frames": 38908,
+  "decoded_frames": 69645,
+  "input_video_stream": {
+    "codec_name": "h264",
+    "width": 398,
+    "height": 224,
+    "avg_frame_rate": "25/1"
+  },
+  "full_phase_seconds": {
+    "decode": 36.76181349955732,
+    "export": 86.44408939999994,
+    "extract": 27.206491197051946,
+    "head": 1.8607023014919832,
+    "postprocess": 0.01927859999705106,
+    "startup": 0.5781752999755554,
+    "transform": 16.15709070203593
+  },
+  "test_used": false,
+  "tests_passed": 41,
+  "no_persisted_features_used": true,
+  "limits": "ResNet18 pooling pilot, one validation half, 224p; no X3D/SlowFast speed guarantee or quality conclusion; OS cache uncontrolled",
+  "hardware": "AMD Ryzen 7 4800H, NVIDIA RTX2060 6GB, Windows; torch CPU threads2 / decoder threads1 / FP32 / frame batch8",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "implementation_sha256_at_reporting": {
+    "src/video_event_highlights/video/sequential.py": "6e352feb51f81692251565f913b6cbfb92b8cb31ade6ad6e549f79fce4735aa0",
+    "src/video_event_highlights/inference/reuse.py": "13b2b1ae2d998b8dbd083ca78738d48863e4d4019254de0f3769f32777709ebf",
+    "src/video_event_highlights/inference/pipeline.py": "5d338d8af6861860686a4828a950f7049cee338b03c393e067f5ca569c877b76",
+    "scripts/benchmark_inference.py": "221813fb18f1fd643a361b8bc8caf20a1668fee621402c48c158413e1de12b91"
+  },
+  "implementation_note": "Measurements preceded metadata-only additions (video dimensions/final MLflow timing artifact), decoded_frames delta bookkeeping and benchmark self-contained config generation; extraction/sampling unchanged."
+}

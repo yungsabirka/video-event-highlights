@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="742.68pt" height="294.48pt" viewBox="0 0 742.68 294.48" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-11T20:38:03.076839</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 294.48 
+L 742.68 294.48 
+L 742.68 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.3036 157.7736 
+L 230.6124 157.7736 
+Q 239.3172 157.7736 239.3172 154.4472 
+L 239.3172 73.5048 
+Q 239.3172 70.1784 230.6124 70.1784 
+L 33.3036 70.1784 
+Q 24.5988 70.1784 24.5988 73.5048 
+L 24.5988 154.4472 
+Q 24.5988 157.7736 33.3036 157.7736 
+z
+" clip-path="url(#p15589a0438)" style="fill: #245b91; fill-opacity: 0.047059; stroke: #245b91; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 33.3036 240.9336 
+L 230.6124 240.9336 
+Q 239.3172 240.9336 239.3172 237.6072 
+L 239.3172 201.0168 
+Q 239.3172 197.6904 230.6124 197.6904 
+L 33.3036 197.6904 
+Q 24.5988 197.6904 24.5988 201.0168 
+L 24.5988 237.6072 
+Q 24.5988 240.9336 33.3036 240.9336 
+z
+" clip-path="url(#p15589a0438)" style="fill: #245b91; fill-opacity: 0.047059; stroke: #245b91; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 272.6856 157.7736 
+L 469.9944 157.7736 
+Q 478.6992 157.7736 478.6992 154.4472 
+L 478.6992 73.5048 
+Q 478.6992 70.1784 469.9944 70.1784 
+L 272.6856 70.1784 
+Q 263.9808 70.1784 263.9808 73.5048 
+L 263.9808 154.4472 
+Q 263.9808 157.7736 272.6856 157.7736 
+z
+" clip-path="url(#p15589a0438)" style="fill: #bd6229; fill-opacity: 0.047059; stroke: #bd6229; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 272.6856 240.9336 
+L 469.9944 240.9336 
+Q 478.6992 240.9336 478.6992 237.6072 
+L 478.6992 201.0168 
+Q 478.6992 197.6904 469.9944 197.6904 
+L 272.6856 197.6904 
+Q 263.9808 197.6904 263.9808 201.0168 
+L 263.9808 237.6072 
+Q 263.9808 240.9336 272.6856 240.9336 
+z
+" clip-path="url(#p15589a0438)" style="fill: #bd6229; fill-opacity: 0.047059; stroke: #bd6229; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 512.0676 157.7736 
+L 709.3764 157.7736 
+Q 718.0812 157.7736 718.0812 154.4472 
+L 718.0812 73.5048 
+Q 718.0812 70.1784 709.3764 70.1784 
+L 512.0676 70.1784 
+Q 503.3628 70.1784 503.3628 73.5048 
+L 503.3628 154.4472 
+Q 503.3628 157.7736 512.0676 157.7736 
+z
+" clip-path="url(#p15589a0438)" style="fill: #287452; fill-opacity: 0.047059; stroke: #287452; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 512.0676 240.9336 
+L 709.3764 240.9336 
+Q 718.0812 240.9336 718.0812 237.6072 
+L 718.0812 201.0168 
+Q 718.0812 197.6904 709.3764 197.6904 
+L 512.0676 197.6904 
+Q 503.3628 197.6904 503.3628 201.0168 
+L 503.3628 237.6072 
+Q 503.3628 240.9336 512.0676 240.9336 
+z
+" clip-path="url(#p15589a0438)" style="fill: #287452; fill-opacity: 0.047059; stroke: #287452; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="371.34" y="25.272" transform="rotate(-0 371.34 25.272)">Відокремлення цілих відеозаписів до формування кліпів</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(70.61925 95.488734)">Навчальна частина</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(131.958 109.891078)"/>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(108.65175 124.294359)">Відео A</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(108.639563 138.697641)">Відео B</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 131.958 165.871819 
+Q 131.958 177.731925 131.958 187.579569 
+" style="fill: none; stroke: #245b91; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 134.358 182.779569 
+L 131.958 187.579569 
+L 129.558 182.779569 
+" style="fill: none; stroke: #245b91; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(98.585031 215.568348)">Кліпи лише</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(73.015188 228.771355)">зі своїх відеозаписів</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(305.549063 102.690844)">Валідаційна частина</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(371.34 117.093188)"/>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(347.948438 131.496469)">Відео C</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 371.34 165.871819 
+Q 371.34 177.731925 371.34 187.579569 
+" style="fill: none; stroke: #bd6229; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 373.74 182.779569 
+L 371.34 187.579569 
+L 368.94 182.779569 
+" style="fill: none; stroke: #bd6229; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(337.967031 215.568348)">Кліпи лише</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(312.397188 228.771355)">зі своїх відеозаписів</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(558.266062 102.690375)">Тестова частина</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(610.722 117.092719)"/>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(586.900125 131.496)">Відео D</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 610.722 165.871819 
+Q 610.722 177.731925 610.722 187.579569 
+" style="fill: none; stroke: #287452; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 613.122 182.779569 
+L 610.722 187.579569 
+L 608.322 182.779569 
+" style="fill: none; stroke: #287452; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(577.349031 215.568348)">Кліпи лише</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #182635" transform="translate(551.779188 228.771355)">зі своїх відеозаписів</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="371.34" y="276.138" transform="rotate(-0 371.34 276.138)">Пов’язані записи одного джерела або сеансу також потребують спільного групування.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p15589a0438">
+   <rect x="8.64" y="8.64" width="725.4" height="277.2"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,2 @@
+# Full local MLflow package, including SQLite tracking and browser UI.
+mlflow==3.18.0

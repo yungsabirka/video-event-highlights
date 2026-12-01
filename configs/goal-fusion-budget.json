@@ -1,0 +1,11 @@
+{
+  "runtime_cap_seconds": 7200,
+  "cache_cap_bytes": 16777216,
+  "head_batch_size": 64,
+  "expert_batch_size": 16,
+  "max_epochs": 100,
+  "patience": 15,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "hidden_dim": 8
+}

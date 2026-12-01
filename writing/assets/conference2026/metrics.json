@@ -1,0 +1,178 @@
+[
+  {
+    "model": "resnet-pooling",
+    "label": "ResNet + pooling",
+    "context": 16,
+    "mode": "video_only",
+    "fn": 11,
+    "fp": 16,
+    "tp": 5,
+    "f1": 0.2702702702702703,
+    "ap": 0.35208249154716276
+  },
+  {
+    "model": "resnet-pooling",
+    "label": "ResNet + pooling",
+    "context": 16,
+    "mode": "video_plus_audio",
+    "fn": 3,
+    "fp": 5,
+    "tp": 13,
+    "f1": 0.7647058823529411,
+    "ap": 0.6039957227749315
+  },
+  {
+    "model": "resnet-pooling",
+    "label": "ResNet + pooling",
+    "context": 32,
+    "mode": "video_only",
+    "fn": 4,
+    "fp": 9,
+    "tp": 12,
+    "f1": 0.6486486486486487,
+    "ap": 0.46652873641510006
+  },
+  {
+    "model": "resnet-pooling",
+    "label": "ResNet + pooling",
+    "context": 32,
+    "mode": "video_plus_audio",
+    "fn": 2,
+    "fp": 1,
+    "tp": 14,
+    "f1": 0.9032258064516129,
+    "ap": 0.6561426693141569
+  },
+  {
+    "model": "resnet-transformer",
+    "label": "ResNet + Transformer",
+    "context": 16,
+    "mode": "video_only",
+    "fn": 11,
+    "fp": 13,
+    "tp": 5,
+    "f1": 0.29411764705882354,
+    "ap": 0.13222629230801528
+  },
+  {
+    "model": "resnet-transformer",
+    "label": "ResNet + Transformer",
+    "context": 16,
+    "mode": "video_plus_audio",
+    "fn": 4,
+    "fp": 4,
+    "tp": 12,
+    "f1": 0.75,
+    "ap": 0.6265619606722181
+  },
+  {
+    "model": "resnet-transformer",
+    "label": "ResNet + Transformer",
+    "context": 32,
+    "mode": "video_only",
+    "fn": 6,
+    "fp": 17,
+    "tp": 10,
+    "f1": 0.46511627906976744,
+    "ap": 0.21397014020379912
+  },
+  {
+    "model": "resnet-transformer",
+    "label": "ResNet + Transformer",
+    "context": 32,
+    "mode": "video_plus_audio",
+    "fn": 3,
+    "fp": 2,
+    "tp": 13,
+    "f1": 0.8387096774193549,
+    "ap": 0.6210091991341992
+  },
+  {
+    "model": "x3d",
+    "label": "X3D-S",
+    "context": 16,
+    "mode": "video_only",
+    "fn": 9,
+    "fp": 7,
+    "tp": 7,
+    "f1": 0.4666666666666667,
+    "ap": 0.2532428063190996
+  },
+  {
+    "model": "x3d",
+    "label": "X3D-S",
+    "context": 16,
+    "mode": "video_plus_audio",
+    "fn": 5,
+    "fp": 4,
+    "tp": 11,
+    "f1": 0.7096774193548387,
+    "ap": 0.5549054862551871
+  },
+  {
+    "model": "x3d",
+    "label": "X3D-S",
+    "context": 32,
+    "mode": "video_only",
+    "fn": 7,
+    "fp": 9,
+    "tp": 9,
+    "f1": 0.5294117647058824,
+    "ap": 0.6195688590091413
+  },
+  {
+    "model": "x3d",
+    "label": "X3D-S",
+    "context": 32,
+    "mode": "video_plus_audio",
+    "fn": 4,
+    "fp": 4,
+    "tp": 12,
+    "f1": 0.75,
+    "ap": 0.6886126626584876
+  },
+  {
+    "model": "slowfast",
+    "label": "SlowFast-R50",
+    "context": 16,
+    "mode": "video_only",
+    "fn": 7,
+    "fp": 1,
+    "tp": 9,
+    "f1": 0.6923076923076923,
+    "ap": 0.636170467941323
+  },
+  {
+    "model": "slowfast",
+    "label": "SlowFast-R50",
+    "context": 16,
+    "mode": "video_plus_audio",
+    "fn": 6,
+    "fp": 1,
+    "tp": 10,
+    "f1": 0.7407407407407407,
+    "ap": 0.6260458607049517
+  },
+  {
+    "model": "slowfast",
+    "label": "SlowFast-R50",
+    "context": 32,
+    "mode": "video_only",
+    "fn": 6,
+    "fp": 3,
+    "tp": 10,
+    "f1": 0.6896551724137931,
+    "ap": 0.5030700204638624
+  },
+  {
+    "model": "slowfast",
+    "label": "SlowFast-R50",
+    "context": 32,
+    "mode": "video_plus_audio",
+    "fn": 5,
+    "fp": 1,
+    "tp": 11,
+    "f1": 0.7857142857142857,
+    "ap": 0.649697032880936
+  }
+]

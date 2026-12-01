@@ -1,0 +1,19 @@
+# Shared deterministic input for frozen ResNet-18 pooling and Transformer caches.
+schema_version = 1
+model_family = "resnet18"
+weights_recipe = "ResNet18_Weights.IMAGENET1K_V1"
+frames = 16
+temporal_sampling = "equal_bin_centres_nearest_pts"
+layout = "TCHW"
+colour = "RGB"
+resize_short_side = 256
+crop_size = 224
+interpolation = "bilinear"
+antialias = true
+mean = [0.485, 0.456, 0.406]
+std = [0.229, 0.224, 0.225]
+random_augmentation = false
+decoder_max_timestamp_error_ms = 120
+decoder_threads = 1
+short_video_policy = "repeat_last_frame"
+decode_error_policy = "log_and_raise"

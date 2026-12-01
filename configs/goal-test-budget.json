@@ -1,0 +1,5 @@
+{
+  "runtime_cap_seconds": 43200,
+  "cache_cap_bytes": 134217728,
+  "windows_per_checkpoint": 64
+}
