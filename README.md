@@ -28,7 +28,7 @@ video ──► sliding 8 s windows ──► frozen backbone ──► temporal
 | Docs | `docs/` | Plan, protocols and result reports per experiment (Ukrainian) |
 | Research | `research/` | Literature register and source notes |
 | Writing | `writing/` | Practice report, conference article and slides |
-| Demo UI | `demo/` | Browser UI for the local demo (in progress) |
+| Demo UI | `demo/` | Browser UI for the local demo (see [Demo](#demo)) |
 
 Not in git (see `.gitignore`): datasets (`SoccerNet/`), run outputs (`runs/`, `outputs/`),
 feature caches and weights (`.cache/`), local tools such as FFmpeg (`.tools/`).
@@ -102,11 +102,35 @@ Other commands (`veh --help` lists all): `inspect-data`, `prepare-protocol`,
 `check-clips`, `cache-features`, `train-pooling`, `train-transformer`,
 `check-video-extractors`, `resource-pilot`, `check-run`, `run-smoke`, `mlflow-ui`.
 
-Local demo API (skeleton):
+## Demo
+
+![Result page: Goal, Corner and Shots-on-target scores over a SoccerNet half, detected events, annotations and highlight clips](demo/screenshots/result.png)
+
+A local web app on top of the same `analyse-video` pipeline. Start it from the project root:
 
 ```powershell
-.\.venv-dev\Scripts\python.exe -m uvicorn video_event_highlights.api.app:create_app --factory --host 127.0.0.1 --port 8000
+.\.venv-dev\Scripts\veh.exe serve
 ```
+
+and open http://127.0.0.1:8000. Then:
+
+1. **Choose a video**: pick a half from the SoccerNet library (validation split by default) or drag and drop your own MP4/MKV.
+2. **Set the interval**: 2, 10 or 20 minutes or the whole video, from any start time.
+3. **Analyse**: the page shows the stage (load model, scan windows, select events, cut clips), progress and remaining time.
+4. **Explore the result**: the score curve per class with the decision threshold, detected events
+   (marker size = score), highlight clips as bands, and SoccerNet annotations for train/validation videos.
+   Drag on the timeline to zoom, click a marker or a band to play that moment, use ← / → for the previous/next clip,
+   and the *Min. score* slider to keep only confident detections. Goal is the default focus; the class chips toggle the others.
+
+Earlier `analyse-video` folders in `outputs/` show up in the sidebar as read-only analyses. New results go to
+`outputs/demo/jobs/<id>/result/` in the same format as the CLI (`events.json`, `window_scores.json`, `clip-NNN.mp4`).
+Analyses run one at a time in a separate `veh analyse-video` process, so the web server never loads PyTorch.
+To run on the CPU, point the server at another inference config: `$env:VEH_DEMO_CONFIG = "configs\my-cpu-inference.toml"`
+(a copy of `configs/inference.toml` with `device = "cpu"`). Test-split labels are never shown, as the experiment protocol keeps them closed.
+The current checkpoint is the SAI-15 prototype head trained on 64 pilot windows, so detections are candidates, not verified events;
+the UI says so on every result. More in `demo/README.md`; the API is documented at http://127.0.0.1:8000/docs.
+
+![New analysis page](demo/screenshots/new-analysis.png)
 
 ## Experiments
 

@@ -1,8 +1,10 @@
 # Поточний стан проєкту
 
-Останнє оновлення: 19 листопада 2026 року.
+Останнє оновлення: 1 грудня 2026 року.
 
 ## Виконане
+
+- **1 грудня: локальний демо-застосунок (FastAPI + браузерний UI).** Нові файли `src/video_event_highlights/api/jobs.py`, `api/results.py`, розширений `api/app.py`, сторінка `demo/` (index.html, styles.css, app.js без збірки й CDN), `tests/test_demo_api.py`, розділ Demo у README та `demo/README.md`, знімки `demo/screenshots/`. Сервер (`veh serve`) запускає незмінний `veh analyse-video` окремим процесом, по одному відео; прогрес береться з `calibration.json`, рядків `analysed i/N windows` і файлів кліпів. UI: вибір половини з маніфестів SoccerNet (типово valid) або завантаження, інтервал, прогрес зі скасуванням, крива оцінок, поріг, маркери подій, смуги кліпів, анотації лише train/valid (test закритий), плеєр кліпів і картка з таймінгами. Код features/pipeline, скрипти, конфіги й тести SAI-41B не змінено. Перевірено: 9 нових тестів і `test_cli` пройшли; одне 60-секундне CPU-відео (Burnley – Arsenal, valid, 1-й тайм) пройшло через UI за 13 с (результат `outputs/demo/`, один run у локальному MLflow); GPU не використовувався. Детекції — кандидати прототипу SAI-15 (64 пілотні вікна), не оцінка якості.
 
 - **19 листопада: SAI-41B user-run перервався на PermissionError; I/O-repair готовий до resume.** Помилка при read-back SHA новогоX3D `half-04/006848.pt`; файл зараз читається. Original frozen launcher/config/tests/plan й cache IDs не змінені. Новий `scripts/resume_sai_goal_confirmation.py` додає bounded9attempt PermissionError read/write/replace retries і SHA з serialized bytes дляnewsave; resume зберігає disk SHA/identity checks. CPU `--check` точно відтворив original plan. Orphan64native vectors `[64,2048]` перевірено identity/keys/shape/finite/masks беззміниbytes, sidecar відновлено; докази `runs/sai-goal-confirmation/io-repair.json`, `io-repair-verification.json`, `io-orphan-recovery.json`.5нових/63CPUtests passed, лог `io-repair-tests.log`, GPU агент не запускав. Збережено всеaudio/ResNet,4X3Dhalves ічастину5го; ledger3758,047с не обнулено. Next `scripts/resume_sai_goal_confirmation.py --resume --session-minutes 30`, тойсамийtotal12год/4GiB. SAI-41 In Progress, new-panel predictions частково створені користувачем, fitting на них не виконується, testзакритий.
 
