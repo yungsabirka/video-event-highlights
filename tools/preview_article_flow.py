@@ -41,7 +41,7 @@ for i, el in enumerate(doc.element.body):
             else: kind = 'paragraph'
             items.append((kind, p.text))
 
-template = (ROOT / 'scripts/build_conference_docx.py').read_text(encoding='utf-8')
+template = (ROOT / 'tools/build_conference_docx.py').read_text(encoding='utf-8')
 exec(template[:template.index('ROOT=')])
 start = template.index("fontdir=Path('C:/Windows/Fonts')")
 end = template.index("report={'docx':")

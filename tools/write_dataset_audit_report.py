@@ -284,9 +284,9 @@ single-/multi-label, масштаб пилота и путь финальног�
 Из корня проекта, в PowerShell:
 
 ```powershell
-& .\.venv-dev\Scripts\python.exe scripts/fetch_audit_references.py
+& .\.venv-dev\Scripts\python.exe tools/fetch_audit_references.py
 & .\.venv-dev\Scripts\veh.exe inspect-data --hash-samples
-& .\.venv-dev\Scripts\python.exe scripts/write_dataset_audit_report.py
+& .\.venv-dev\Scripts\python.exe tools/write_dataset_audit_report.py
 & .\.venv-dev\Scripts\python.exe -m unittest discover -s tests -p test_data_audit.py -v
 ```
 

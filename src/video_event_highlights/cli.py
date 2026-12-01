@@ -1,168 +1,236 @@
-"""Command line entry point for diagnostics and later video workflows."""
+"""`veh` command line: diagnostics, data preparation, pilots, video analysis and the demo server.
+
+Each sub-command imports its heavy dependencies (torch, PyAV, MLflow, FastAPI)
+only when it runs, so ``veh --help`` works in a bare environment.
+Relative ``--config``/``--output``/video paths are resolved against ``--project-root``
+unless noted otherwise.
+"""
+
+from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
+from typing import Any, Callable
 
 from . import __version__
 
 
-def main() -> None:
-    """Show available commands without importing optional ML dependencies."""
-    parser = argparse.ArgumentParser(
-        prog="veh",
-        description="Local video event detection and highlight extraction.",
-        epilog="Training, inference and API commands will be added in later tasks.",
-    )
+def _under(root: Path, path: Path | None) -> Path | None:
+    """Resolve ``path`` against the project root unless it is absolute."""
+    if path is None or path.is_absolute():
+        return path
+    return root / path
+
+
+def _print(value: Any) -> None:
+    print(json.dumps(value, indent=2, ensure_ascii=False))
+
+
+# --- command handlers: each takes parsed args and returns a process exit code ---
+
+def _doctor(args) -> int:
+    from .diagnostics import check_environment
+
+    report = check_environment(args.project_root.resolve(), args.models)
+    text = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0 if report["ok"] else 1
+
+
+def _inspect_data(args) -> int:
+    from .data.audit import audit_datasets
+
+    # --output is relative to the current directory here, as in the original command.
+    audit_datasets(args.project_root.resolve(), args.output.resolve(), args.probe_workers, args.hash_samples)
+    return 0
+
+
+def _prepare_protocol(args) -> int:
+    from .data.protocol import build_protocol
+
+    root = args.project_root.resolve()
+    report = build_protocol(root, _under(root, args.output))
+    _print({"splits": report["splits"], "pilot": report["pilot"], "status": report["status"]})
+    return 0
+
+
+def _check_clips(args) -> int:
+    from .data.validation import validate_decoding
+
+    root = args.project_root.resolve()
+    report = validate_decoding(root, _under(root, args.output))
+    splits = {split: {name: value for name, value in summary.items() if name != "samples"}
+              for split, summary in report["splits"].items()}
+    _print({"ok": report["ok"], "errors": report["errors"], "splits": splits})
+    return 0 if report["ok"] else 1
+
+
+def _check_run(args) -> int:
+    from .training.config import load_run_config
+
+    root = args.project_root.resolve()
+    _, resolved = load_run_config(root, _under(root, args.config).resolve())
+    _print({"ok": True, "execution_sha256": resolved["execution_sha256"],
+            "input_files": len(resolved["input_sha256"]), "purpose": resolved["run"]["purpose"]})
+    return 0
+
+
+def _run_smoke(args) -> int:
+    from .training.smoke import run_smoke
+
+    root = args.project_root.resolve()
+    _print(run_smoke(root, _under(root, args.config).resolve(), _under(root, args.output)))
+    return 0
+
+
+def _resource_pilot(args) -> int:
+    from .features.resources import resource_pilot
+
+    root = args.project_root.resolve()
+    report = resource_pilot(root, _under(root, args.output))
+    _print({"ok": report["ok"], "extractors": list(report["extractors"]),
+            "heads": list(report["heads"]), "oom": report["oom"]})
+    return 0 if report["ok"] else 1
+
+
+def _check_video_extractors(args) -> int:
+    from .features.video_cache import check_video_extractors
+
+    root = args.project_root.resolve()
+    _print(check_video_extractors(root, _under(root, args.output)))
+    return 0
+
+
+def _analyse_video(args) -> int:
+    from .inference.pipeline import analyse_video
+
+    root = args.project_root.resolve()
+    output = _under(root, args.output)
+    report = analyse_video(root, _under(root, args.video), output, _under(root, args.config),
+                           args.start_seconds, args.duration_seconds)
+    _print({"ok": report["ok"], "windows": report["windows"], "events": len(report["events"]),
+            "clips": len(report["clips"]), "output": str(output)})
+    return 0
+
+
+def _train_head(args) -> int:
+    from .training.pooling import train_pilot
+
+    root = args.project_root.resolve()
+    _print(train_pilot(root, _under(root, args.config), _under(root, args.output)))
+    return 0
+
+
+def _cache_features(args) -> int:
+    from .features.cache import build_features
+
+    root = args.project_root.resolve()
+    _print(build_features(root, _under(root, args.config), _under(root, args.output)))
+    return 0
+
+
+def _mlflow_ui(args) -> int:
+    import os
+    import subprocess
+
+    from .training.tracking import ui_command
+
+    os.environ["MLFLOW_DISABLE_TELEMETRY"] = "true"
+    directory = args.project_root.resolve() / "runs/mlflow"
+    directory.mkdir(parents=True, exist_ok=True)
+    return subprocess.call(ui_command(directory, args.port))
+
+
+def _serve(args) -> int:
+    import uvicorn
+
+    from .api.app import create_app
+
+    uvicorn.run(create_app(args.project_root.resolve()), host=args.host, port=args.port)
+    return 0
+
+
+# --- parser ---
+
+def _port(value: str) -> int:
+    port = int(value)
+    if not 1 <= port <= 65535:
+        raise argparse.ArgumentTypeError("port must be between 1 and 65535")
+    return port
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="veh", description="Local video event detection and highlight extraction.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    commands = parser.add_subparsers(dest="command")
-    doctor = commands.add_parser("doctor", help="Check GPU, video tools and library compatibility offline")
+    commands = parser.add_subparsers(dest="command", metavar="COMMAND")
+
+    def command(name: str, handler: Callable, help: str, config: str | None = None,
+                output: str | None = None) -> argparse.ArgumentParser:
+        sub = commands.add_parser(name, help=help, description=help)
+        sub.add_argument("--project-root", type=Path, default=Path.cwd(),
+                         help="Project root with configs/, runs/ and .tools/ (default: current directory)")
+        if config:
+            sub.add_argument("--config", type=Path, default=Path(config))
+        if output:
+            sub.add_argument("--output", type=Path, default=Path(output))
+        sub.set_defaults(handler=handler)
+        return sub
+
+    # Environment and data
+    doctor = command("doctor", _doctor, "Check GPU, video tools and library compatibility offline")
     doctor.add_argument("--models", action="store_true", help="Also run GPU forwards with random model weights")
-    doctor.add_argument("--output", type=Path, help="Save the diagnostic JSON report")
-    doctor.add_argument("--project-root", type=Path, default=Path.cwd(), help="Project root containing .tools and .cache")
-    inspect = commands.add_parser("inspect-data", help="Audit the local SoccerNet and MultiSports candidates")
-    inspect.add_argument("--project-root", type=Path, default=Path.cwd())
-    inspect.add_argument("--output", type=Path, default=Path(".cache/dataset-audit"))
+    doctor.add_argument("--output", type=Path, help="Save the diagnostic JSON report (relative to current directory)")
+    inspect = command("inspect-data", _inspect_data, "Audit the local SoccerNet and MultiSports candidates",
+                      output=".cache/dataset-audit")
     inspect.add_argument("--probe-workers", type=int, choices=range(1, 9), default=4)
-    inspect.add_argument("--hash-samples", action="store_true", help="Hash six sampled SoccerNet videos against cached LFS hashes")
-    protocol = commands.add_parser("prepare-protocol", help="Build and validate split and smoke-pilot manifests without decoding")
-    protocol.add_argument("--project-root", type=Path, default=Path.cwd())
-    protocol.add_argument("--output", type=Path, default=Path("experiments/manifests/soccernet-v1"))
-    decoding = commands.add_parser("check-clips", help="Decode and validate all 96 pilot windows without training")
-    decoding.add_argument("--project-root", type=Path, default=Path.cwd())
-    decoding.add_argument("--output", type=Path, default=Path("docs/checks/clips.windows.json"))
-    run = commands.add_parser("run-smoke", help="Verify local MLflow and checkpoint resume with a diagnostic head")
-    run.add_argument("--project-root", type=Path, default=Path.cwd())
-    run.add_argument("--config", type=Path, default=Path("configs/runs/tracking-smoke.toml"))
-    run.add_argument("--output", type=Path, help="Save a small acceptance report outside run artifacts")
-    config_check = commands.add_parser("check-run", help="Validate run configuration and fingerprint inputs without creating a run")
-    config_check.add_argument("--project-root", type=Path, default=Path.cwd())
-    config_check.add_argument("--config", type=Path, default=Path("configs/runs/tracking-smoke.toml"))
-    ui = commands.add_parser("mlflow-ui", help="Start local MLflow UI in the foreground on 127.0.0.1")
-    ui.add_argument("--project-root", type=Path, default=Path.cwd())
-    ui.add_argument("--port", type=int, default=5000)
-    cache = commands.add_parser("cache-features", help="Extract frozen ResNet-18 frame features on the 96-window pilot")
-    cache.add_argument("--project-root", type=Path, default=Path.cwd())
-    cache.add_argument("--config", type=Path, default=Path("configs/resnet18-cache.toml"))
-    cache.add_argument("--output", type=Path, default=Path("docs/checks/features.windows.json"))
-    pilot = commands.add_parser("train-pooling", help="Train the temporal-mean head on the agreed 64/32 pilot")
-    pilot.add_argument("--project-root", type=Path, default=Path.cwd())
-    pilot.add_argument("--config", type=Path, default=Path("configs/runs/pooling-pilot.toml"))
-    pilot.add_argument("--output", type=Path, default=Path("docs/checks/pooling-pilot.windows.json"))
-    transformer = commands.add_parser("train-transformer", help="Train the small temporal head on the shared ResNet pilot cache")
-    transformer.add_argument("--project-root", type=Path, default=Path.cwd())
-    transformer.add_argument("--config", type=Path, default=Path("configs/runs/transformer-pilot.toml"))
-    transformer.add_argument("--output", type=Path, default=Path("docs/checks/transformer-pilot.windows.json"))
-    analyse = commands.add_parser("analyse-video", help="Pilot prototype: detect events and export context clips for one video")
+    inspect.add_argument("--hash-samples", action="store_true",
+                         help="Hash six sampled SoccerNet videos against cached LFS hashes")
+    command("prepare-protocol", _prepare_protocol, "Build and validate split and smoke-pilot manifests without decoding",
+            output="experiments/manifests/soccernet-v1")
+    command("check-clips", _check_clips, "Decode and validate all 96 pilot windows without training",
+            output="docs/checks/clips.windows.json")
+
+    # Runs, features and pilots
+    command("check-run", _check_run, "Validate run configuration and fingerprint inputs without creating a run",
+            config="configs/runs/tracking-smoke.toml")
+    smoke = command("run-smoke", _run_smoke, "Verify local MLflow and checkpoint resume with a diagnostic head",
+                    config="configs/runs/tracking-smoke.toml")
+    smoke.add_argument("--output", type=Path, help="Save a small acceptance report outside run artifacts")
+    command("cache-features", _cache_features, "Extract frozen ResNet-18 frame features on the 96-window pilot",
+            config="configs/resnet18-cache.toml", output="docs/checks/features.windows.json")
+    command("train-pooling", _train_head, "Train the temporal-mean head on the agreed 64/32 pilot",
+            config="configs/runs/pooling-pilot.toml", output="docs/checks/pooling-pilot.windows.json")
+    command("train-transformer", _train_head, "Train the small temporal head on the shared ResNet pilot cache",
+            config="configs/runs/transformer-pilot.toml", output="docs/checks/transformer-pilot.windows.json")
+    command("check-video-extractors", _check_video_extractors,
+            "Check pretrained X3D-S and SlowFast GPU features on a small pilot",
+            output="docs/checks/video-extractors.windows.json")
+    command("resource-pilot", _resource_pilot, "Bounded synchronized CUDA resource measurements; no full runs",
+            output="docs/checks/resources.windows.json")
+    ui = command("mlflow-ui", _mlflow_ui, "Start local MLflow UI in the foreground on 127.0.0.1")
+    ui.add_argument("--port", type=_port, default=5000)
+
+    # Video analysis and demo
+    analyse = command("analyse-video", _analyse_video, "Detect events in one video and export context clips",
+                      config="configs/inference.toml")
     analyse.add_argument("video", type=Path)
-    analyse.add_argument("--project-root", type=Path, default=Path.cwd())
-    analyse.add_argument("--config", type=Path, default=Path("configs/inference.toml"))
     analyse.add_argument("--output", type=Path, required=True, help="New output directory")
     analyse.add_argument("--start-seconds", type=float, default=0.)
     analyse.add_argument("--duration-seconds", type=float)
-    video_models = commands.add_parser("check-video-extractors", help="Check pretrained X3D-S and SlowFast GPU features on a small pilot")
-    video_models.add_argument("--project-root", type=Path, default=Path.cwd())
-    video_models.add_argument("--output", type=Path, default=Path("docs/checks/video-extractors.windows.json"))
-    resources = commands.add_parser("resource-pilot", help="Bounded synchronized CUDA resource measurements; no full runs")
-    resources.add_argument("--project-root", type=Path, default=Path.cwd())
-    resources.add_argument("--output", type=Path, default=Path("docs/checks/resources.windows.json"))
-    args = parser.parse_args()
-    if args.command == "doctor":
-        from .diagnostics import check_environment
+    serve = command("serve", _serve, "Start the local demo API and UI")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=_port, default=8000)
+    return parser
 
-        report = check_environment(args.project_root.resolve(), args.models)
-        text = json.dumps(report, indent=2, ensure_ascii=False)
-        if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(text + "\n", encoding="utf-8")
-        print(text)
-        raise SystemExit(0 if report["ok"] else 1)
-    elif args.command == "inspect-data":
-        from .data.audit import audit_datasets
 
-        audit_datasets(args.project_root.resolve(), args.output.resolve(), args.probe_workers, args.hash_samples)
-    elif args.command == "prepare-protocol":
-        from .data.protocol import build_protocol
-
-        root = args.project_root.resolve()
-        output = args.output if args.output.is_absolute() else root / args.output
-        report = build_protocol(root, output)
-        print(json.dumps({"splits": report["splits"], "pilot": report["pilot"],
-                          "status": report["status"]}, ensure_ascii=False, indent=2))
-    elif args.command == "check-clips":
-        from .data.validation import validate_decoding
-
-        root = args.project_root.resolve()
-        output = args.output if args.output.is_absolute() else root / args.output
-        report = validate_decoding(root, output)
-        print(json.dumps({"ok": report["ok"], "errors": report["errors"],
-                          "splits": {k: {name: value for name, value in v.items() if name != "samples"}
-                                     for k, v in report["splits"].items()}}, indent=2))
-        raise SystemExit(0 if report["ok"] else 1)
-    elif args.command == "check-run":
-        from .training.config import load_run_config
-
-        root = args.project_root.resolve()
-        filename = args.config if args.config.is_absolute() else root / args.config
-        _, resolved = load_run_config(root, filename.resolve())
-        print(json.dumps({"ok": True, "execution_sha256": resolved["execution_sha256"],
-                          "input_files": len(resolved["input_sha256"]),
-                          "purpose": resolved["run"]["purpose"]}, indent=2))
-    elif args.command == "run-smoke":
-        from .training.smoke import run_smoke
-
-        root = args.project_root.resolve()
-        config = args.config if args.config.is_absolute() else root / args.config
-        output = args.output if args.output is None or args.output.is_absolute() else root / args.output
-        print(json.dumps(run_smoke(root, config.resolve(), output), indent=2))
-    elif args.command == "resource-pilot":
-        from .features.resources import resource_pilot
-
-        root = args.project_root.resolve()
-        output = args.output if args.output.is_absolute() else root / args.output
-        report = resource_pilot(root, output)
-        print(json.dumps({"ok": report["ok"], "extractors": list(report["extractors"]), "heads": list(report["heads"]), "oom": report["oom"]}, indent=2))
-        raise SystemExit(0 if report["ok"] else 1)
-    elif args.command == "check-video-extractors":
-        from .features.video_cache import check_video_extractors
-
-        root = args.project_root.resolve()
-        output = args.output if args.output.is_absolute() else root / args.output
-        print(json.dumps(check_video_extractors(root, output), indent=2))
-    elif args.command == "analyse-video":
-        from .inference.pipeline import analyse_video
-
-        root = args.project_root.resolve()
-        config = args.config if args.config.is_absolute() else root / args.config
-        output = args.output if args.output.is_absolute() else root / args.output
-        video = args.video if args.video.is_absolute() else root / args.video
-        report = analyse_video(root, video, output, config, args.start_seconds, args.duration_seconds)
-        print(json.dumps({"ok": report["ok"], "windows": report["windows"], "events": len(report["events"]),
-                          "clips": len(report["clips"]), "output": str(output)}, indent=2))
-    elif args.command in ("train-pooling", "train-transformer"):
-        from .training.pooling import train_pilot
-
-        root = args.project_root.resolve()
-        config = args.config if args.config.is_absolute() else root / args.config
-        output = args.output if args.output.is_absolute() else root / args.output
-        print(json.dumps(train_pilot(root, config, output), indent=2))
-    elif args.command == "cache-features":
-        from .features.cache import build_features
-
-        root = args.project_root.resolve()
-        config = args.config if args.config.is_absolute() else root / args.config
-        output = args.output if args.output.is_absolute() else root / args.output
-        print(json.dumps(build_features(root, config, output), indent=2))
-    elif args.command == "mlflow-ui":
-        import os
-        import subprocess
-        from .training.tracking import ui_command
-
-        if not 1 <= args.port <= 65535:
-            parser.error("--port must be between 1 and 65535")
-        os.environ["MLFLOW_DISABLE_TELEMETRY"] = "true"
-        directory = args.project_root.resolve() / "runs/mlflow"
-        directory.mkdir(parents=True, exist_ok=True)
-        raise SystemExit(subprocess.call(ui_command(directory, args.port)))
-    else:
+def main(argv: list[str] | None = None) -> None:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command is None:
         parser.print_help()
+        return
+    raise SystemExit(args.handler(args))

@@ -10,6 +10,10 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+# Demo server; the ML stack is pinned in requirements/windows-py312.lock.txt.
+api = ["fastapi", "uvicorn"]
+
 [project.scripts]
 veh = "video_event_highlights.cli:main"
 

@@ -1,165 +1,140 @@
 # Video Event Highlights
 
-Дипломный исследовательский проект: автоматическое обнаружение событий
-и выделение значимых фрагментов видео на основе пространственно-временных моделей.
+> **Українською.** Магістерський проєкт «Розроблення системи автоматичного виявлення
+> подій та виділення значущих фрагментів відео на основі просторово-часових моделей».
+> Система знаходить моменти подій у довгому відео (футбольні матчі SoccerNet) і
+> вирізає з них короткі кліпи-хайлайти. Документація експериментів — українською в `docs/`.
 
-Текущее состояние: каркас (SAI-5) и GPU/видеоокружение (SAI-6) готовы.
-Есть CLI для диагностики среды. Обучение, поиск событий
-и API ещё не реализованы.
+Master's thesis project: automatic **event spotting** in long videos and export of
+**highlight clips** around the detected moments, using spatio-temporal video models.
+Everything runs offline on one local machine (developed on an RTX 2060, 6 GB VRAM).
 
-## Начало работы после переустановки Windows
-
-Все команды ниже выполняются в PowerShell из корня проекта.
-Сначала проверьте интерпретатор:
-
-```powershell
-python --version
-python -m pip --version
+```text
+video ──► sliding 8 s windows ──► frozen backbone ──► temporal head ──► per-window class scores
+                                                                              │
+     highlight clips ◄── merge ±10 s context ◄── thresholds + temporal NMS ◄──┘
 ```
 
-Для каркаса нужен Python 3.11 или новее. Python 3.12.10 проверен для каркаса;
-совместимость ML-стека ещё предстоит проверить в SAI-6.
-Не копируйте виртуальное окружение между установками Windows:
-создавайте его заново. Старое неработоспособное `.venv` для Python 3.11
-удалено; рабочее окружение проекта — `.venv-dev`.
+## What is inside
 
-```powershell
-python -m venv .venv-dev
-& .\.venv-dev\Scripts\python.exe -m pip install -e .
-& .\.venv-dev\Scripts\python.exe -m video_event_highlights --help
-& .\.venv-dev\Scripts\veh.exe --version
-```
+| Part | Where | Notes |
+|---|---|---|
+| Python package `veh` | `src/video_event_highlights/` | Reusable code: video decoding, feature extraction, models, training, evaluation, inference, API |
+| Experiment launchers | `scripts/` | One resumable script per experiment (SAI-xx). Kept unchanged so every result can be traced to its code. See `scripts/README.md` |
+| Tools | `tools/` | Environment setup and document builders (reports, article figures) |
+| Configs | `configs/` | Task definition, protocol, model recipes, approved run budgets |
+| Tests | `tests/` | `unittest` suite, runs on CPU |
+| Experiment records | `experiments/` | Split manifests and run registries (small JSON) |
+| Docs | `docs/` | Plan, protocols and result reports per experiment (Ukrainian) |
+| Research | `research/` | Literature register and source notes |
+| Writing | `writing/` | Practice report, conference article and slides |
+| Demo UI | `demo/` | Browser UI for the local demo (in progress) |
 
-Активация окружения не требуется; это также не требует изменения ExecutionPolicy.
-При первой установке pip загружает build-зависимость setuptools.
-Прямых runtime-зависимостей у базового CLI нет; `dependencies = []` не является
-перечнем зависимостей ML-системы. Установка и проверка GPU/видеобиблиотек описаны
-в [инструкции по среде](docs/Середовище_розробки.md); они устанавливаются отдельно
-в то же `.venv-dev` и фиксируются после smoke tests.
+Not in git (see `.gitignore`): datasets (`SoccerNet/`), run outputs (`runs/`, `outputs/`),
+feature caches and weights (`.cache/`), local tools such as FFmpeg (`.tools/`).
 
-Проверка импорта:
-
-```powershell
-& .\.venv-dev\Scripts\python.exe -c "import video_event_highlights; print(video_event_highlights.__version__)"
-```
-
-Диагностика окружения без скачивания весов и чтения датасетов:
-
-```powershell
-& .\.venv-dev\Scripts\veh.exe doctor --models --output .cache/environment-models.json
-```
-
-Эта команда требует установленного GPU/видеостека. Она проверяет арифметику CUDA,
-преобразования PyTorchVideo, синтетическое видео и forward моделей со случайными
-весами. Команды обучения и обработки пользовательского видео появятся позже.
-
-## Структура
+### Package layout
 
 ```text
 src/video_event_highlights/
-  data/         dataset adapters, manifests, splits, clip sampling
-  video/        metadata, decoding, timestamps, export
-  features/     frozen extractors and feature caches
-  models/       pooling, temporal Transformer, prediction heads
-  training/     training loops, losses, checkpoints, seed
-  evaluation/   metrics, resource benchmarks, reports
-  inference/    window predictions, postprocessing, event pipeline
-  api/          local FastAPI and simple interface
-  cli.py        command line entry point
-configs/        shared configurations and local path example
-tests/          tests added with implemented behavior
-experiments/    lightweight run descriptions and report scripts
-scripts/        existing document and illustration tools
-docs/           agreed plan, technical plan and status
-research/       source register, notes and papers
-writing/        existing practice and learning texts
+  common/       hashing, crash-safe writes, run time/disk budget
+  data/         SoccerNet manifests, split protocol, clip sampling and validation
+  video/        decoding, sequential window reader, clip export (FFmpeg)
+  features/     frozen ResNet-18 / X3D-S / SlowFast-R50 extractors and feature caches
+  models/       temporal pooling, small Transformer, NetVLAD adapter, late score fusion
+  training/     run configs, checkpoints and RNG state, MLflow tracking, losses
+  evaluation/   window metrics, event spotting AP/F1 with tolerance
+  inference/    window schedule, post-processing, NMS, end-to-end video pipeline
+  api/          local FastAPI service for the demo
+  cli.py        `veh` command line
 ```
 
-Предлагаемые команды следующих этапов: `inspect-data`, `prepare-manifest`,
-`extract-features`, `train`, `evaluate`, `benchmark`, `process-video`, `serve`.
-Пока это план, а не доступные команды.
+## Models compared
 
-## Данные и артефакты
+The experimental core agreed for the thesis:
 
-Имеющиеся `SoccerNet/` и `data/SportsAction/` не перемещаются и исключены
-из Git. Датасет, классы и единица события ещё не выбраны.
-`configs/local.example.toml` показывает предполагаемые пути;
-загрузчик конфигурации ещё не реализован.
+1. ResNet-18 (frozen, per frame) + temporal mean pooling
+2. the same ResNet-18 features + a small temporal Transformer
+3. X3D-S (Kinetics-400 pretrained, frozen)
+4. SlowFast-R50 (Kinetics-400 pretrained, frozen)
 
-Веса, кеши, MLflow, результаты и видео остаются локальными. В Git допускаются
-исходники, небольшие конфигурации, документы, иллюстрации и реестр литературы.
-`.gitignore` исключает окружения, локальные настройки, `.env`, приватные
-ключи и типовые крупные файлы. Перед каждым добавлением проверяйте список:
-произвольные секреты, записанные в обычный исходник, Git автоматически не распознаёт.
+Features are extracted once from frozen pretrained backbones and cached; only small
+heads are trained, then selected configurations are fine-tuned. Large networks are
+not trained from scratch. Task: point events on SoccerNet halves, four classes
+(`Goal`, `Substitution`, `Corner`, `Shots on target`), later focused on `Goal`.
+See `configs/task.toml` and the result reports in `docs/`.
 
-## Контроль версий
+## Setup (Windows, PowerShell)
 
-Локальный репозиторий создан с основной веткой `main`.
-Удалённый репозиторий не настроен. Перед первым добавлением:
+Requirements: Python 3.12, an NVIDIA GPU with CUDA 12.6 drivers, Git.
 
 ```powershell
-git status --short --untracked-files=all
-git add --dry-run .
-git check-ignore .venv/pyvenv.cfg .venv-dev/pyvenv.cfg SoccerNet/ data/ .env
+python -m venv .venv-dev
+.\.venv-dev\Scripts\python.exe -m pip install --upgrade pip==26.3
+.\.venv-dev\Scripts\python.exe -m pip install -r requirements\windows-py312.lock.txt
+.\.venv-dev\Scripts\python.exe -m pip install -e .
+.\.venv-dev\Scripts\python.exe tools\install_ffmpeg.py
 ```
 
-После проверки списка можно сделать первый коммит. Имя и email автора
-нужно задавать своими; они не подставляются автоматически.
-Первый коммит ещё не создан; выполнена проверка `git add --dry-run`.
-В текущей песочнице Codex запись `.git/index.lock` блокируется даже при dry-run:
-для этой проверки потребовался отдельно разрешённый запуск вне песочницы.
-При отказе в доступе к TEMP см. [диагностику команд](docs/Діагностика_команд_Windows.md).
-Если `git` не находится в вашем терминале, установите Git for Windows
-и откройте новый терминал. В текущей сессии Git доступен из runtime Codex;
-доступность в обычном пользовательском PowerShell отдельно не подтверждена.
+The lock file pins exact versions (PyTorch 2.14.1+cu126, torchvision 0.29.1,
+PyTorchVideo at a fixed commit, MLflow 3.18, FastAPI). Pretrained weights are
+downloaded and SHA-256 checked by `tools\fetch_resnet18_weights.py` and
+`tools\fetch_video_weights.py`. Detailed notes: `docs/Середовище_розробки.md`.
 
-## Следующие шаги
+Check the environment:
 
-SAI-6 завершена: native Windows, Python 3.12.10, PyTorch 2.14.1+cu126,
-torchvision 0.29.1+cu126 и фиксированный PyTorchVideo проверены на RTX 2060;
-FFmpeg/ffprobe 9.0.2 — в `.tools`. Точные зависимости —
-`requirements/windows-py312.lock.txt`, результаты — в инструкции по среде.
-SAI-7 завершена: [аудит данных и разметки](docs/Аудит_датасетів_SAI-7.md).
-SAI-8 завершена: SoccerNet, четыре класса и multi-label/point постановка
-зафиксированы в [спецификации](docs/Постановка_задачі_SAI-8.md) и `configs/task.toml`.
-SAI-9 завершена: [протокол](docs/Протокол_експериментів_SAI-9.md), начальные
-параметры в `configs/protocol.toml`, проверенные split и пилот 64/32 в
-`experiments/manifests/soccernet-v1/`. Команда: `veh prepare-protocol`.
-SAI-11 завершена: [загрузчик и декодирование](docs/Завантаження_відео_SAI-11.md),
-все 96 окон пилота проверены командой `veh check-clips`. Максимальная ошибка
-выбора PTS — 20 мс, все 17 тестов прошли. Веса и обучение ещё не использовались.
-SAI-12 завершена: [конфигурации и локальный MLflow](docs/Запуски_та_MLflow_SAI-12.md).
-Команды: `veh check-run`, `veh run-smoke`, `veh mlflow-ui`. Два диагностических
-запуска воспроизведены, checkpoint восстановлен, все 22 теста прошли.
-SAI-13 завершена: [замороженный ResNet и кеш](docs/Ознаки_ResNet_SAI-13.md),
-96 последовательностей [16,512], проверенные pretrained-веса и повторное использование.
-Команда: `veh cache-features`. SAI-14 завершена: [пилот temporal pooling](docs/Пілот_pooling_SAI-14.md),
-обучение 64/32, сохранённый checkpoint, воспроизводимость и 29 успешных тестов.
-Команда: `veh train-pooling`. SAI-15 завершена: [CLI-прототип видео → события → клипы](docs/Прототип_відео_SAI-15.md).
-Пример: `veh analyse-video video.mp4 --duration-seconds 60 --output outputs/demo`.
-SAI-16 завершена: [замороженные X3D-S/SlowFast-R50](docs/Відеоекстрактори_SAI-16.md),
-GPU-приёмка и видеокеши проверены. Команда: `veh check-video-extractors`.
-SAI-17 завершена: [ресурсные замеры и бюджет](docs/Ресурсний_пілот_SAI-17.md).
-Пользователь утвердил `configs/budget.json`: 4096 train, 2/2 valid/test-матча,
-seed42, hard cap48 ч/20 GiB. Основные запуски ещё не начаты;
-далее SAI-18, обучающий пилот Transformer, затем SAI-19 с контролем лимитов.
-SAI-10 (литература и исследовательский вопрос) можно вести независимо.
-Полные запуски — только после ресурсного пилота и определения бюджета.
+```powershell
+.\.venv-dev\Scripts\veh.exe doctor --models
+```
 
-Согласованные модели: ResNet-18 + pooling, тот же ResNet-18 + малый временной
-Transformer, X3D-S, SlowFast-R50. Сначала замороженные экстракторы и кеши;
-затем выборочное дообучение. Ресурсный ориентир — RTX 2060, 6 GB VRAM.
-Локальная офлайн-обработка одного видео; Docker и FastAPI появятся позже.
+## Usage
 
-## Документация и задачи
+Analyse one video and export highlight clips:
 
-- [Основной план](docs/План_диплому_та_статті.md)
-- [Технический план](docs/Технічний_план_реалізації.md)
-- [Текущее состояние](docs/STATUS.md)
-- [Установка и диагностика среды](docs/Середовище_розробки.md)
-- [Аудит SoccerNet и MultiSports](docs/Аудит_датасетів_SAI-7.md)
-- [Согласованная постановка задачи](docs/Постановка_задачі_SAI-8.md)
-- [Проект Linear](https://linear.app/saiberia/project/video-event-highlights-diplom-i-statya-85fe9ba4b610)
+```powershell
+.\.venv-dev\Scripts\veh.exe analyse-video match.mp4 --output outputs\demo --duration-seconds 600
+```
 
-Основной план хранит согласованные решения, Linear — актуальные задачи и статусы.
-Пакет приложения пока не зависит от исторических скриптов подготовки документов.
+The output folder gets `events.json` (events with class, time and score, timing and
+memory report), `window_scores.json` and `clip-NNN.mp4` files.
+
+Other commands (`veh --help` lists all): `inspect-data`, `prepare-protocol`,
+`check-clips`, `cache-features`, `train-pooling`, `train-transformer`,
+`check-video-extractors`, `resource-pilot`, `check-run`, `run-smoke`, `mlflow-ui`.
+
+Local demo API (skeleton):
+
+```powershell
+.\.venv-dev\Scripts\python.exe -m uvicorn video_event_highlights.api.app:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+## Experiments
+
+Each experiment has an id (SAI-xx or Hxx), an approved budget in `configs/`, a
+resumable launcher in `scripts/`, a run folder in `runs/` and a report in `docs/`.
+Launchers reserve time in a durable ledger, stop cleanly at saved boundaries
+(`pause.request` or a session limit) and record SHA-256 of their inputs and code,
+so a resumed run is checked against exactly the same code and data.
+
+Example:
+
+```powershell
+.\.venv-dev\Scripts\python.exe scripts\run_sai19.py --session-minutes 60
+.\.venv-dev\Scripts\python.exe scripts\run_sai19.py --resume
+```
+
+Results are tracked in a local MLflow store (`veh mlflow-ui`).
+
+## Tests
+
+```powershell
+$env:PYTHONPATH = "src"; .\.venv-dev\Scripts\python.exe -m unittest discover -s tests
+```
+
+## Documents
+
+- Thesis and article plan: `docs/План_диплому_та_статті.md`
+- Technical plan: `docs/Технічний_план_реалізації.md`
+- Current status log: `docs/STATUS.md`
+- Experiment protocol: `docs/Протокол_експериментів_SAI-9.md`
+- Model comparison for Goal: `docs/Порівняння_моделей_Goal.md`
