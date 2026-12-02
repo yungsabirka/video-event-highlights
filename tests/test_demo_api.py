@@ -16,7 +16,7 @@ from fastapi import HTTPException
 
 from video_event_highlights.api.app import create_app
 from video_event_highlights.api.jobs import JobManager, failure_message, safe_name
-from video_event_highlights.api.results import Library
+from video_event_highlights.api.results import Library, load_result
 
 CLASSES = ["Goal", "Substitution", "Corner", "Shots on target"]
 
@@ -140,6 +140,18 @@ class JobManagerTests(unittest.TestCase):
             manager.submit("videos/match.mp4", 25.)
         with self.assertRaises(ValueError):
             manager.submit("videos/match.mp4", 0., -1.)
+
+    def test_evaluated_results_in_outputs_are_listed_with_their_model(self):
+        folder = self.root / "outputs/sai41-01-example-h1"
+        folder.mkdir(parents=True)
+        model = {"name": "slowfast-binary", "half_counts": {"tp": 1, "fp": 0, "fn": 0}}
+        (folder / "events.json").write_text(json.dumps({
+            "ok": True, "model": model, "video": str(self.root / "videos/match.mp4"), "classes": ["Goal"],
+            "events": [], "clips": [], "windows": 1, "analysis_start_ms": 0, "analysis_end_ms": 8000}))
+        (folder / "window_scores.json").write_text(json.dumps([{"start_ms": 0, "end_ms": 8000, "scores": [0.2]}]))
+        job = self.manager("ok").get("earlier-sai41-01-example-h1")
+        self.assertEqual((job.status, job.origin, job.video), ("done", "earlier", "videos/match.mp4"))
+        self.assertEqual(load_result(folder)["summary"]["model"], model)
 
     def test_unfinished_jobs_are_marked_interrupted_on_restart(self):
         folder = self.root / "outputs/demo/jobs/old"

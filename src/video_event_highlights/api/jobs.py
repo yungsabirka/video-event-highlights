@@ -185,7 +185,7 @@ class JobManager:
                 report = json.loads(events.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            if not report.get("ok") or "clips" not in report or "prototype" not in report:
+            if not report.get("ok") or "clips" not in report or not ("prototype" in report or "model" in report):
                 continue
             video = Path(report.get("video", ""))
             job = Job(id=f"earlier-{folder.name}", video=self.relative(video) if video.name else "",

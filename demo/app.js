@@ -239,7 +239,7 @@ async function openJob(id) {
   }
 }
 function renderJob(job) {
-  const title = job.match ? `${job.match.title} ${job.match.score || ""}` : job.video_name;
+  const title = job.match ? job.match.title : job.video_name;
   $("job-title").textContent = title;
   const half = job.match?.half ? `${job.match.half === 1 ? "1st" : "2nd"} half · ` : "";
   const span = job.duration_seconds ? `${clock(job.start_seconds * 1000)} – ${clock((job.start_seconds + job.duration_seconds) * 1000)}` : "whole video";
@@ -317,8 +317,9 @@ function clipsWithVisible() {
 function renderResultHead() {
   const { job, summary, annotations } = state.result;
   const m = job.match;
-  $("res-eyebrow").textContent = job.origin === "earlier" ? `Earlier analysis · ${job.result_dir}` : `Analysis complete · ${new Date(job.finished * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
-  $("res-title").textContent = m ? `${m.title}  ${m.score || ""}` : job.video_name;
+  $("res-eyebrow").textContent = summary.model ? `${summary.model.source.split(" (")[0]} · ${summary.model.name}`
+    : job.origin === "earlier" ? `Earlier analysis · ${job.result_dir}` : `Analysis complete · ${new Date(job.finished * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
+  $("res-title").textContent = m ? m.title : job.video_name;
   const chips = [];
   if (m) chips.push(`${m.league} · ${m.season}`, `${m.half === 1 ? "1st" : "2nd"} half`);
   chips.push(`Analysed ${clock(summary.analysis_start_ms)} – ${clock(summary.analysis_end_ms)}`);
@@ -347,7 +348,7 @@ function renderKpis() {
   const clipSeconds = clips.reduce((a, c) => a + c.duration_ms / 1000, 0);
   const span = (summary.analysis_end_ms - summary.analysis_start_ms) / 1000;
   const speed = summary.real_time_factor ? 1 / summary.real_time_factor : null;
-  const label = state.focus === "Goal" ? "Goal candidates" : `${state.focus} candidates`;
+  const label = summary.model ? `${state.focus} detections` : state.focus === "Goal" ? "Goal candidates" : `${state.focus} candidates`;
   $("kpis").innerHTML = `
     <div class="kpi focus" style="${state.focus !== "Goal" ? `--goal:${color(state.focus)}` : ""}">
       <div class="k-label">${esc(label)}</div>
@@ -358,8 +359,15 @@ function renderKpis() {
       <div class="k-sub">${duration(clipSeconds)} of video${events.length !== focusEvents.length ? ` · ${num(events.length)} events shown` : ""}</div></div>
     <div class="kpi"><div class="k-label">Video analysed</div><div class="k-value">${clock(span * 1000)}</div>
       <div class="k-sub">${num(summary.windows)} windows · ${(state.info?.window_ms ?? 8000) / 1000} s every ${(state.info?.stride_ms ?? 1000) / 1000} s</div></div>
+    ${summary.model?.half_counts ? confirmationKpi(summary.model) : `
     <div class="kpi"><div class="k-label">Processing time</div><div class="k-value">${duration(summary.end_to_end_seconds ?? summary.elapsed_seconds)}</div>
-      <div class="k-sub">${speed ? `${speed >= 10 ? Math.round(speed) : speed.toFixed(1)}× faster than real time` : ""}</div></div>`;
+      <div class="k-sub">${speed ? `${speed >= 10 ? Math.round(speed) : speed.toFixed(1)}× faster than real time` : ""}</div></div>`}`;
+}
+function confirmationKpi(model) {
+  const { tp, fp, fn } = model.half_counts, tol = (model.tolerance_ms ?? 2500) / 1000;
+  return `<div class="kpi kpi-check"><div class="k-label">Annotated goals found</div>
+    <div class="k-value">${tp}<small>/ ${tp + fn}</small></div>
+    <div class="k-sub">${fp ? `${fp} false alarm${fp === 1 ? "" : "s"}` : "no false alarms"} · ±${tol} s · frozen threshold</div></div>`;
 }
 
 /* ---------- timeline chart ---------- */
@@ -677,6 +685,7 @@ function renderModel() {
     <div class="notice"><svg viewBox="0 0 20 20"><path d="M10 3l8 14H2z"/><path d="M10 8v4M10 14.5v.01"/></svg>
       <span><b>Prototype model.</b> The temporal head was trained on a small pilot set (${esc(summary.prototype.replaceAll("_", " "))}).
       Detections are candidates for review, not verified events; thresholds were tuned on pilot validation windows only.</span></div>` : "";
+  if (summary.model) return renderEvaluatedModel(summary.model);
   const gpu = summary.peak_cuda_allocated_bytes, ram = summary.peak_process_working_set_bytes;
   $("model-card").innerHTML = `
     <div>
@@ -694,6 +703,34 @@ function renderModel() {
       <h3>Where the time went</h3>
       <div class="timing-bar">${TIMING.map(([key, , c]) => `<span style="width:${((timings[key] || 0) / total) * 100}%;background:${c}" title="${key}"></span>`).join("")}</div>
       <div class="timing-legend">${TIMING.map(([key, label, c]) => `<span><i style="background:${c}"></i>${label}<b>${duration(timings[key] || 0)}</b></span>`).join("")}</div>
+    </div>`;
+}
+
+function renderEvaluatedModel(model) {
+  const panel = model.panel, half = model.half_counts, v = model.postprocessing || {};
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  $("model-card").innerHTML = `
+    <div>
+      <h3>Model & settings</h3>
+      <div class="notice notice-info"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.01"/></svg>
+        <span><b>${esc(model.source)}.</b> Scores were computed once by the frozen candidate and are shown unchanged;
+        clips were cut around the events above the frozen threshold. ${esc(model.selection_note || "")}</span></div>
+      <dl class="facts">
+        <dt>Model</dt><dd>${esc(model.description)}</dd>
+        <dt>Decision rule</dt><dd>Threshold ${model.threshold.toFixed(3)} (${esc(model.threshold_policy.replaceAll("_", " "))}),
+          smoothing radius ${v.smooth_radius ?? "–"}, one event per ${(v.radius_ms ?? 0) / 1000} s</dd>
+        <dt>Score</dt><dd>Sigmoid score or frozen video/audio fusion; not a calibrated probability</dd>
+        <dt>Report</dt><dd><code>${esc(model.report)}</code></dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Confirmation panel · Goal, ±${(model.tolerance_ms ?? 2500) / 1000} s</h3>
+      <div class="panel-stats">
+        <div><span>This half</span><b>${half.tp} TP · ${half.fp} FP · ${half.fn} FN</b></div>
+        <div><span>All ${panel.halves} halves (${panel.matches} matches)</span><b>${panel.tp} TP · ${panel.fp} FP · ${panel.fn} FN</b></div>
+        <div><span>F1</span><b>${panel.f1.toFixed(2)}</b></div>
+        <div><span>Precision · recall</span><b>${pct(panel.precision)} · ${pct(panel.recall)}</b></div>
+      </div>
     </div>`;
 }
 

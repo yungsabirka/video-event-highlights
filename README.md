@@ -104,7 +104,7 @@ Other commands (`veh --help` lists all): `inspect-data`, `prepare-protocol`,
 
 ## Demo
 
-![Result page: Goal, Corner and Shots-on-target scores over a SoccerNet half, detected events, annotations and highlight clips](demo/screenshots/result.png)
+![Result page: SlowFast-R50 + audio Goal scores over a SoccerNet validation half, detections, annotated goals and highlight clips](demo/screenshots/result.png)
 
 A local web app on top of the same `analyse-video` pipeline. Start it from the project root:
 
@@ -122,13 +122,24 @@ and open http://127.0.0.1:8000. Then:
    Drag on the timeline to zoom, click a marker or a band to play that moment, use ← / → for the previous/next clip,
    and the *Min. score* slider to keep only confident detections. Goal is the default focus; the class chips toggle the others.
 
-Earlier `analyse-video` folders in `outputs/` show up in the sidebar as read-only analyses. New results go to
+**SAI-41B results in the demo.** `tools/build_sai41_demo.py` loads the frozen SAI-41B Goal confirmation scores of the
+SlowFast-R50 binary head with audio fusion (primary threshold `max_1_fp_per_match`) for all 12 confirmation halves.
+It rebuilds the predictions with the runner's own code and checks that they give the reported 21 TP / 8 FP / 5 FN
+before writing anything. It then cuts the clips and writes `outputs/sai41-NN-<match>-h<half>/`, which the sidebar lists. Each such
+result shows how many annotated goals of that half were found. No model runs and nothing is refitted:
+
+```powershell
+.\.venv-dev\Scripts\python.exe tools\build_sai41_demo.py
+```
+
+The live *Analyse* button still runs `veh analyse-video`, that is, the 4-class ResNet-18 prototype; the SAI-41 candidates
+have no single-video inference path yet. Earlier `analyse-video` folders in `outputs/` show up in the sidebar as read-only analyses. New results go to
 `outputs/demo/jobs/<id>/result/` in the same format as the CLI (`events.json`, `window_scores.json`, `clip-NNN.mp4`).
 Analyses run one at a time in a separate `veh analyse-video` process, so the web server never loads PyTorch.
 To run on the CPU, point the server at another inference config: `$env:VEH_DEMO_CONFIG = "configs\my-cpu-inference.toml"`
 (a copy of `configs/inference.toml` with `device = "cpu"`). Test-split labels are never shown, as the experiment protocol keeps them closed.
-The current checkpoint is the SAI-15 prototype head trained on 64 pilot windows, so detections are candidates, not verified events;
-the UI says so on every result. More in `demo/README.md`; the API is documented at http://127.0.0.1:8000/docs.
+For live analyses the checkpoint is the SAI-15 prototype head trained on 64 pilot windows, so detections are candidates,
+not verified events; the UI says so on every such result. More in `demo/README.md`; the API is documented at http://127.0.0.1:8000/docs.
 
 ![New analysis page](demo/screenshots/new-analysis.png)
 

@@ -121,6 +121,7 @@ def load_result(folder: Path) -> dict:
         "real_time_factor", "peak_cuda_allocated_bytes", "peak_process_working_set_bytes",
         "checkpoint_sha256", "decoded_frames", "extracted_frames", "reused_frames")}
     summary["timing_seconds"] = timings
+    summary["model"] = report.get("model")   # set for imported, evaluated results (e.g. SAI-41B)
     return {"classes": classes, "summary": summary, "events": events, "clips": clips, "curve": curve,
             "video": report.get("video")}
 
