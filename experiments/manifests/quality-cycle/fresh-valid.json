@@ -1,0 +1,260 @@
+{
+  "excluded_matches": [
+    "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+    "england_epl/2015-2016/2016-01-23 - 20-30 West Ham 2 - 2 Manchester City",
+    "england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough",
+    "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Juventus 1 - 0 Manchester City",
+    "europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica",
+    "france_ligue-1/2016-2017/2016-08-21 - 21-45 Paris SG 3 - 0 Metz",
+    "france_ligue-1/2016-2017/2016-09-09 - 21-45 Paris SG 1 - 1 St Etienne",
+    "germany_bundesliga/2014-2015/2015-04-25 - 19-30 Bayern Munich 1 - 0 Hertha Berlin",
+    "germany_bundesliga/2015-2016/2015-09-20 - 18-30 Dortmund 3 - 0 Bayer Leverkusen",
+    "italy_serie-a/2016-2017/2016-12-12 - 23-00 AS Roma 1 - 0 AC Milan",
+    "italy_serie-a/2016-2017/2017-03-12 - 22-45 Palermo 0 - 3 AS Roma",
+    "spain_laliga/2014-2015/2015-04-11 - 21-00 Sevilla 2 - 2 Barcelona",
+    "spain_laliga/2015-2016/2015-09-26 - 17-00 Barcelona 2 - 1 Las Palmas",
+    "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano"
+  ],
+  "frozen_on": "2026-12-03",
+  "labels_opened": false,
+  "matches": [
+    "england_epl/2015-2016/2016-03-05 - 18-00 Manchester City 4 - 0 Aston Villa",
+    "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool",
+    "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Olympiakos Piraeus 0 - 3 Bayern Munich",
+    "europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Barcelona 2 - 1 Bayer Leverkusen",
+    "france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon",
+    "france_ligue-1/2016-2017/2016-10-23 - 21-45 Paris SG 0 - 0 Marseille",
+    "germany_bundesliga/2015-2016/2015-11-07 - 17-30 Bayern Munich 4 - 0 VfB Stuttgart",
+    "germany_bundesliga/2015-2016/2016-04-23 - 16-30 Hertha Berlin 0 - 2 Bayern Munich",
+    "italy_serie-a/2016-2017/2016-09-21 - 21-45 Genoa 0 - 0 Napoli",
+    "italy_serie-a/2016-2017/2017-04-15 - 21-45 Napoli 3 - 0 Udinese",
+    "spain_laliga/2014-2015/2015-05-23 - 21-30 Real Madrid 7 - 3 Getafe",
+    "spain_laliga/2015-2016/2016-03-20 - 22-30 Real Madrid 4 - 0 Sevilla"
+  ],
+  "schema_version": 1,
+  "seed": 42,
+  "selection": "2 matches per league, minimum SHA-256 of JSON [goal-fresh-panel, 42, match_id]; exclude the 14 previously used valid matches. Predictions and annotations do not select matches.",
+  "source_seconds": 65347.072,
+  "source_sha256": {
+    "experiments/manifests/soccernet-v1/videos.json": "60e644c3a0cd7df7a9acf35362eed7e4fd9a9dc3faa826f4930f2dbfce8b156a"
+  },
+  "split": "valid",
+  "videos": [
+    {
+      "bytes": 186245101,
+      "duration_ms": 2744003,
+      "half": 1,
+      "match_id": "england_epl/2015-2016/2016-03-05 - 18-00 Manchester City 4 - 0 Aston Villa",
+      "source_mtime_ns": 1793471050152984200,
+      "split": "valid",
+      "video_path": "england_epl/2015-2016/2016-03-05 - 18-00 Manchester City 4 - 0 Aston Villa/1_224p.mkv"
+    },
+    {
+      "bytes": 182246518,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "england_epl/2015-2016/2016-03-05 - 18-00 Manchester City 4 - 0 Aston Villa",
+      "source_mtime_ns": 1793471022587317600,
+      "split": "valid",
+      "video_path": "england_epl/2015-2016/2016-03-05 - 18-00 Manchester City 4 - 0 Aston Villa/2_224p.mkv"
+    },
+    {
+      "bytes": 162510091,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool",
+      "source_mtime_ns": 1793471234323351500,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool/1_224p.mkv"
+    },
+    {
+      "bytes": 163041467,
+      "duration_ms": 2855003,
+      "half": 2,
+      "match_id": "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool",
+      "source_mtime_ns": 1793471236131670100,
+      "split": "valid",
+      "video_path": "england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool/2_224p.mkv"
+    },
+    {
+      "bytes": 174674132,
+      "duration_ms": 2747003,
+      "half": 1,
+      "match_id": "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Olympiakos Piraeus 0 - 3 Bayern Munich",
+      "source_mtime_ns": 1793471876828189500,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Olympiakos Piraeus 0 - 3 Bayern Munich/1_224p.mkv"
+    },
+    {
+      "bytes": 171185966,
+      "duration_ms": 2839003,
+      "half": 2,
+      "match_id": "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Olympiakos Piraeus 0 - 3 Bayern Munich",
+      "source_mtime_ns": 1793471910166617600,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Olympiakos Piraeus 0 - 3 Bayern Munich/2_224p.mkv"
+    },
+    {
+      "bytes": 152276725,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Barcelona 2 - 1 Bayer Leverkusen",
+      "source_mtime_ns": 1793471908025451400,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Barcelona 2 - 1 Bayer Leverkusen/1_224p.mkv"
+    },
+    {
+      "bytes": 152722982,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Barcelona 2 - 1 Bayer Leverkusen",
+      "source_mtime_ns": 1793471934885405500,
+      "split": "valid",
+      "video_path": "europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Barcelona 2 - 1 Bayer Leverkusen/2_224p.mkv"
+    },
+    {
+      "bytes": 146973791,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon",
+      "source_mtime_ns": 1793472487784128600,
+      "split": "valid",
+      "video_path": "france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon/1_224p.mkv"
+    },
+    {
+      "bytes": 150239882,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon",
+      "source_mtime_ns": 1793472466761634800,
+      "split": "valid",
+      "video_path": "france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon/2_224p.mkv"
+    },
+    {
+      "bytes": 127185467,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "france_ligue-1/2016-2017/2016-10-23 - 21-45 Paris SG 0 - 0 Marseille",
+      "source_mtime_ns": 1793472540110463000,
+      "split": "valid",
+      "video_path": "france_ligue-1/2016-2017/2016-10-23 - 21-45 Paris SG 0 - 0 Marseille/1_224p.mkv"
+    },
+    {
+      "bytes": 150823984,
+      "duration_ms": 2770003,
+      "half": 2,
+      "match_id": "france_ligue-1/2016-2017/2016-10-23 - 21-45 Paris SG 0 - 0 Marseille",
+      "source_mtime_ns": 1793472494910292900,
+      "split": "valid",
+      "video_path": "france_ligue-1/2016-2017/2016-10-23 - 21-45 Paris SG 0 - 0 Marseille/2_224p.mkv"
+    },
+    {
+      "bytes": 219677428,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "germany_bundesliga/2015-2016/2015-11-07 - 17-30 Bayern Munich 4 - 0 VfB Stuttgart",
+      "source_mtime_ns": 1793472748205268900,
+      "split": "valid",
+      "video_path": "germany_bundesliga/2015-2016/2015-11-07 - 17-30 Bayern Munich 4 - 0 VfB Stuttgart/1_224p.mkv"
+    },
+    {
+      "bytes": 193106139,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "germany_bundesliga/2015-2016/2015-11-07 - 17-30 Bayern Munich 4 - 0 VfB Stuttgart",
+      "source_mtime_ns": 1793472744504105200,
+      "split": "valid",
+      "video_path": "germany_bundesliga/2015-2016/2015-11-07 - 17-30 Bayern Munich 4 - 0 VfB Stuttgart/2_224p.mkv"
+    },
+    {
+      "bytes": 185602593,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "germany_bundesliga/2015-2016/2016-04-23 - 16-30 Hertha Berlin 0 - 2 Bayern Munich",
+      "source_mtime_ns": 1793472773159514900,
+      "split": "valid",
+      "video_path": "germany_bundesliga/2015-2016/2016-04-23 - 16-30 Hertha Berlin 0 - 2 Bayern Munich/1_224p.mkv"
+    },
+    {
+      "bytes": 176042903,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "germany_bundesliga/2015-2016/2016-04-23 - 16-30 Hertha Berlin 0 - 2 Bayern Munich",
+      "source_mtime_ns": 1793472774579770900,
+      "split": "valid",
+      "video_path": "germany_bundesliga/2015-2016/2016-04-23 - 16-30 Hertha Berlin 0 - 2 Bayern Munich/2_224p.mkv"
+    },
+    {
+      "bytes": 141045677,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "italy_serie-a/2016-2017/2016-09-21 - 21-45 Genoa 0 - 0 Napoli",
+      "source_mtime_ns": 1793472963708011500,
+      "split": "valid",
+      "video_path": "italy_serie-a/2016-2017/2016-09-21 - 21-45 Genoa 0 - 0 Napoli/1_224p.mkv"
+    },
+    {
+      "bytes": 142891983,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "italy_serie-a/2016-2017/2016-09-21 - 21-45 Genoa 0 - 0 Napoli",
+      "source_mtime_ns": 1793472972624739600,
+      "split": "valid",
+      "video_path": "italy_serie-a/2016-2017/2016-09-21 - 21-45 Genoa 0 - 0 Napoli/2_224p.mkv"
+    },
+    {
+      "bytes": 159678469,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "italy_serie-a/2016-2017/2017-04-15 - 21-45 Napoli 3 - 0 Udinese",
+      "source_mtime_ns": 1793473085275442000,
+      "split": "valid",
+      "video_path": "italy_serie-a/2016-2017/2017-04-15 - 21-45 Napoli 3 - 0 Udinese/1_224p.mkv"
+    },
+    {
+      "bytes": 154797023,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "italy_serie-a/2016-2017/2017-04-15 - 21-45 Napoli 3 - 0 Udinese",
+      "source_mtime_ns": 1793473088732622200,
+      "split": "valid",
+      "video_path": "italy_serie-a/2016-2017/2017-04-15 - 21-45 Napoli 3 - 0 Udinese/2_224p.mkv"
+    },
+    {
+      "bytes": 206621627,
+      "duration_ms": 2755003,
+      "half": 1,
+      "match_id": "spain_laliga/2014-2015/2015-05-23 - 21-30 Real Madrid 7 - 3 Getafe",
+      "source_mtime_ns": 1793473166087830900,
+      "split": "valid",
+      "video_path": "spain_laliga/2014-2015/2015-05-23 - 21-30 Real Madrid 7 - 3 Getafe/1_224p.mkv"
+    },
+    {
+      "bytes": 188789178,
+      "duration_ms": 2737003,
+      "half": 2,
+      "match_id": "spain_laliga/2014-2015/2015-05-23 - 21-30 Real Madrid 7 - 3 Getafe",
+      "source_mtime_ns": 1793473174734960400,
+      "split": "valid",
+      "video_path": "spain_laliga/2014-2015/2015-05-23 - 21-30 Real Madrid 7 - 3 Getafe/2_224p.mkv"
+    },
+    {
+      "bytes": 206227862,
+      "duration_ms": 2700003,
+      "half": 1,
+      "match_id": "spain_laliga/2015-2016/2016-03-20 - 22-30 Real Madrid 4 - 0 Sevilla",
+      "source_mtime_ns": 1793473272697999800,
+      "split": "valid",
+      "video_path": "spain_laliga/2015-2016/2016-03-20 - 22-30 Real Madrid 4 - 0 Sevilla/1_224p.mkv"
+    },
+    {
+      "bytes": 206482890,
+      "duration_ms": 2700003,
+      "half": 2,
+      "match_id": "spain_laliga/2015-2016/2016-03-20 - 22-30 Real Madrid 4 - 0 Sevilla",
+      "source_mtime_ns": 1793473273076791200,
+      "split": "valid",
+      "video_path": "spain_laliga/2015-2016/2016-03-20 - 22-30 Real Madrid 4 - 0 Sevilla/2_224p.mkv"
+    }
+  ]
+}

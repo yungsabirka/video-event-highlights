@@ -1,0 +1,8 @@
+{
+  "runtime_cap_seconds": 108000,
+  "cache_cap_bytes": 12884901888,
+  "seed": 42,
+  "bank_chunk_size": 64,
+  "audio_chunk_windows": 128,
+  "head_batch_size": 32
+}
