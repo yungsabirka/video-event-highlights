@@ -43,5 +43,8 @@ Run them from the project root, e.g. `.\.venv-dev\Scripts\python.exe scripts\run
 | SAI-40 four event classes | `run_sai_multilabel.py`, `audit_sai_multilabel.py`, `run_sai_multilabel_factorial.py`, `run_sai_tdeed_multilabel.py`, `run_sai_x3d_adaptation_probe.py`, `run_sai_x3d_adaptation_pilot.py`, matching `verify_*` | `runs/sai-multilabel*`, `runs/sai-x3d-adaptation-*` | `SAI40_Чотири_класи.md` |
 | SAI-41 Goal confirmation on new matches | `prepare_sai_goal_confirmation.py`, `run_sai_goal_confirmation_probe.py`, `verify_sai_goal_confirmation_probe.py`, `run_sai_goal_confirmation.py`, `resume_sai_goal_confirmation.py` | `runs/sai-goal-confirmation*` | `SAI41_Підтвердження_Goal.md` |
 | Reserved test panel | `run_sai_goal_test.py` | `runs/sai-goal-test` | `План_покращення_якості.md` |
+| SAI-41C seed repeats on the confirmation panel | `run_sai_goal_confirmation_seeds.py` | `runs/sai-goal-confirmation-seeds` | `SAI42_Покращення_Goal.md` |
+| SAI-42 Goal improvement and final test (normalisation, ensembles, more data) | `run_sai_goal_panel_banks.py`, `run_sai_goal_improve.py` | `runs/sai-goal-test-panel`, `runs/sai-goal-confirmation-rescore`, `runs/sai-goal-fresh-panel`, `runs/sai-goal-improve` | `SAI42_Покращення_Goal.md` |
+| Full-match retraining of the four heads and learned fusion | `run_sai_goal_retrain.py` | `runs/sai-goal-retrain` | `SAI42_Покращення_Goal.md` |
 
 `docs/STATUS.md` has the dated log of every run, including commands and checks.
