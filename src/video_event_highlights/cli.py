@@ -117,6 +117,20 @@ def _analyse_video(args) -> int:
     return 0
 
 
+def _analyse_goal(args) -> int:
+    from .inference.goal import analyse_goal
+
+    root = args.project_root.resolve()
+    output = _under(root, args.output)
+    report = analyse_goal(root, _under(root, args.video), output, args.system, args.start_seconds,
+                          args.duration_seconds, args.device)
+    _print({"ok": report["ok"], "system": args.system, "windows": report["windows"],
+            "events": len(report["events"]), "clips": len(report["clips"]),
+            "threshold": report["thresholds"][0], "seconds": round(report["elapsed_seconds"], 1),
+            "output": str(output)})
+    return 0
+
+
 def _train_head(args) -> int:
     from .training.pooling import train_pilot
 
@@ -221,6 +235,15 @@ def build_parser() -> argparse.ArgumentParser:
     analyse.add_argument("--output", type=Path, required=True, help="New output directory")
     analyse.add_argument("--start-seconds", type=float, default=0.)
     analyse.add_argument("--duration-seconds", type=float)
+    goal = command("analyse-goal", _analyse_goal,
+                   "Detect goals in one video with a frozen Goal system (video + audio) and export clips")
+    goal.add_argument("video", type=Path)
+    goal.add_argument("--output", type=Path, required=True, help="New output directory")
+    goal.add_argument("--system", choices=("x3d-audio", "fusion"), default="x3d-audio",
+                      help="x3d-audio: X3D-S + audio (default); fusion: 4 retrained modules + learned fusion (slower)")
+    goal.add_argument("--start-seconds", type=float, default=0.)
+    goal.add_argument("--duration-seconds", type=float)
+    goal.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     serve = command("serve", _serve, "Start the local demo API and UI")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=_port, default=8000)
