@@ -39,8 +39,8 @@ SEEDS, FOLDS = (42, 43, 44), 3
 FREEZE = "runs/sai-goal-confirmation-freeze/plan.json"
 RETRAIN = "runs/sai-goal-retrain"
 EXTRACTOR_NAME = {"resnet18": "ResNet-18", "x3d_s": "X3D-S", "slowfast_r50": "SlowFast-R50"}
-# Seconds of work per second of video on the RTX 2060 (bank rates measured in SAI-41A; audio measured in the demo).
-COST = {"audio": 0.012, "resnet18": 951 / 32837, "x3d_s": 4515 / 32837, "slowfast_r50": 18516 / 32837}
+# Seconds of work per second of video on the RTX 2060, measured on full 45-minute halves with this pipeline.
+COST = {"audio": 0.006, "resnet18": 0.024, "x3d_s": 0.099, "slowfast_r50": 0.43}
 
 SYSTEMS = {
     "x3d-audio": {
@@ -56,7 +56,7 @@ SYSTEMS = {
     },
     "fusion": {
         "name": "4-model fusion",
-        "short": "Most accurate, slower",
+        "short": "Most accurate",
         "description": "ResNet-18 pooling, ResNet-18 Transformer, X3D-S and SlowFast-R50 heads fine-tuned on full "
                        "matches (3 seeds x 3 folds), logistic fusion with the audio CNN",
         "families": ("resnet18", "x3d_s", "slowfast_r50"),
