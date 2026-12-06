@@ -16,7 +16,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("serve", names)
         self.assertIn("analyse-video", names)
         for name in names:
-            argv = [name, "video.mp4", "--output", "out"] if name == "analyse-video" else [name]
+            argv = [name, "video.mp4", "--output", "out"] if name in ("analyse-video", "analyse-goal") else [name]
             self.assertTrue(callable(self.parse(*argv).handler), name)
 
     def test_defaults_match_documented_paths(self):
@@ -41,6 +41,17 @@ class CliTests(unittest.TestCase):
                 self.parse("serve", "--port", "70000")
             with self.assertRaises(SystemExit):
                 self.parse("analyse-video", "video.mp4")
+
+    def test_analyse_goal_defaults_to_the_x3d_audio_system(self):
+        args = self.parse("analyse-goal", "video.mkv", "--output", "out")
+        self.assertEqual((args.system, args.device, args.start_seconds, args.duration_seconds),
+                         ("x3d-audio", "auto", 0., None))
+        self.assertEqual(self.parse("analyse-goal", "video.mkv", "--output", "out", "--system", "fusion").system, "fusion")
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                self.parse("analyse-goal", "video.mkv", "--output", "out", "--system", "other")
+            with self.assertRaises(SystemExit):
+                self.parse("analyse-goal", "video.mkv")
 
     def test_no_command_prints_help(self):
         out = io.StringIO()

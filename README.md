@@ -28,7 +28,7 @@ video ──► sliding 8 s windows ──► frozen backbone ──► temporal
 | Docs | `docs/` | Plan, protocols and result reports per experiment (Ukrainian) |
 | Research | `research/` | Literature register and source notes |
 | Writing | `writing/` | Practice report, conference article and slides |
-| Demo UI | `demo/` | Browser UI for the local demo (in progress) |
+| Demo UI | `demo/` | Browser UI for the local demo (see [Demo](#demo)) |
 
 Not in git (see `.gitignore`): datasets (`SoccerNet/`), run outputs (`runs/`, `outputs/`),
 feature caches and weights (`.cache/`), local tools such as FFmpeg (`.tools/`).
@@ -44,7 +44,7 @@ src/video_event_highlights/
   models/       temporal pooling, small Transformer, NetVLAD adapter, late score fusion
   training/     run configs, checkpoints and RNG state, MLflow tracking, losses
   evaluation/   window metrics, event spotting AP/F1 with tolerance
-  inference/    window schedule, post-processing, NMS, end-to-end video pipeline
+  inference/    window schedule, post-processing, NMS, end-to-end video pipelines (Goal systems, prototype)
   api/          local FastAPI service for the demo
   cli.py        `veh` command line
 ```
@@ -89,24 +89,84 @@ Check the environment:
 
 ## Usage
 
-Analyse one video and export highlight clips:
+Find the goals in one video and export highlight clips (frozen X3D-S + audio system;
+`--system fusion` selects the slower 4-model fusion):
 
 ```powershell
-.\.venv-dev\Scripts\veh.exe analyse-video match.mp4 --output outputs\demo --duration-seconds 600
+.\.venv-dev\Scripts\veh.exe analyse-goal match.mkv --output outputs\goal-check
 ```
 
-The output folder gets `events.json` (events with class, time and score, timing and
-memory report), `window_scores.json` and `clip-NNN.mp4` files.
+The output folder gets `events.json` (events with time and score, the model and its
+decision rule, timing and memory report), `window_scores.json` and `clip-NNN.mp4` files.
+`veh analyse-video` runs the earlier 4-class prototype in the same output format.
 
 Other commands (`veh --help` lists all): `inspect-data`, `prepare-protocol`,
 `check-clips`, `cache-features`, `train-pooling`, `train-transformer`,
 `check-video-extractors`, `resource-pilot`, `check-run`, `run-smoke`, `mlflow-ui`.
 
-Local demo API (skeleton):
+## Demo
+
+![Result page: Goal scores of X3D-S + audio over a SoccerNet half, detections, annotated goals and highlight clips](demo/screenshots/result.png)
+
+A local web app for one video. Start it from the project root:
 
 ```powershell
-.\.venv-dev\Scripts\python.exe -m uvicorn video_event_highlights.api.app:create_app --factory --host 127.0.0.1 --port 8000
+.\.venv-dev\Scripts\veh.exe serve
 ```
+
+and open http://127.0.0.1:8000. Then:
+
+1. **Choose a video**: pick a half from the SoccerNet library (validation split by default) or drag and drop your own MP4/MKV.
+2. **Choose the model and the interval**: X3D-S + audio (default) or the slower 4-model fusion; 2, 10 or 20 minutes or the
+   whole video, from any start time. The page shows the expected processing time.
+3. **Analyse**: the page shows the model and its threshold, the stage (load models, audio track, video features,
+   fuse and select, cut clips), progress and remaining time.
+4. **Explore the result**: the Goal score curve with the decision threshold, detected events (marker size = score),
+   highlight clips as bands, and SoccerNet annotations for train/validation videos. Drag on the timeline to zoom,
+   click a marker or a band to play that moment, use ← / → for the previous/next clip, and the *Min. score* slider
+   to keep only confident detections. The card below shows the model, the decision rule, its measured quality and
+   where the time went.
+
+![Start page: video library, model choice and interval](demo/screenshots/new-analysis.png)
+
+**What *Analyse* runs.** The frozen Goal systems of the thesis, end to end on the chosen video
+(`veh analyse-goal`, `src/video_event_highlights/inference/goal.py`):
+
+```text
+video ─► 8 s windows every 1 s ─► frozen extractor features ─► temporal head (32 s context) ─► video score ─┐
+   └───► audio track ─► log-mel spectrogram ─► audio CNN ─► audio score ────────────────────────────────────┤
+          highlight clips ◄─ merge ±10 s ◄─ frozen threshold ◄─ smoothing + temporal NMS ◄─ score fusion ◄──┘
+```
+
+| Model | Quality on new matches (Goal, ±2.5 s) | Time for a 45-min half, RTX 2060 |
+|---|---|---|
+| **X3D-S + audio** (default): frozen X3D-S features, context head, audio CNN, audio weight 0.5, threshold 0.453 | 86 TP / 29 FP / 24 FN, F1 0.764 on 30 matches | about 5 min (9–10× faster than real time) |
+| **4-model fusion**: ResNet-18 pooling and Transformer, X3D-S and SlowFast-R50 heads fine-tuned on full matches (3 seeds × 3 folds), logistic fusion with audio, threshold 0.959 | 39 TP / 12 FP / 3 FN, F1 0.839 on 12 matches | about 25 min (1.8× faster than real time) |
+
+Weights, audio weight, fusion coefficients, post-processing and thresholds are the frozen ones of the experiments,
+fitted on the development matches only; nothing is fitted on the analysed video. The pipeline reuses the functions of
+the experiment launchers, and `tools/verify_goal_demo.py` checks one analysed half against the cached experiment scores:
+
+| Checked half | Model | Largest window-score difference | Events | Counts of the match vs report | Time |
+|---|---|---|---|---|---|
+| West Ham – Manchester City, 1st half (confirmation panel) | X3D-S + audio | 4.9e-10 video, 0 audio | 2 of 2 equal | 3 TP / 1 FP / 1 FN, equal | 4 min 50 s |
+| Crystal Palace – Liverpool, 1st half (12-match panel), run from the web page | X3D-S + audio | 8.1e-10 video, 0 audio | 5 of 5 equal (all 5 goals of the half, no false alarm) | 6 TP / 1 FP / 0 FN, equal | 4 min 37 s |
+| Crystal Palace – Liverpool, 1st half (12-match panel) | 4-model fusion | 4.6e-7 (largest of the 4 models), 0 audio | 4 of 4 equal (4 of 5 goals, no false alarm) | 5 TP / 1 FP / 1 FN, equal | 25 min 19 s |
+
+The tolerance of the check is 1e-4; peak GPU memory was 150 MB (X3D-S + audio) and 267 MB (fusion) of tensors.
+
+The earlier 4-class ResNet-18 prototype (`veh analyse-video`) stays available as a third choice; its detections are
+candidates, not verified events.
+
+**Frozen experiment results in the demo.** `tools/build_sai41_demo.py` turns the frozen SAI-41B confirmation scores of
+the SlowFast-R50 binary head with audio (21 TP / 8 FP / 5 FN on the 6 confirmation matches) into read-only result
+pages for all 12 halves (`outputs/sai41-NN-<match>-h<half>/`, listed in the sidebar). No model runs for them.
+
+![Frozen SAI-41B result of one confirmation half](demo/screenshots/frozen-result.png)
+
+New results go to `outputs/demo/jobs/<id>/result/` (`events.json`, `window_scores.json`, `clip-NNN.mp4`). Analyses run
+one at a time in a separate process, so the web server never loads PyTorch. Test-split labels are never shown, as the experiment protocol keeps them closed.
+More in `demo/README.md`; the API is documented at http://127.0.0.1:8000/docs.
 
 ## Experiments
 
