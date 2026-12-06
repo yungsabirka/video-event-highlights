@@ -6,13 +6,32 @@ const FALLBACK = ["#2fd18b", "#ff9f5a", "#7aa2ff", "#e879f9"];
 const TIMING = [["decode", "Decode", "#5cc8ff"], ["transform", "Resize & normalise", "#7aa2ff"],
   ["extract", "ResNet-18 features", "#b48cff"], ["head", "Temporal head", "#ff6b8a"],
   ["postprocess", "Event selection", "#ffc53d"], ["export", "Clip export", "#2fd18b"], ["startup", "Start-up", "#5f6b7c"]];
-const STAGES = ["starting", "analysing", "selecting", "exporting"];
-const STAGE_TEXT = { queued: "Waiting in queue", starting: "Loading model and calibrating thresholds",
+const GOAL_TIMING = [["audio", "Audio track", "#5cc8ff"], ["resnet18", "ResNet-18 features", "#7aa2ff"],
+  ["x3d_s", "X3D-S features", "#b48cff"], ["slowfast_r50", "SlowFast-R50 features", "#e879f9"],
+  ["heads", "Temporal heads", "#ff6b8a"], ["postprocess", "Fusion & event selection", "#ffc53d"],
+  ["export", "Clip export", "#2fd18b"], ["startup", "Start-up", "#5f6b7c"]];
+const STEPS = {
+  prototype: [["starting", "Load model"], ["analysing", "Scan windows"], ["selecting", "Select events"], ["exporting", "Cut clips"]],
+  goal: [["starting", "Load models"], ["audio", "Audio track"], ["video", "Video features"], ["selecting", "Fuse & select"], ["exporting", "Cut clips"]],
+};
+const STAGE_TEXT = { queued: "Waiting in queue", starting: "Loading the models",
+  audio: "Scoring the audio track", video: "Extracting video features",
   analysing: "Scanning sliding windows", selecting: "Selecting events", exporting: "Cutting highlight clips",
   finishing: "Saving results", done: "Done", failed: "Analysis failed", cancelled: "Cancelled" };
+const PIPELINE = {
+  "x3d-audio": [["Sliding windows", "8 s windows every second, 32 s context"], ["Frozen X3D-S", "Kinetics-400 clip features, 4 clips per window"],
+    ["Audio branch", "Log-mel spectrogram CNN on the same windows"], ["Score fusion", "Temporal head + audio, weight fixed on 6 matches"],
+    ["Highlights", "Frozen threshold, temporal NMS, ±10 s clips"]],
+  "fusion": [["Sliding windows", "8 s windows every second, 32 s context"], ["Three frozen extractors", "ResNet-18, X3D-S and SlowFast-R50"],
+    ["Four temporal modules", "Fine-tuned on full matches, 3 seeds × 3 folds"], ["Learned fusion", "Logistic regression over 4 models + audio"],
+    ["Highlights", "Frozen threshold, temporal NMS, ±10 s clips"]],
+  "prototype": [["Sliding windows", "8 s windows every second, 16 frames each"], ["Frozen backbone", "ImageNet ResNet-18 frame features"],
+    ["Temporal head", "Per-window scores for 4 event classes"], ["Pilot thresholds", "Tuned on 32 pilot validation windows"],
+    ["Highlights", "Thresholds, temporal NMS, ±10 s clips"]],
+};
 
 const state = {
-  info: null, jobs: [], library: null, libSplit: "valid", libQuery: "",
+  info: null, system: null, jobs: [], library: null, libSplit: "valid", libQuery: "",
   selected: null, lengthSec: 0, startSec: 0,
   jobId: null, poll: null, result: null, resultJobId: null,
   visible: new Set(), focus: null, minScore: 0, showGT: true,
@@ -76,9 +95,51 @@ async function refreshInfo() {
       $("server-text").textContent = `Ready${device ? ` · ${device}` : ""}`;
     }
     $("device-note").textContent = `Runs locally on ${device || "the configured device"} · one video at a time · results are kept in outputs/demo`;
+    if (!state.system) {
+      state.system = (state.info.systems.find((x) => x.default && x.available) || state.info.systems.find((x) => x.available))?.id || null;
+      renderSystems(); renderPipeline();
+    }
+    applyPreset();
   } catch (_) {
     pill.className = "pill err"; $("server-text").textContent = "Server offline";
   }
+}
+
+// #/new?video=<path>&system=<id> opens the start page with a video and a model already chosen.
+function applyPreset() {
+  const wanted = state.wantSystem;
+  if (!wanted || !state.info) return;
+  state.wantSystem = null;
+  if (systemOf(wanted)?.available && state.system !== wanted) { state.system = wanted; renderSystems(); renderPipeline(); }
+}
+const systemOf = (id) => state.info?.systems?.find((x) => x.id === id);
+const SYSTEM_NAMES = { "x3d-audio": "X3D-S + audio", fusion: "4-model fusion", prototype: "ResNet-18 prototype" };
+const systemName = (id) => systemOf(id)?.name || SYSTEM_NAMES[id] || id;
+const roughly = (seconds) => seconds < 90 ? `${Math.max(10, Math.round(seconds / 10) * 10)} s` : `${Math.round(seconds / 60)} min`;
+function intervalSeconds() {
+  const v = state.selected;
+  if (!v) return null;
+  const total = v.duration_ms / 1000, begin = Math.min(state.startSec, total);
+  return Math.max(0, (state.lengthSec ? Math.min(total, begin + state.lengthSec) : total) - begin);
+}
+function renderSystems() {
+  const systems = state.info?.systems || [], span = intervalSeconds();
+  $("systems").innerHTML = systems.map((x) => {
+    const ref = x.reference, cost = x.seconds_per_video_second;
+    const time = cost && span ? `≈ ${roughly(cost * span + 15)} on the GPU` : cost ? `≈ ${roughly(cost * 2700)} per 45-min half on the GPU` : "fast, video only";
+    return `<button class="system" role="radio" data-system="${esc(x.id)}" aria-checked="${state.system === x.id}" ${x.available ? "" : "disabled"}
+        title="${esc(x.available ? x.description : "Not installed here: " + x.missing.join(", "))}">
+      <span class="radio"></span>
+      <span class="sys-name">${esc(x.name)}<small>${esc(x.short)}</small></span>
+      <span class="sys-f1">${ref ? `F1 ${ref.f1.toFixed(3)} <small>· ${ref.matches} matches</small>` : ""}</span>
+      <span class="sys-sub">${esc(x.classes.length > 1 ? `${x.classes.length} classes` : x.classes[0])} · ${esc(x.extractors.join(" + "))}${x.id === "prototype" ? "" : " + audio"} · ${x.available ? time : "not installed here"}</span>
+    </button>`;
+  }).join("");
+}
+function renderPipeline() {
+  const steps = PIPELINE[state.system] || PIPELINE.prototype;
+  $("pipeline-strip").innerHTML = steps.map(([title, text], i) =>
+    `<div><span class="ps-num">0${i + 1}</span><strong>${esc(title)}</strong><span>${esc(text)}</span></div>`).join("");
 }
 
 function jobTitle(job) {
@@ -92,9 +153,8 @@ function jobSub(job) {
   if (job.status === "failed") return `${half}Failed`;
   if (job.status === "cancelled") return `${half}Cancelled`;
   const span = job.duration_seconds ? duration(job.duration_seconds) : "whole video";
-  const when = new Date((job.finished || job.created) * 1000);
-  const date = when.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  return `${half}${span} · ${job.origin === "earlier" ? job.result_dir.split("/").pop() : date}`;
+  if (job.origin === "earlier") return `${half}${span} · ${job.result_dir.split("/").pop()}`;
+  return `${half}${span} · ${systemName(job.system)}`;
 }
 async function refreshJobs() {
   try { state.jobs = await api("/api/jobs"); } catch (_) { return; }
@@ -127,6 +187,10 @@ async function route() {
     refreshJobs();
     show("view-new");
     loadLibrary();
+    state.wantSystem = state.viewParams.get("system");
+    applyPreset();
+    const video = state.viewParams.get("video");
+    if (video && state.selected?.video !== video) selectVideo(video);
   }
   window.scrollTo({ top: 0 });
 }
@@ -179,6 +243,7 @@ function updateInterval() {
   const start = parseClock($("start-input").value);
   $("start-input").style.borderColor = start == null ? "var(--danger)" : "";
   state.startSec = start ?? 0;
+  renderSystems();
   if (!v) { $("interval-hint").textContent = ""; $("range-fill").style.cssText = "left:0;width:0"; return; }
   const total = v.duration_ms / 1000;
   const begin = Math.min(state.startSec, total);
@@ -193,7 +258,8 @@ async function startAnalysis() {
   button.disabled = true;
   try {
     const job = await api("/api/jobs", { method: "POST", body: JSON.stringify({
-      video: state.selected.video, start_seconds: state.startSec, duration_seconds: state.lengthSec || null }) });
+      video: state.selected.video, start_seconds: state.startSec, duration_seconds: state.lengthSec || null,
+      system: state.system }) });
     location.hash = `#/job/${job.id}`;
   } catch (error) { toast(error.message, true); button.disabled = false; }
 }
@@ -252,14 +318,24 @@ function renderJob(job) {
   $("job-pct").textContent = `${pct}%`;
   $("job-bar").style.width = `${Math.max(2, pct)}%`;
   $("job-bar").parentElement.classList.toggle("indeterminate", active && job.stage === "analysing" && !job.windows_done);
-  const current = STAGES.indexOf(job.stage === "finishing" ? "exporting" : job.stage);
-  document.querySelectorAll("#stepper li").forEach((li, i) => {
-    li.className = job.status === "done" || (current > i) ? "done" : current === i && active ? "active" : "";
-  });
+  const goal = job.system !== "prototype", steps = STEPS[goal ? "goal" : "prototype"];
+  const current = steps.findIndex(([stage]) => stage === (job.stage === "finishing" ? "exporting" : job.stage));
+  $("stepper").style.setProperty("--steps", steps.length);
+  $("stepper").innerHTML = steps.map(([, label], i) => `<li class="${job.status === "done" || current > i ? "done" : current === i && active ? "active" : ""}">
+    <span class="st-dot"></span><span>${esc(label)}</span></li>`).join("");
+  const system = systemOf(job.system), chips = [systemName(job.system)];
+  if (system?.threshold != null) chips.push(`threshold ${system.threshold.toFixed(3)}`);
+  if (system?.audio_weight != null) chips.push(`audio weight ${system.audio_weight}`);
+  if (system?.reference) chips.push(`F1 ${system.reference.f1.toFixed(3)} on ${system.reference.matches} new matches`);
+  $("job-model").innerHTML = chips.map((c) => `<span class="meta-chip">${esc(c)}</span>`).join("");
+  if (job.detail && active && job.status === "running") $("job-eyebrow").textContent = `${STAGE_TEXT[job.stage] || job.stage} · ${job.detail}`;
   $("job-windows").textContent = job.windows_total ? `${num(job.windows_done || 0)} / ${num(job.windows_total)}` : "–";
-  $("job-clips").textContent = job.stage === "exporting" || job.stage === "finishing" ? num(job.clips_done) : "–";
+  const counting = goal && active && job.detail && job.unit_total && job.stage !== "exporting";
+  $("job-unit-label").textContent = counting ? job.detail[0].toUpperCase() + job.detail.slice(1) : "Clips cut";
+  $("job-clips").textContent = counting ? `${num(job.unit_done)} / ${num(job.unit_total)}`
+    : job.stage === "exporting" || job.stage === "finishing" ? num(job.clips_done) : "–";
   $("job-elapsed").textContent = job.elapsed_seconds != null ? duration(job.elapsed_seconds) : "–";
-  $("job-eta").textContent = job.eta_seconds != null ? `≈ ${duration(job.eta_seconds)}` : active && ["starting", "analysing"].includes(job.stage) ? "estimating…" : "–";
+  $("job-eta").textContent = job.eta_seconds != null ? `≈ ${duration(job.eta_seconds)}` : active && ["starting", "analysing", "audio", "video"].includes(job.stage) ? "estimating…" : "–";
   $("cancel-btn").hidden = !active;
   const failed = job.status === "failed" || job.status === "cancelled";
   $("job-error").hidden = !failed;
@@ -317,7 +393,9 @@ function clipsWithVisible() {
 function renderResultHead() {
   const { job, summary, annotations } = state.result;
   const m = job.match;
-  $("res-eyebrow").textContent = summary.model ? `${summary.model.source.split(" (")[0]} · ${summary.model.name}`
+  const finished = new Date(job.finished * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+  $("res-eyebrow").textContent = summary.model?.live ? `Analysis complete · ${finished} · ${summary.model.name}`
+    : summary.model ? `${summary.model.source.split(" (")[0]} · ${summary.model.name}`
     : job.origin === "earlier" ? `Earlier analysis · ${job.result_dir}` : `Analysis complete · ${new Date(job.finished * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
   $("res-title").textContent = m ? m.title : job.video_name;
   const chips = [];
@@ -349,6 +427,9 @@ function renderKpis() {
   const span = (summary.analysis_end_ms - summary.analysis_start_ms) / 1000;
   const speed = summary.real_time_factor ? 1 / summary.real_time_factor : null;
   const label = summary.model ? `${state.focus} detections` : state.focus === "Goal" ? "Goal candidates" : `${state.focus} candidates`;
+  const live = summary.model?.live, counts = summary.model?.half_counts;
+  const timeKpi = `<div class="kpi"><div class="k-label">Processing time</div><div class="k-value">${duration(summary.end_to_end_seconds ?? summary.elapsed_seconds)}</div>
+      <div class="k-sub">${live ? `${clock(span * 1000)} of video · ` : ""}${speed ? `${speed >= 10 ? Math.round(speed) : speed.toFixed(1)}× faster than real time` : ""}</div></div>`;
   $("kpis").innerHTML = `
     <div class="kpi focus" style="${state.focus !== "Goal" ? `--goal:${color(state.focus)}` : ""}">
       <div class="k-label">${esc(label)}</div>
@@ -357,11 +438,10 @@ function renderKpis() {
     </div>
     <div class="kpi"><div class="k-label">Highlight clips</div><div class="k-value">${num(clips.length)}</div>
       <div class="k-sub">${duration(clipSeconds)} of video${events.length !== focusEvents.length ? ` · ${num(events.length)} events shown` : ""}</div></div>
+    ${live && counts ? confirmationKpi(summary.model) : `
     <div class="kpi"><div class="k-label">Video analysed</div><div class="k-value">${clock(span * 1000)}</div>
-      <div class="k-sub">${num(summary.windows)} windows · ${(state.info?.window_ms ?? 8000) / 1000} s every ${(state.info?.stride_ms ?? 1000) / 1000} s</div></div>
-    ${summary.model?.half_counts ? confirmationKpi(summary.model) : `
-    <div class="kpi"><div class="k-label">Processing time</div><div class="k-value">${duration(summary.end_to_end_seconds ?? summary.elapsed_seconds)}</div>
-      <div class="k-sub">${speed ? `${speed >= 10 ? Math.round(speed) : speed.toFixed(1)}× faster than real time` : ""}</div></div>`}`;
+      <div class="k-sub">${num(summary.windows)} windows · ${(state.info?.window_ms ?? 8000) / 1000} s every ${(state.info?.stride_ms ?? 1000) / 1000} s</div></div>`}
+    ${counts && !live ? confirmationKpi(summary.model) : timeKpi}`;
 }
 function confirmationKpi(model) {
   const { tp, fp, fn } = model.half_counts, tol = (model.tolerance_ms ?? 2500) / 1000;
@@ -685,6 +765,7 @@ function renderModel() {
     <div class="notice"><svg viewBox="0 0 20 20"><path d="M10 3l8 14H2z"/><path d="M10 8v4M10 14.5v.01"/></svg>
       <span><b>Prototype model.</b> The temporal head was trained on a small pilot set (${esc(summary.prototype.replaceAll("_", " "))}).
       Detections are candidates for review, not verified events; thresholds were tuned on pilot validation windows only.</span></div>` : "";
+  if (summary.model?.live) return renderGoalModel(summary.model, summary);
   if (summary.model) return renderEvaluatedModel(summary.model);
   const gpu = summary.peak_cuda_allocated_bytes, ram = summary.peak_process_working_set_bytes;
   $("model-card").innerHTML = `
@@ -703,6 +784,44 @@ function renderModel() {
       <h3>Where the time went</h3>
       <div class="timing-bar">${TIMING.map(([key, , c]) => `<span style="width:${((timings[key] || 0) / total) * 100}%;background:${c}" title="${key}"></span>`).join("")}</div>
       <div class="timing-legend">${TIMING.map(([key, label, c]) => `<span><i style="background:${c}"></i>${label}<b>${duration(timings[key] || 0)}</b></span>`).join("")}</div>
+    </div>`;
+}
+
+function renderGoalModel(model, summary) {
+  const v = model.postprocessing || {}, ref = model.reference, half = model.half_counts;
+  const timings = summary.timing_seconds || {}, rows = GOAL_TIMING.filter(([key]) => timings[key] != null);
+  const total = rows.reduce((a, [key]) => a + timings[key], 0) || 1;
+  const gaps = Object.values(model.decode_gap_windows || {}).reduce((a, b) => Math.max(a, b), 0);
+  const gpu = summary.peak_cuda_allocated_bytes, ram = summary.peak_process_working_set_bytes;
+  const notes = [];
+  if (!model.audio_usable_windows) notes.push("This video has no usable audio track, so the video scores are used alone.");
+  if (gaps) notes.push(`${gaps} windows could not be decoded and got a video score of 0.`);
+  const precision = ref && ref.tp + ref.fp ? ref.tp / (ref.tp + ref.fp) : 0, recall = ref && ref.tp + ref.fn ? ref.tp / (ref.tp + ref.fn) : 0;
+  $("model-card").innerHTML = `
+    <div>
+      <h3>Model & settings</h3>
+      <div class="notice notice-info"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.01"/></svg>
+        <span><b>Frozen system, nothing is fitted on this video.</b> ${esc(model.fitted_on)}. ${esc(notes.join(" "))}</span></div>
+      <dl class="facts">
+        <dt>Model</dt><dd>${esc(model.description)}</dd>
+        <dt>Source</dt><dd>${esc(model.source)}</dd>
+        <dt>Fusion</dt><dd>${esc(model.fusion)}${model.audio_weight != null ? ` · audio weight ${model.audio_weight}` : ""}</dd>
+        <dt>Decision rule</dt><dd>Threshold ${model.threshold.toFixed(3)} (${esc(model.threshold_policy.replaceAll("_", " "))} on the fitting matches),
+          smoothing over ${2 * (v.smooth_radius ?? 0) + 1} windows, one event per ${(v.radius_ms ?? 0) / 1000} s</dd>
+        <dt>Audio</dt><dd>${num(model.audio_usable_windows)} of ${num(summary.windows)} windows have audio</dd>
+        <dt>Device</dt><dd>${esc((summary.device || "").toUpperCase() || "–")}${gpu ? ` · peak ${bytes(gpu)} GPU memory` : ""}${ram ? ` · ${bytes(ram)} RAM` : ""}</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Measured quality · Goal, ±${(model.tolerance_ms ?? 2500) / 1000} s</h3>
+      <div class="panel-stats">
+        ${ref ? `<div><span>${esc(ref.panel)}</span><b>${ref.tp} TP · ${ref.fp} FP · ${ref.fn} FN</b></div>
+        <div><span>F1 · precision · recall</span><b>${ref.f1.toFixed(3)} · ${Math.round(precision * 100)}% · ${Math.round(recall * 100)}%</b></div>` : ""}
+        ${half ? `<div><span>This video vs SoccerNet annotations</span><b>${half.tp} TP · ${half.fp} FP · ${half.fn} FN</b></div>` : ""}
+      </div>
+      <h3>Where the time went</h3>
+      <div class="timing-bar">${rows.map(([key, , c]) => `<span style="width:${(timings[key] / total) * 100}%;background:${c}" title="${key}"></span>`).join("")}</div>
+      <div class="timing-legend">${rows.map(([key, label, c]) => `<span><i style="background:${c}"></i>${label}<b>${duration(timings[key])}</b></span>`).join("")}</div>
     </div>`;
 }
 
@@ -751,6 +870,10 @@ function wire() {
     renderLibrary();
   });
   $("library").addEventListener("click", (e) => { const b = e.target.closest("button[data-video]"); if (b) selectVideo(b.dataset.video); });
+  $("systems").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-system]"); if (!b || b.disabled) return;
+    state.system = b.dataset.system; renderSystems(); renderPipeline();
+  });
   $("length-tabs").addEventListener("click", (e) => {
     const button = e.target.closest("button"); if (!button) return;
     state.lengthSec = Number(button.dataset.length);

@@ -13,6 +13,8 @@ import sys
 import threading
 from pathlib import Path
 
+from ..evaluation.spotting import match_ranked
+
 SOCCERNET = Path("SoccerNet/videos-224p")
 SPLITS = ("train", "valid", "test")
 # Annotations of these splits may be shown next to the detections. The test split
@@ -93,6 +95,15 @@ class Library:
         return {"split": split, "available": True, "events": events}
 
 
+def half_counts(events: list[dict], annotations: list[dict], name: str, tolerance_ms: float) -> dict:
+    """TP/FP/FN of one class in one video with the matching of the evaluation protocol: detections in score
+    order take the nearest free annotation within the tolerance."""
+    truth = sorted(a["timestamp_ms"] for a in annotations if a["class"] == name)
+    detected = [{"video": "", "timestamp_ms": e["timestamp_ms"], "score": e["score"]} for e in events if e["class"] == name]
+    tp = sum(match is not None for match in match_ranked(detected, {"": truth}, tolerance_ms)[1])
+    return {"tp": tp, "fp": len(detected) - tp, "fn": len(truth) - tp}
+
+
 def load_result(folder: Path) -> dict:
     """Compact view of one analyse-video output folder for the browser."""
     report = json.loads((folder / "events.json").read_text(encoding="utf-8"))
@@ -119,9 +130,9 @@ def load_result(folder: Path) -> dict:
         "prototype", "head_architecture", "video_duration_ms", "analysis_start_ms", "analysis_end_ms",
         "video_width", "video_height", "windows", "thresholds", "elapsed_seconds", "end_to_end_seconds",
         "real_time_factor", "peak_cuda_allocated_bytes", "peak_process_working_set_bytes",
-        "checkpoint_sha256", "decoded_frames", "extracted_frames", "reused_frames")}
+        "checkpoint_sha256", "decoded_frames", "extracted_frames", "reused_frames", "device")}
     summary["timing_seconds"] = timings
-    summary["model"] = report.get("model")   # set for imported, evaluated results (e.g. SAI-41B)
+    summary["model"] = report.get("model")   # set for the Goal systems and for imported, evaluated results (SAI-41B)
     return {"classes": classes, "summary": summary, "events": events, "clips": clips, "curve": curve,
             "video": report.get("video")}
 

@@ -15,8 +15,9 @@ from pathlib import Path
 from fastapi import HTTPException
 
 from video_event_highlights.api.app import create_app
-from video_event_highlights.api.jobs import JobManager, failure_message, safe_name
-from video_event_highlights.api.results import Library, load_result
+from video_event_highlights.api.jobs import Job, JobManager, failure_message, pipeline_command, safe_name
+from video_event_highlights.api.results import Library, half_counts, load_result
+from video_event_highlights.inference import goal
 
 CLASSES = ["Goal", "Substitution", "Corner", "Shots on target"]
 
@@ -47,6 +48,47 @@ FAKE_PIPELINE = textwrap.dedent("""
 """) % {"classes": CLASSES}
 
 
+# Stands in for ``veh analyse-goal``: the same PROGRESS lines and result files, no model.
+FAKE_GOAL = textwrap.dedent("""
+    import json, sys, time
+    from pathlib import Path
+    output = Path(sys.argv[1]); output.mkdir(parents=True)
+    def progress(stage, done, total, fraction):
+        print("PROGRESS " + json.dumps({"stage": stage, "done": done, "total": total, "fraction": fraction}), flush=True)
+    progress("starting", 0, 0, 0.0)
+    progress("audio", 13, 13, 0.1)
+    progress("x3d_s", 32, 64, 0.5)
+    time.sleep(0.6)
+    progress("exporting", 1, 1, 0.99)
+    rows = [{"start_ms": s * 1000, "end_ms": s * 1000 + 8000, "scores": [0.9 if s == 5 else 0.1], "fused": 0.5,
+             "audio": 0.2, "audio_usable": True, "video": {"x3d": 0.6}} for s in range(13)]
+    (output / "clip-001.mp4").write_bytes(b"not really a video")
+    report = {"ok": True, "classes": ["Goal"], "events": [{"class": "Goal", "timestamp_ms": 9000.0, "score": 0.9}],
+              "model": {"system": "x3d-audio", "name": "X3D-S + audio", "live": True, "threshold": 0.45,
+                        "tolerance_ms": 2500},
+              "clips": [{"start_ms": 0, "end_ms": 19000.0, "event_indices": [0], "file": "clip-001.mp4",
+                         "actual_duration_ms": 19000}],
+              "windows": 13, "analysis_start_ms": 0, "analysis_end_ms": 20000, "thresholds": [0.45],
+              "elapsed_seconds": 1.0, "timing_seconds": {"x3d_s": 0.6, "export": 0.2}}
+    (output / "window_scores.json").write_text(json.dumps(rows))
+    (output / "events.json").write_text(json.dumps(report))
+""")
+
+
+def fake_goal_command(root, config, video, output, job):
+    return [sys.executable, "-c", FAKE_GOAL, str(output)]
+
+
+def install_x3d_audio(root: Path) -> None:
+    """The files the X3D-S + audio system looks for, with a small frozen operating point."""
+    for name in goal.SYSTEMS["x3d-audio"]["requires"]:
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_bytes(b"")
+    point = {"audio_weight": 0.5, "offset_regressor": None, "thresholds": {goal.PRIMARY: 0.45},
+             "variant": {"method": "hard", "peak_radius": 0, "radius_ms": 6000, "smooth_radius": 1}}
+    (root / goal.FREEZE).write_text(json.dumps({"candidates": {"x3d-binary": {"modes": {"video_plus_audio": point}}}}))
+
+
 def fake_command(mode):
     def command(root, config, video, output, job):
         return [sys.executable, "-c", FAKE_PIPELINE, str(output), mode]
@@ -60,7 +102,8 @@ class FakeProbeManager(JobManager):
 
 def make_root(base: Path) -> Path:
     (base / "configs").mkdir()
-    (base / "configs/task.toml").write_text("[window]\nduration_ms = 8000\ninference_stride_ms = 1000\n")
+    (base / "configs/task.toml").write_text(
+        f"[task]\nclasses = {json.dumps(CLASSES)}\n[window]\nduration_ms = 8000\ninference_stride_ms = 1000\n")
     (base / "videos").mkdir()
     (base / "videos/match.mp4").write_bytes(b"\0")
     return base
@@ -179,6 +222,86 @@ class JobManagerTests(unittest.TestCase):
                 endpoints["/api/jobs/{job_id}/clips/{name}"](job.id, name)
         with self.assertRaises(HTTPException):
             endpoints["/api/jobs/{job_id}/result"]("missing")
+
+
+class GoalSystemTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = make_root(Path(self.temp.name))
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def manager(self):
+        return FakeProbeManager(self.root, self.root / "configs/inference.toml", command=fake_goal_command,
+                                poll_seconds=0.02)
+
+    def test_without_the_frozen_files_the_prototype_stays_the_default(self):
+        manager = self.manager()
+        self.assertEqual(manager.default_system, "prototype")
+        self.assertEqual([(item["id"], item["available"]) for item in manager.systems],
+                         [("x3d-audio", False), ("fusion", False)])
+        with self.assertRaisesRegex(ValueError, "not installed"):
+            manager.submit("videos/match.mp4", system="x3d-audio")
+        with self.assertRaisesRegex(ValueError, "Unknown system"):
+            manager.submit("videos/match.mp4", system="other")
+
+    def test_goal_job_follows_the_progress_lines(self):
+        install_x3d_audio(self.root)
+        manager = self.manager()
+        self.assertEqual(manager.default_system, "x3d-audio")
+        with self.assertRaisesRegex(ValueError, "at least 8 seconds"):
+            manager.submit("videos/match.mp4", 15., None)
+        job = manager.submit("videos/match.mp4")
+        self.assertEqual((job.system, job.windows_total), ("x3d-audio", 13))
+        seen, deadline = set(), time.time() + 30
+        while manager.get(job.id).status in ("queued", "running") and time.time() < deadline:
+            current = manager.get(job.id)
+            seen.add((current.stage, current.detail, current.unit_done, current.unit_total))
+            time.sleep(0.01)
+        self.assertIn(("video", "X3D-S clips", 32, 64), seen)
+        job = wait_for(manager, job.id)
+        self.assertEqual((job.status, job.progress, job.windows_done, job.clips_done, job.detail),
+                         ("done", 1., 13, 1, None))
+        self.assertIsNone(manager.window_rate)      # the prototype's window rate is not taken from Goal runs
+        self.assertEqual(json.loads((manager.job_dir(job.id) / "job.json").read_text(encoding="utf-8"))["system"],
+                         "x3d-audio")
+
+    def test_info_lists_the_systems_and_the_result_keeps_the_model(self):
+        install_x3d_audio(self.root)
+        manager = self.manager()
+        app = create_app(self.root, manager=manager)
+        endpoints = {route.path: route.endpoint for route in app.routes if hasattr(route, "endpoint")}
+        systems = {item["id"]: item for item in endpoints["/api/info"]()["systems"]}
+        self.assertEqual(list(systems), ["x3d-audio", "fusion", "prototype"])
+        self.assertEqual((systems["x3d-audio"]["default"], systems["x3d-audio"]["threshold"],
+                          systems["x3d-audio"]["audio_weight"]), (True, 0.45, 0.5))
+        self.assertFalse(systems["fusion"]["available"])
+        self.assertEqual(systems["prototype"]["classes"], CLASSES)
+        job = wait_for(manager, manager.submit("videos/match.mp4", system="x3d-audio").id)
+        result = endpoints["/api/jobs/{job_id}/result"](job.id)
+        self.assertEqual((result["classes"], result["summary"]["model"]["threshold"]), (["Goal"], 0.45))
+        self.assertEqual(result["events"][0]["clip"], "clip-001.mp4")
+        self.assertNotIn("half_counts", result["summary"]["model"])   # not an annotated SoccerNet half
+
+    def test_pipeline_command_selects_the_pipeline_by_system(self):
+        root, video = Path("project"), Path("project/videos/match.mp4")
+        job = Job(id="j", video="videos/match.mp4", video_name="match.mp4", result_dir="out", created=0.,
+                  start_seconds=60., duration_seconds=120., system="fusion")
+        command = pipeline_command(root, root / "configs/inference.toml", video, root / "out", job)
+        self.assertEqual(command[3:7], ["analyse-goal", str(video), "--system", "fusion"])
+        self.assertEqual(command[-4:], ["--start-seconds", "60.0", "--duration-seconds", "120.0"])
+        job.system = "prototype"
+        command = pipeline_command(root, root / "configs/inference.toml", video, root / "out", job)
+        self.assertEqual(command[3:6], ["analyse-video", str(video), "--config"])
+
+    def test_half_counts_match_each_goal_once(self):
+        truth = [{"class": "Goal", "timestamp_ms": 10000}, {"class": "Goal", "timestamp_ms": 60000},
+                 {"class": "Corner", "timestamp_ms": 30000}]
+        events = [{"class": "Goal", "timestamp_ms": 11000., "score": 0.9},     # hit
+                  {"class": "Goal", "timestamp_ms": 9000., "score": 0.8},      # second detection of the same goal
+                  {"class": "Goal", "timestamp_ms": 30000., "score": 0.7}]     # nothing annotated as Goal here
+        self.assertEqual(half_counts(events, truth, "Goal", 2500), {"tp": 1, "fp": 2, "fn": 1})
 
 
 class LibraryTests(unittest.TestCase):

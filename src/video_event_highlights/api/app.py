@@ -1,14 +1,15 @@
 """Local FastAPI service for the offline highlight demo.
 
-The service wraps the unchanged ``veh analyse-video`` pipeline
-(:func:`video_event_highlights.inference.pipeline.analyse_video`) and serves the
+The service runs the frozen Goal systems of
+:mod:`video_event_highlights.inference.goal` (``veh analyse-goal``; X3D-S + audio by
+default) or the earlier 4-class prototype (``veh analyse-video``) and serves the
 browser UI from ``demo/``:
 
-- ``GET  /api/info``                         model, config and queue state;
+- ``GET  /api/info``                         systems, config and queue state;
 - ``GET  /api/videos``                       SoccerNet halves from the official manifests;
 - ``GET  /api/videos/info?video=``           duration and size of one video;
 - ``PUT  /api/uploads?name=``                upload a video (raw request body);
-- ``POST /api/jobs``                         start analysing one video (path + optional interval);
+- ``POST /api/jobs``                         start analysing one video (path, optional interval and system);
 - ``GET  /api/jobs``, ``GET /api/jobs/{id}``  status and progress;
 - ``POST /api/jobs/{id}/cancel``             stop a queued or running analysis;
 - ``GET  /api/jobs/{id}/result``             events, score curve, clips and open-split annotations;
@@ -17,7 +18,8 @@ browser UI from ``demo/``:
 
 Run with ``veh serve`` or ``uvicorn video_event_highlights.api.app:create_app --factory``.
 The service binds to 127.0.0.1 and processes one video at a time.
-Set ``VEH_DEMO_CONFIG`` to use another inference config (for example a CPU one).
+Set ``VEH_DEMO_CONFIG`` to use another prototype config (for example a CPU one) and
+``VEH_DEMO_DEVICE`` (``auto``, ``cuda`` or ``cpu``) for the Goal systems.
 """
 
 from __future__ import annotations
@@ -34,8 +36,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .. import __version__
-from .jobs import CLIP_NAME, VIDEO_SUFFIXES, JobManager, safe_name
-from .results import Library, load_result, poster
+from .jobs import CLIP_NAME, PROTOTYPE, VIDEO_SUFFIXES, JobManager, safe_name
+from .results import Library, half_counts, load_result, poster
 
 
 RESULT_FILES = {"events.json", "window_scores.json", "calibration.json"}
@@ -45,6 +47,7 @@ class JobRequest(BaseModel):
     video: str = Field(description="Video path relative to the project root")
     start_seconds: float = Field(0., ge=0)
     duration_seconds: float | None = Field(None, gt=0)
+    system: str | None = Field(None, description="x3d-audio (default), fusion or prototype")
 
 
 def _demo_folder(root: Path) -> Path:
@@ -101,7 +104,17 @@ def create_app(project_root: Path | None = None, config: Path | None = None,
     def info() -> dict:
         settings = tomllib.loads(config.read_text(encoding="utf-8")) if config.is_file() else {}
         running = [job.id for job in jobs.list() if job.status == "running"]
+        prototype = {"id": PROTOTYPE, "name": "ResNet-18 prototype", "short": "4 classes, early pilot",
+                     "description": "Frozen ResNet-18 frame features and the temporal head of the first pilot "
+                                    "(64 training windows); video only",
+                     "extractors": ["ResNet-18"], "classes": tomllib.loads(
+                         (root / "configs/task.toml").read_text(encoding="utf-8"))["task"]["classes"],
+                     "default": False, "available": config.is_file(), "missing": [], "reference": None,
+                     "seconds_per_video_second": None}
         return {"version": __version__, "config": jobs.relative(config), "device": settings.get("device"),
+                "goal_device": os.environ.get("VEH_DEMO_DEVICE", "auto"),
+                "systems": [{**item, "default": item["id"] == jobs.default_system} for item in jobs.systems]
+                           + [{**prototype, "default": jobs.default_system == PROTOTYPE}],
                 "checkpoint_run": settings.get("checkpoint_run"), "window_ms": jobs.window_ms,
                 "stride_ms": jobs.stride_ms, "running": running[0] if running else None,
                 "queued": sum(job.status == "queued" for job in jobs.list())}
@@ -147,7 +160,7 @@ def create_app(project_root: Path | None = None, config: Path | None = None,
     @app.post("/api/jobs", status_code=201)
     def start(request: JobRequest) -> dict:
         try:
-            job = jobs.submit(request.video, request.start_seconds, request.duration_seconds)
+            job = jobs.submit(request.video, request.start_seconds, request.duration_seconds, request.system)
         except ValueError as error:
             raise HTTPException(400, str(error)) from None
         return job_view(job)
@@ -181,6 +194,11 @@ def create_app(project_root: Path | None = None, config: Path | None = None,
         summary = data["summary"]
         data["annotations"] = library.annotations(job.video, data["classes"], summary["analysis_start_ms"] or 0,
                                                   summary["analysis_end_ms"] or 0)
+        model = summary.get("model")
+        if model and model.get("live") and data["annotations"] and data["annotations"]["available"]:
+            # Open-split SoccerNet half: compare the detections with the annotated goals (+-2.5 s, one to one).
+            model["half_counts"] = half_counts(data["events"], data["annotations"]["events"], "Goal",
+                                               model.get("tolerance_ms", 2500))
         data["job"] = job_view(job)
         return data
 

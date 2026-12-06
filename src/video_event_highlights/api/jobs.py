@@ -1,9 +1,16 @@
 """Background analysis jobs for the local demo server.
 
-One worker thread runs ``veh analyse-video`` in a subprocess per job, one video
-at a time. Torch and CUDA therefore stay out of the web server process, and a
-failed analysis cannot take the UI down. The pipeline code is used unchanged;
-progress is read from what it already produces:
+One worker thread runs one analysis subprocess per job, one video at a time.
+Torch and CUDA therefore stay out of the web server process, and a failed
+analysis cannot take the UI down.
+
+A job runs one of the systems of :mod:`video_event_highlights.inference.goal`
+(``veh analyse-goal``: frozen Goal systems with audio) or the earlier 4-class
+prototype (``veh analyse-video``, system ``prototype``).
+
+The Goal pipeline prints ``PROGRESS {json}`` lines with its stage and the share
+of the work done. The prototype pipeline is used unchanged; its progress is
+read from what it already produces:
 
 - ``calibration.json`` is written right before the sliding-window loop starts;
 - ``analysed i/N windows`` is printed every 128 windows;
@@ -39,12 +46,20 @@ from pathlib import Path
 from typing import Callable
 
 from ..inference.events import windows
+from ..inference.goal import DEFAULT_SYSTEM, STRIDE_MS, SYSTEMS, WINDOW_MS, catalogue
 from ..video.export import probe
 
 VIDEO_SUFFIXES = {".mp4", ".mkv", ".mov", ".avi", ".webm", ".m4v"}
 CLIP_NAME = re.compile(r"^clip-\d{3}\.mp4$")
 PROGRESS_LINE = re.compile(r"analysed (\d+)/(\d+) windows")
+GOAL_PROGRESS = "PROGRESS "
+PROTOTYPE = "prototype"
 ACTIVE = ("queued", "running")
+# Goal pipeline stage -> (stage shown in the UI, what is being counted).
+GOAL_STAGES = {"starting": ("starting", None), "audio": ("audio", "audio windows"),
+               "resnet18": ("video", "ResNet-18 frames"), "x3d_s": ("video", "X3D-S clips"),
+               "slowfast_r50": ("video", "SlowFast-R50 clips"), "heads": ("video", None),
+               "selecting": ("selecting", None), "exporting": ("exporting", "clips")}
 
 # Share of the progress bar given to each stage.
 ANALYSE_FROM, ANALYSE_TO, EXPORT_TO = 0.05, 0.86, 0.985
@@ -61,7 +76,11 @@ class Job:
     duration_seconds: float | None = None
     video_duration_ms: int | None = None
     status: str = "queued"           # queued | running | done | failed | cancelled
-    stage: str = "queued"            # queued | starting | analysing | selecting | exporting | finishing | done
+    system: str = PROTOTYPE          # prototype | a key of inference.goal.SYSTEMS
+    stage: str = "queued"            # queued | starting | audio | video | analysing | selecting | exporting | finishing | done
+    detail: str | None = None        # Goal systems: what the current stage counts, e.g. "X3D-S clips"
+    unit_done: int = 0
+    unit_total: int = 0
     progress: float = 0.
     windows_total: int | None = None
     windows_done: int = 0
@@ -74,6 +93,7 @@ class Job:
     # Runtime-only fields, not persisted.
     _loop_started: float | None = field(default=None, repr=False)
     _last_report: tuple[int, float] | None = field(default=None, repr=False)
+    _goal: dict | None = field(default=None, repr=False)
     _cancel: bool = field(default=False, repr=False)
 
     def public(self) -> dict:
@@ -101,10 +121,15 @@ def write_json_atomic(path: Path, value) -> None:
 
 
 def pipeline_command(root: Path, config: Path, video: Path, output: Path, job: Job) -> list[str]:
-    """The ``veh analyse-video`` call for one job, run with the server's interpreter."""
-    command = [sys.executable, "-m", "video_event_highlights", "analyse-video", str(video),
-               "--project-root", str(root), "--config", str(config), "--output", str(output),
-               "--start-seconds", repr(float(job.start_seconds))]
+    """The analysis call for one job, run with the server's interpreter."""
+    command = [sys.executable, "-m", "video_event_highlights"]
+    if job.system == PROTOTYPE:
+        command += ["analyse-video", str(video), "--config", str(config)]
+    else:
+        command += ["analyse-goal", str(video), "--system", job.system,
+                    "--device", os.environ.get("VEH_DEMO_DEVICE", "auto")]
+    command += ["--project-root", str(root), "--output", str(output),
+                "--start-seconds", repr(float(job.start_seconds))]
     if job.duration_seconds:
         command += ["--duration-seconds", repr(float(job.duration_seconds))]
     return command
@@ -127,6 +152,9 @@ class JobManager:
         task = tomllib.loads((root / "configs/task.toml").read_text(encoding="utf-8"))
         self.window_ms = task["window"]["duration_ms"]
         self.stride_ms = task["window"]["inference_stride_ms"]
+        self.systems = catalogue(root)
+        ready = [item["id"] for item in self.systems if item["available"]]
+        self.default_system = DEFAULT_SYSTEM if DEFAULT_SYSTEM in ready else (ready[0] if ready else PROTOTYPE)
         self.jobs: dict[str, Job] = {}
         self.lock = threading.Lock()
         self.queue: queue.Queue[str] = queue.Queue()
@@ -209,8 +237,15 @@ class JobManager:
     def video_info(self, path: Path) -> dict:
         return probe(path, self.ffprobe)
 
-    def submit(self, video: str, start_seconds: float = 0., duration_seconds: float | None = None) -> Job:
+    def submit(self, video: str, start_seconds: float = 0., duration_seconds: float | None = None,
+               system: str | None = None) -> Job:
         path = self.resolve_video(video)
+        system = system or self.default_system
+        if system != PROTOTYPE and system not in SYSTEMS:
+            raise ValueError(f"Unknown system: {system}")
+        missing = next((item["missing"] for item in self.systems if item["id"] == system), [])
+        if missing:
+            raise ValueError("This system is not installed here; missing " + ", ".join(missing))
         if start_seconds < 0 or duration_seconds is not None and duration_seconds <= 0:
             raise ValueError("Invalid analysis interval")
         info = self.video_info(path)
@@ -218,12 +253,15 @@ class JobManager:
         if start_ms >= info["duration_ms"]:
             raise ValueError("Start is beyond the end of the video")
         end_ms = info["duration_ms"] if not duration_seconds else min(info["duration_ms"], start_ms + round(duration_seconds * 1000))
+        if system != PROTOTYPE and end_ms - start_ms < WINDOW_MS:
+            raise ValueError("The Goal systems need at least 8 seconds of video")
+        window, stride = (self.window_ms, self.stride_ms) if system == PROTOTYPE else (WINDOW_MS, STRIDE_MS)
         job_id = new_id()
         job = Job(id=job_id, video=self.relative(path), video_name=path.name,
                   result_dir=self.relative(self.job_dir(job_id) / "result"), created=time.time(),
                   start_seconds=start_seconds, duration_seconds=duration_seconds,
-                  video_duration_ms=info["duration_ms"],
-                  windows_total=len(windows(start_ms, end_ms, self.window_ms, self.stride_ms)))
+                  video_duration_ms=info["duration_ms"], system=system,
+                  windows_total=len(windows(start_ms, end_ms, window, stride)))
         with self.lock:
             self.jobs[job.id] = job
             self._save(job)
@@ -312,6 +350,14 @@ class JobManager:
         def read() -> None:
             for line in process.stdout:
                 log.write(line); log.flush()
+                if line.startswith(GOAL_PROGRESS):
+                    try:
+                        report = json.loads(line[len(GOAL_PROGRESS):])
+                    except ValueError:
+                        continue
+                    with self.lock:
+                        job._goal = {**report, "at": time.time()}
+                    continue
                 tail.append(line.rstrip()); del tail[:-40]
                 match = PROGRESS_LINE.search(line)
                 if match:
@@ -337,13 +383,13 @@ class JobManager:
                 job.status, job.stage = "cancelled", "cancelled"
             elif process.returncode == 0 and (output / "events.json").is_file():
                 report = json.loads((output / "events.json").read_text(encoding="utf-8"))
-                job.status, job.stage, job.progress = "done", "done", 1.
+                job.status, job.stage, job.progress, job.detail = "done", "done", 1., None
                 job.windows_done = job.windows_total = report.get("windows", job.windows_total)
                 job.clips_done = len(report.get("clips", []))
                 # Wall-clock window loop = pipeline time after calibration minus selection and export.
                 timings = report.get("timing_seconds", {})
                 loop_seconds = report.get("elapsed_seconds", 0.) - timings.get("export", 0.) - timings.get("postprocess", 0.)
-                if job.windows_total and loop_seconds > 0:
+                if job.system == PROTOTYPE and job.windows_total and loop_seconds > 0:
                     self.window_rate = job.windows_total / loop_seconds
             else:
                 job.status, job.stage = "failed", "failed"
@@ -359,6 +405,9 @@ class JobManager:
                 job._loop_started = now
             clips = len([path for path in output.glob("clip-*.mp4")]) if output.is_dir() else 0
             total = job.windows_total or 1
+            if job.system != PROTOTYPE:
+                self._observe_goal(job, output, now)
+                return
             if (output / "events.json").is_file():
                 stage, job.progress, job.windows_done = "finishing", 0.99, total
                 job.clips_done = clips
@@ -393,6 +442,31 @@ class JobManager:
             if stage != job.stage:
                 job.stage = stage
                 self._save(job)
+
+    def _observe_goal(self, job: Job, output: Path, now: float) -> None:
+        """Stage, progress and ETA of a Goal job from its last ``PROGRESS`` line (called with the lock held)."""
+        report = job._goal
+        if report is None:      # still importing torch and the experiment code
+            job.progress = min(0.03, 0.005 + (now - (job.started or now)) / 600)
+            return
+        stage, detail = GOAL_STAGES.get(report.get("stage"), ("video", None))
+        fraction = min(0.99, max(job.progress, float(report.get("fraction", 0.))))
+        done, total = int(report.get("done", 0)), int(report.get("total", 0))
+        if (output / "events.json").is_file():
+            stage, detail, fraction = "finishing", None, 0.99
+        job.progress, job.detail, job.unit_done, job.unit_total = fraction, detail, done, total
+        if stage == "exporting":
+            job.clips_done = done
+        elif stage in ("audio", "video"):
+            # Share of the audio + video work, expressed in windows of the analysed interval.
+            job.windows_done = int((job.windows_total or 0) * min(1., max(0., (fraction - 0.03) / 0.90)))
+        else:
+            job.windows_done = job.windows_total or 0 if stage != "starting" else 0
+        elapsed = now - (job.started or now)
+        job.eta_seconds = elapsed * (1 - fraction) / fraction if fraction >= 0.06 and stage != "finishing" else None
+        if stage != job.stage:
+            job.stage = stage
+            self._save(job)
 
 
 def failure_message(tail: list[str], returncode: int | None) -> str:

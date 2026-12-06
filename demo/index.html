@@ -44,8 +44,8 @@
         <div class="hero">
           <h1>Find the moments that matter</h1>
           <p>Pick a match video and the system scans it with sliding 8-second windows, scores every
-            window for goals and other events, and cuts short highlight clips around the detected moments.
-            Everything runs locally.</p>
+            window for a goal from the picture and the sound, and cuts short highlight clips around the
+            detected moments. Everything runs locally.</p>
         </div>
 
         <div class="grid-new">
@@ -88,9 +88,13 @@
           </div>
 
           <div class="card card-config">
-            <h2><span class="step-no">2</span>Set the interval</h2>
+            <h2><span class="step-no">2</span>Choose the model and interval</h2>
             <div class="selected" id="selected">
               <div class="selected-empty">No video selected yet.</div>
+            </div>
+            <div class="field">
+              <span class="label">Model</span>
+              <div class="systems" id="systems" role="radiogroup" aria-label="Model"></div>
             </div>
             <div class="field">
               <span class="label">Length to analyse</span>
@@ -115,12 +119,7 @@
           </div>
         </div>
 
-        <div class="pipeline-strip" aria-label="How it works">
-          <div><span class="ps-num">01</span><strong>Sliding windows</strong><span>8 s windows every second, 16 frames each</span></div>
-          <div><span class="ps-num">02</span><strong>Frozen backbone</strong><span>ImageNet ResNet-18 frame features</span></div>
-          <div><span class="ps-num">03</span><strong>Temporal head</strong><span>Per-window scores for 4 event classes</span></div>
-          <div><span class="ps-num">04</span><strong>Highlights</strong><span>Thresholds, temporal NMS, ±10 s clips</span></div>
-        </div>
+        <div class="pipeline-strip" id="pipeline-strip" aria-label="How it works"></div>
       </section>
 
       <!-- Running analysis -->
@@ -131,22 +130,18 @@
               <p class="eyebrow" id="job-eyebrow">Analysing</p>
               <h1 id="job-title"></h1>
               <p class="muted" id="job-sub"></p>
+              <p class="job-model" id="job-model"></p>
             </div>
             <button class="btn btn-ghost" id="cancel-btn">Cancel</button>
           </div>
-          <ol class="stepper" id="stepper">
-            <li data-stage="starting"><span class="st-dot"></span><span>Load model</span></li>
-            <li data-stage="analysing"><span class="st-dot"></span><span>Scan windows</span></li>
-            <li data-stage="selecting"><span class="st-dot"></span><span>Select events</span></li>
-            <li data-stage="exporting"><span class="st-dot"></span><span>Cut clips</span></li>
-          </ol>
+          <ol class="stepper" id="stepper"></ol>
           <div class="big-progress">
             <div class="big-pct" id="job-pct">0%</div>
             <div class="bar bar-lg"><div class="bar-fill" id="job-bar"></div></div>
           </div>
           <dl class="job-stats">
             <div><dt>Windows</dt><dd id="job-windows">–</dd></div>
-            <div><dt>Clips cut</dt><dd id="job-clips">–</dd></div>
+            <div><dt id="job-unit-label">Clips cut</dt><dd id="job-clips">–</dd></div>
             <div><dt>Elapsed</dt><dd id="job-elapsed">–</dd></div>
             <div><dt>Remaining</dt><dd id="job-eta">–</dd></div>
           </dl>
